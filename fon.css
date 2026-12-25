@@ -68,3 +68,4 @@ html[data-theme="light"] .yul{display:none}
 .bs{padding-top:0!important}.bs-l{margin-top:0!important;max-width:none!important}
 html[data-fon="sokin"] .uch *{animation:none!important}html[data-fon="sokin"] .gala.g1{transform:translate3d(38%,0,0)}
 @media(prefers-reduced-motion:reduce){.uch *{animation:none!important}.gala.g1{transform:translate3d(38%,0,0)}}
+.field .st{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
