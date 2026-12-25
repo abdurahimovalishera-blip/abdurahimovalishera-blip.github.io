@@ -6,18 +6,18 @@
 <title>AI Taqdimot yaratuvchi — alisher.live</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="description" content="Mavzuni yozing — sunʼiy intellekt bir necha soniyada tayyor taqdimot (PowerPoint va PDF) tuzib beradi. Bepul.">
-<meta name="theme-color" content="#F5F6F8">
+<meta name="theme-color" content="#030812">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Onest:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Onest:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.24.0/dist/tabler-icons.min.css" rel="stylesheet">
-<script>(function(){var t='light';try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var t='dark';try{var s=localStorage.getItem('tema');if(s==='dark'||s==='light')t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
 <script src="/tg.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js" defer></script>
 <style>
 :root{--bg:#F5F6F8;--bg2:#fff;--panel:#fff;--line:rgba(17,24,39,.1);--line2:rgba(17,24,39,.18);--glass:rgba(17,24,39,.035);--tx:#111827;--tx2:#4B5563;--tx3:#6B7280;--sea:#0E7490;--gold:#B8860B;--ok:#047857;--bad:#BE123C;
-  --f-d:'Geist',system-ui,sans-serif;--f-b:'Onest',system-ui,sans-serif;--f-m:'Geist Mono',ui-monospace,monospace;--sh:0 10px 28px -18px rgba(17,24,39,.28);color-scheme:light}
+  --f-d:Onest,system-ui,sans-serif;--f-b:'Onest',system-ui,sans-serif;--f-m:'Geist Mono',ui-monospace,monospace;--sh:0 10px 28px -18px rgba(17,24,39,.28);color-scheme:light}
 html[data-theme="dark"]{--bg:#07080B;--bg2:#0F1115;--panel:#0F1115;--line:rgba(160,200,230,.12);--line2:rgba(160,200,230,.2);--glass:rgba(160,200,230,.05);--tx:#EAF2FB;--tx2:#A9BED0;--tx3:#6F8598;--sea:#38BDF8;--gold:#F4C430;--ok:#34D399;--bad:#FB7185;--sh:0 14px 34px -18px rgba(0,0,0,.6);color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -152,12 +152,20 @@ footer a{text-decoration:none}
 }
 </style>
 <style id="nav-fix">@media(max-width:900px){header .wrap{padding-left:16px!important;padding-right:16px!important}}header nav,.bar nav,.top nav{min-width:0;overflow-x:auto;scrollbar-width:none}header nav::-webkit-scrollbar,.bar nav::-webkit-scrollbar{display:none}header nav a,.bar nav a{white-space:nowrap;flex:none}@media(min-width:900px) and (max-width:1439px){header nav a{padding-left:9px!important;padding-right:9px!important;font-size:13.5px!important}}@media(min-width:1200px){header .bar{width:auto!important;max-width:min(1440px,calc(100% - 40px))!important}}</style>
+<link rel="stylesheet" href="/fon.css">
 </head>
 <body>
 <header>
   <div class="wrap bar">
     <a class="logo" href="/"><span class="mk">a</span><b>alisher.live</b></a>
-    <nav><a href="/testlar.html">Testlar</a><a href="/viktorina.html">Viktorina</a><a href="/taqdimot.html" aria-current="page">Taqdimot</a><a href="/vositalar.html">Vositalar</a><a href="/manbalar.html">Manbalar</a></nav>
+    <nav>
+      <a href="/vositalar.html">Vositalar</a>
+      <a href="/testlar.html">Testlar</a>
+      <a href="/avtotest.html">Haydovchilik</a>
+      <a href="/manbalar.html">Manbalar</a>
+      <a href="/#donate">Donat</a>
+      <a href="/#contact">Aloqa</a>
+    </nav>
     <div class="acctwrap">
       <button class="acctbtn" id="loginBtn" type="button" hidden><i class="ti ti-brand-telegram"></i><span>Kirish</span></button>
       <div class="acctbox" id="acctBox" hidden><span class="acctbadge" id="acctBadge"></span><button class="acctout" id="logoutBtn" type="button" title="Chiqish"><i class="ti ti-logout"></i></button></div>
@@ -166,7 +174,7 @@ footer a{text-decoration:none}
 </header>
 <main>
   <section class="hero wrap">
-    <p class="eyebrow">AI Taqdimot</p>
+    <img class="bimg" src="/img/b-taqdimot.webp" width="400" height="400" alt="" fetchpriority="low"><p class="eyebrow">AI Taqdimot</p>
     <h1>Mavzuni yozing — taqdimot tayyor</h1>
     <p class="lead">Sunʼiy intellekt bir necha soniyada toʻliq taqdimot tuzib beradi. Koʻrib chiqing, tahrirlang va PowerPoint yoki PDF koʻrinishida yuklab oling. Mutlaqo bepul.</p>
   </section>
@@ -577,5 +585,6 @@ footer a{text-decoration:none}
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hash.indexOf("tgWebApp")<0)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});</script>
+<script src="/fon.js" defer></script>
 </body>
 </html>

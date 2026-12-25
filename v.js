@@ -98,4 +98,17 @@
 
   document.addEventListener('click', function (e) { if (e.target.closest('[data-xato]')) V.report(); });
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !framed) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  /* ---------- Qaytish: sahifa tepasidagi «← Vositalar» koʻrinmay qolsa, pastda doimiy tugma chiqadi ---------- */
+  function qaytish() {
+    if (document.querySelector('.qayt') || framed && !document.querySelector('.back')) return;
+    var b = document.createElement('a'); b.href = 'vositalar.html'; b.textContent = '← Vositalar'; b.hidden = true; b.id = 'v-qayt';
+    var st = document.createElement('style'); st.textContent = '#v-qayt{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;min-height:46px;padding:0 18px;border-radius:23px;background:#0A1322;color:#fff;border:1.5px solid #00E8B5;font:600 16px/1 Onest,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}#v-qayt[hidden]{display:none}body{padding-bottom:74px}@media print{#v-qayt{display:none}body{padding-bottom:0}}';
+    document.head.appendChild(st); document.body.appendChild(b);
+    var kut = 0;
+    function qara() { kut = 0; b.hidden = Array.prototype.some.call(document.querySelectorAll('a.back[href]'), function (e) { var r = e.getBoundingClientRect(); return r.height > 0 && r.bottom > 6 && r.top < innerHeight; }); }
+    function sora() { if (!kut) kut = requestAnimationFrame(qara); }
+    addEventListener('scroll', sora, { passive: true }); addEventListener('resize', sora);
+    new MutationObserver(sora).observe(document.querySelector('main') || document.body, { childList: true, subtree: true }); qara();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qaytish); else qaytish();
 })();

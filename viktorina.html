@@ -5,13 +5,13 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>(function(){var t='light';try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var t='dark';try{var s=localStorage.getItem('tema');if(s==='dark'||s==='light')t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
 <script src="/tg.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bilimlar viktorinasi — alisher.live</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="description" content="Tarix, geografiya, astronomiya, matematika, fizika, kimyo, biologiya va informatika bo‘yicha viktorina. Butun dunyo reytingida o‘rningizni egallang.">
-<meta name="theme-color" content="#07080B">
+<meta name="theme-color" content="#030812">
 <meta property="og:title" content="alisher.live — Bilimlar viktorinasi">
 <meta property="og:description" content="8 yo‘nalish, 240 savol, butun dunyo reytingi.">
 <meta property="og:image" content="https://alisher.live/og.jpg">
@@ -20,7 +20,7 @@
 <link rel="canonical" href="https://alisher.live/viktorina.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Geist+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css" rel="stylesheet">
 <style>
 /* Kinematografik qorong'i uslub: qora sahna, shisha panellar, issiq amber nur.
@@ -34,7 +34,7 @@
   --amber:#FFB547; --ember:#FF7A45; --blue:#7EA6FF;
   --ok:#3DDC97; --bad:#FF6B6B;
   --r:20px;
-  --f-d:"Geist",Onest,system-ui,sans-serif;
+  --f-d:Onest,system-ui,sans-serif;
   --f-b:Onest,system-ui,sans-serif;
   --f-m:"Geist Mono",ui-monospace,Menlo,monospace;
   /* eski nomlar (skript ichida ishlatiladi) */
@@ -804,9 +804,10 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
 @media (max-width:520px){html footer.sf .sf-grid{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:32px}}
 </style>
 <style id="nav-fix">@media(max-width:900px){header .wrap{padding-left:16px!important;padding-right:16px!important}}header nav,.bar nav,.top nav{min-width:0;overflow-x:auto;scrollbar-width:none}header nav::-webkit-scrollbar,.bar nav::-webkit-scrollbar{display:none}header nav a,.bar nav a{white-space:nowrap;flex:none}@media(min-width:900px) and (max-width:1439px){header nav a{padding-left:9px!important;padding-right:9px!important;font-size:13.5px!important}}@media(min-width:1200px){header .bar{width:auto!important;max-width:min(1440px,calc(100% - 40px))!important}}</style>
+<link rel="stylesheet" href="/fon.css">
+<style>.gbox{display:flex;justify-content:center;min-height:44px;margin-top:12px;color-scheme:light}</style>
 </head>
 <body class="lock" data-page="quiz">
-<div class="bgv" id="bgv" aria-hidden="true"><canvas class="leaves"></canvas></div>
 
 
 <!-- Ochilish: atom orbitasidagi yo'nalishlar jadvalga terilib yig'iladi -->
@@ -816,18 +817,15 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
   <button id="skip" type="button" data-i18n="skip">O‘tkazib yuborish</button>
 </div>
 
-<div id="drift" aria-hidden="true"></div>
 
 <header>
   <div class="wrap bar">
     <a class="logo" href="/" aria-label="alisher.live"><span class="logo-t">a</span><span>alisher.live</span></a>
     <nav>
-      <a href="/" data-i18n="nav_home">Bosh sahifa</a>
+      <a href="/vositalar.html" data-i18n="d3_tools">Vositalar</a>
       <a href="/testlar.html" data-i18n="nav_tests">Testlar</a>
-      <a href="/avtotest.html">Haydovchilik</a>
-      <a href="/viktorina.html" data-i18n="nav_quiz">Viktorina</a>
-      <a href="/taqdimot.html">Taqdimot</a><a href="/vositalar.html">Vositalar</a><a href="/manbalar.html">Manbalar</a>
-      <a href="/viktorina.html#board" data-i18n="nav_board">Reyting</a>
+      <a href="/avtotest.html" data-i18n="nav_drive">Haydovchilik</a>
+      <a href="/manbalar.html" data-i18n="nav_src">Manbalar</a>
       <a href="/#donate" data-i18n="nav_donate">Donat</a>
       <a href="/#contact" data-i18n="nav_contact">Aloqa</a>
     </nav>
@@ -849,7 +847,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
   <section class="table-sec quiz-only" id="quiz">
     <div class="wrap">
       <div class="quiz-head">
-        <h1 data-i18n="h1">Bilimlar viktorinasi</h1>
+        <img class="bimg" src="/img/b-viktorina.webp" width="400" height="400" alt="" fetchpriority="low"><h1 data-i18n="h1">Bilimlar viktorinasi</h1>
         <p class="sub" data-i18n="quiz_sub">8 ta fan, har oʻyinda 10 ta savol. Toʻgʻri javoblar uchun ball toʻplang va dunyo reytingida oʻrningizni egallang.</p>
       </div>
       <div class="stage">
@@ -985,6 +983,8 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
    ========================================================= */
 const CONFIG = {
   API_URL: 'https://alisher-contact.abdurahimovalishera.workers.dev',  // Cloudflare Worker manzili
+  GOOGLE_ID: '',  // Google Cloud'dagi OAuth Client ID. Boʻsh boʻlsa Google tugmasi chiqmaydi
+  GOOGLE_API: 'https://alisher-jarayon.abdurahimovalishera.workers.dev/google',
   BOT_USERNAME: 'Alishel_bot',                                           // @ belgisisiz
   LINKS: {
     telegram:  'https://t.me/Sample_Uz',
@@ -1143,7 +1143,7 @@ const CAT_T = {
 
 /* ---------------- Holat ---------------- */
 ['uz', 'en', 'ru'].forEach(l => Object.assign(T[l], DON_T[l]));
-const NEW_T = {"uz": {"intro_tag": "Viktorina · Testlar · Reyting", "hero_t": "Bilimingizni sinang va bosqichma-bosqich oʻsib boring", "hero_s": "Bepul viktorina, ingliz tili va abituriyent testlari, dunyo reytingi — barchasi bir joyda.", "hero_b1": "Viktorinani boshlash", "hero_b2": "Testlar", "hero_b3": "Ijara joylari", "hero_f1": "8 yoʻnalish", "hero_f2": "1 000+ savol", "hero_f3": "Ingliz tili A1–C1", "hero_f4": "Dunyo reytingi", "nav_tests": "Testlar", "nav_rent": "Ijara", "ads_title": "Reklama", "ads_sub": "Mahsulot yoki xizmatingizni saytimiz tashrifchilariga koʻrsating.", "ads_card_t": "Bu yerda sizning reklamangiz boʻlishi mumkin edi", "ads_card_s": "Narx, muddat va joylashuv boʻyicha bogʻlaning — shartlarni birga kelishamiz.", "ads_btn": "Reklama berish", "ads_note": "Barcha reklamalar «Reklama» belgisi bilan alohida ajratib koʻrsatiladi.", "don_title": "Moliyaviy qoʻllab-quvvatlash", "don_sub": "Sayt bepul. Foydali boʻlsa, xohlagan summangizni oʻtkazishingiz mumkin. Har bir donat ixtiyoriy.", "f_legal": "Huquqiy maʼlumot", "f_rules": "Foydalanish shartlari", "f_ads": "Reklama", "f_donate": "Donat qilish", "priv_more": "Toʻliq maxfiylik siyosati", "ads_more": "Batafsil"}, "en": {"intro_tag": "Quiz · Tests · Leaderboard", "hero_t": "Test your knowledge and grow step by step", "hero_s": "Free quiz, English and entrance-exam tests, and a world leaderboard — all in one place.", "hero_b1": "Start the quiz", "hero_b2": "Tests", "hero_b3": "Spaces for rent", "hero_f1": "8 subjects", "hero_f2": "1,000+ questions", "hero_f3": "English A1–C1", "hero_f4": "World leaderboard", "nav_tests": "Tests", "nav_rent": "For rent", "ads_title": "Advertising", "ads_sub": "Show your product or service to our visitors.", "ads_card_t": "Your advert could be here", "ads_card_s": "Get in touch about price, duration and placement — we will agree the terms together.", "ads_btn": "Advertise", "ads_note": "All adverts are clearly marked with an «Ad» label.", "don_title": "Financial support", "don_sub": "The site is free. If you find it useful, you can send any amount you like. Every donation is voluntary.", "f_legal": "Legal information", "f_rules": "Terms of use", "f_ads": "Advertising", "f_donate": "Donate", "priv_more": "Full privacy policy", "ads_more": "Learn more"}, "ru": {"intro_tag": "Викторина · Тесты · Рейтинг", "hero_t": "Проверьте свои знания и растите шаг за шагом", "hero_s": "Бесплатная викторина, тесты по английскому и для абитуриентов, мировой рейтинг — всё в одном месте.", "hero_b1": "Начать викторину", "hero_b2": "Тесты", "hero_b3": "Аренда помещений", "hero_f1": "8 направлений", "hero_f2": "1 000+ вопросов", "hero_f3": "Английский A1–C1", "hero_f4": "Мировой рейтинг", "nav_tests": "Тесты", "nav_rent": "Аренда", "ads_title": "Реклама", "ads_sub": "Покажите свой товар или услугу посетителям сайта.", "ads_card_t": "Здесь могла быть ваша реклама", "ads_card_s": "Свяжитесь с нами по цене, сроку и размещению — условия согласуем вместе.", "ads_btn": "Разместить рекламу", "ads_note": "Вся реклама отдельно помечается знаком «Реклама».", "don_title": "Финансовая поддержка", "don_sub": "Сайт бесплатный. Если он полезен, вы можете перевести любую сумму. Каждый донат добровольный.", "f_legal": "Правовая информация", "f_rules": "Условия использования", "f_ads": "Реклама", "f_donate": "Поддержать", "priv_more": "Полная политика конфиденциальности", "ads_more": "Подробнее"}};
+const NEW_T = {"uz": {"intro_tag": "Viktorina · Testlar · Reyting", "hero_t": "Bilimingizni sinang va bosqichma-bosqich oʻsib boring", "hero_s": "Bepul viktorina, ingliz tili va abituriyent testlari, dunyo reytingi — barchasi bir joyda.", "hero_b1": "Viktorinani boshlash", "hero_b2": "Testlar", "hero_b3": "Ijara joylari", "hero_f1": "8 yoʻnalish", "hero_f2": "1 000+ savol", "hero_f3": "Ingliz tili A1–C1", "hero_f4": "Dunyo reytingi", "nav_tests": "Testlar", "nav_rent": "Ijara", "ads_title": "Reklama", "ads_sub": "Mahsulot yoki xizmatingizni saytimiz tashrifchilariga koʻrsating.", "ads_card_t": "Bu yerda sizning reklamangiz boʻlishi mumkin edi", "ads_card_s": "Narx, muddat va joylashuv boʻyicha bogʻlaning — shartlarni birga kelishamiz.", "ads_btn": "Reklama berish", "ads_note": "Barcha reklamalar «Reklama» belgisi bilan alohida ajratib koʻrsatiladi.", "don_title": "Moliyaviy qoʻllab-quvvatlash", "don_sub": "Sayt bepul. Foydali boʻlsa, xohlagan summangizni oʻtkazishingiz mumkin. Har bir donat ixtiyoriy.", "f_legal": "Huquqiy maʼlumot", "f_rules": "Foydalanish shartlari", "f_ads": "Reklama", "f_donate": "Donat qilish", "priv_more": "Toʻliq maxfiylik siyosati", "ads_more": "Batafsil", "sd_more": "Batafsil", "sd_less": "Yigʻish", "sd_don": "Loyihani qoʻllab-quvvatlang", "d3_tools": "Vositalar", "nav_src": "Manbalar", "nav_drive": "Haydovchilik"}, "en": {"intro_tag": "Quiz · Tests · Leaderboard", "hero_t": "Test your knowledge and grow step by step", "hero_s": "Free quiz, English and entrance-exam tests, and a world leaderboard — all in one place.", "hero_b1": "Start the quiz", "hero_b2": "Tests", "hero_b3": "Spaces for rent", "hero_f1": "8 subjects", "hero_f2": "1,000+ questions", "hero_f3": "English A1–C1", "hero_f4": "World leaderboard", "nav_tests": "Tests", "nav_rent": "For rent", "ads_title": "Advertising", "ads_sub": "Show your product or service to our visitors.", "ads_card_t": "Your advert could be here", "ads_card_s": "Get in touch about price, duration and placement — we will agree the terms together.", "ads_btn": "Advertise", "ads_note": "All adverts are clearly marked with an «Ad» label.", "don_title": "Financial support", "don_sub": "The site is free. If you find it useful, you can send any amount you like. Every donation is voluntary.", "f_legal": "Legal information", "f_rules": "Terms of use", "f_ads": "Advertising", "f_donate": "Donate", "priv_more": "Full privacy policy", "ads_more": "Learn more", "sd_more": "Details", "sd_less": "Hide", "sd_don": "Support the project", "d3_tools": "Tools", "nav_src": "Resources", "nav_drive": "Driving"}, "ru": {"intro_tag": "Викторина · Тесты · Рейтинг", "hero_t": "Проверьте свои знания и растите шаг за шагом", "hero_s": "Бесплатная викторина, тесты по английскому и для абитуриентов, мировой рейтинг — всё в одном месте.", "hero_b1": "Начать викторину", "hero_b2": "Тесты", "hero_b3": "Аренда помещений", "hero_f1": "8 направлений", "hero_f2": "1 000+ вопросов", "hero_f3": "Английский A1–C1", "hero_f4": "Мировой рейтинг", "nav_tests": "Тесты", "nav_rent": "Аренда", "ads_title": "Реклама", "ads_sub": "Покажите свой товар или услугу посетителям сайта.", "ads_card_t": "Здесь могла быть ваша реклама", "ads_card_s": "Свяжитесь с нами по цене, сроку и размещению — условия согласуем вместе.", "ads_btn": "Разместить рекламу", "ads_note": "Вся реклама отдельно помечается знаком «Реклама».", "don_title": "Финансовая поддержка", "don_sub": "Сайт бесплатный. Если он полезен, вы можете перевести любую сумму. Каждый донат добровольный.", "f_legal": "Правовая информация", "f_rules": "Условия использования", "f_ads": "Реклама", "f_donate": "Поддержать", "priv_more": "Полная политика конфиденциальности", "ads_more": "Подробнее", "sd_more": "Подробнее", "sd_less": "Свернуть", "sd_don": "Поддержите проект", "d3_tools": "Инструменты", "nav_src": "Материалы", "nav_drive": "Вождение"}};
 ['uz', 'en', 'ru'].forEach(l => Object.assign(T[l], NEW_T[l]));
 const V2_T = {
   uz: { don_more: n => `Yana ${n} ta karta`, don_less: 'Yopish', pay_btn: 'Toʻlov oynasini ochish', pay_t: 'Donat qilish',
@@ -1513,6 +1513,7 @@ function openLogin() {
     const onSite = /(^|\.)alisher\.live$/.test(location.hostname);
     if (API && CONFIG.BOT_USERNAME && onSite) { const tg = el('div', 'tgbox'); d.appendChild(tg); tgLinkBox(tg); }
     else d.appendChild(el('div', 'tgnote', t('tg_off')));
+    if (API && CONFIG.GOOGLE_ID) { const g = el('div', 'gbox'); d.appendChild(g); googleBox(g); }
     d.appendChild(el('div', 'or', t('or')));
     const tabs = el('div', 'seg'); tabs.setAttribute('role', 'group');
     const b1 = el('button', '', t('tab_new')), b2 = el('button', '', t('tab_old')); b1.type = b2.type = 'button';
@@ -1551,6 +1552,24 @@ function pinInput(id) {
   const i = el('input'); i.id = id; i.type = 'password'; i.inputMode = 'numeric'; i.maxLength = 6; i.autocomplete = 'off'; i.placeholder = '••••';
   i.addEventListener('input', () => { const v = i.value.replace(/\D/g, '').slice(0, 6); if (v !== i.value) i.value = v; });
   return i;
+}
+/* Google: brauzer Google bergan imzoli maʼlumotni serverga yuboradi, server tekshirib bir martalik kod qaytaradi */
+function googleBox(box) {
+  const go = () => {
+    google.accounts.id.initialize({ client_id: CONFIG.GOOGLE_ID, callback: async g => {
+      try {
+        const r = await fetch(CONFIG.GOOGLE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ credential: g.credential }) });
+        const code = r.ok && (await r.json()).code; if (!code) return toast(t('net_err'));
+        const a = await api('/tglink?c=' + code), st = a.data && a.data.status;
+        if (st === 'ok') return afterLogin(a.data);
+        if (st === 'need_name') return dialog(d => { d.appendChild(el('h3', '', t('tg_name_title'))); d.appendChild(el('p', '', t('tg_name_sub'))); nameField(d, a.data.suggest || '', name => register(name, { link: code })); });
+        toast(t('net_err'));
+      } catch (e) { toast(t('net_err')); }
+    } });
+    google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: S.lang, width: Math.min(320, box.clientWidth || 280) });
+  };
+  if (window.google && google.accounts) return go();
+  const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = go; s.onerror = () => box.remove(); document.head.appendChild(s);
 }
 let tgPoll = null;
 function stopTgPoll() { if (tgPoll) { clearTimeout(tgPoll.t); document.removeEventListener('visibilitychange', tgPoll.vis); tgPoll = null; } }
@@ -1686,14 +1705,15 @@ function quizShell(cat) {
     if (Q && !Q.finished && Q.n > 0 && !confirm(t('quit_q'))) return;
     endQuiz();
   };
-  document.body.appendChild(q); document.body.classList.add('lock');
+  document.body.appendChild(q); document.body.classList.add('lock'); if (!(history.state && history.state.q)) history.pushState({ q: 1 }, '');
   return q;
 }
 function endQuiz() {
   if (Q) { clearTimeout(Q.tm); Q = null; }
   const q = document.querySelector('.quiz'); if (q) q.remove();
-  document.body.classList.remove('lock');
+  document.body.classList.remove('lock'); if (q && history.state && history.state.q) history.back();
 }
+addEventListener('popstate', () => { const q = document.querySelector('.quiz'); if (!q || (history.state && history.state.q)) return; if (Q && !Q.finished && Q.n > 0 && !confirm(t('quit_q'))) { history.pushState({ q: 1 }, ''); return; } endQuiz(); });
 async function startQuiz(cat) {
   const q = quizShell(cat);
   const body = q.querySelector('.qbody .wrap');
@@ -1929,7 +1949,7 @@ function intro() {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const today = new Date().toISOString().slice(0, 10);
   const force = location.search.includes('intro');
-  if (PAGE !== 'quiz' || still || (!force && store.get('introDay') === today)) { box.remove(); document.body.classList.remove('lock'); return; }
+  if (true || PAGE !== 'quiz' || still || /* viktorina darhol ochiladi */ (!force && store.get('introDay') === today)) { box.remove(); document.body.classList.remove('lock'); return; }
   store.set('introDay', today);
   scrollTo(0, 0);
 
@@ -2292,7 +2312,6 @@ function drift() {
 /* ---------------- Ishga tushirish ---------------- */
 applyLang();
 dropsOnView();
-drift();
 intro();
 if (S.token) { S.me = { name: '…' }; loadMe(); }
 loadMeta(); loadBoard(); hit(false); loadAds();
@@ -2306,7 +2325,7 @@ setInterval(() => { if (!document.hidden && !Q) loadBoard(); }, 60000);
 (function(){
   var b = document.getElementById('thm'); if (!b) return;
   var meta = document.querySelector('meta[name="theme-color"]');
-  function set(t){ document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('theme', t); } catch (e) {}
+  function set(t){ document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('tema', t); } catch (e) {}
     if (meta) meta.setAttribute('content', t === 'light' ? '#F5F6F8' : '#07080B');
     b.setAttribute('aria-label', t === 'light' ? 'Qora rejimga oʻtish' : 'Oq rejimga oʻtish'); b.title = b.getAttribute('aria-label'); }
   set(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
@@ -2427,5 +2446,6 @@ setInterval(() => { if (!document.hidden && !Q) loadBoard(); }, 60000);
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hash.indexOf("tgWebApp")<0)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});</script>
+<script src="/fon.js" defer></script>
 </body>
 </html>

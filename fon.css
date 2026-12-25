@@ -1,0 +1,49 @@
+/* alisher.live — umumiy koʻrinish: jonli tun manzarasi, aniq boʻlimlar, qaytish tugmasi */
+:root{--aur:#00E8B5;--cy:#38E1FF;--vi:#A259FF;--pk:#FF4FD8}
+html{background:linear-gradient(#02040A 0,#04122A 55%,#041A2E 72%,#02060F) fixed #02040A}
+html[data-theme="light"]{background:linear-gradient(#BFDDF3,#E6F3FA 60%,#D7E9F4) fixed #DCECF6}
+body{background:transparent!important}
+#fon,#manz{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;display:block}
+.bgv,#drift{display:none!important}
+header,header *,main *,.menu,.sf{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:not([data-theme="light"]){--bg:#02040A;--bg2:#0A1526;--panel:#0A1526;--line:rgba(150,240,225,.2);--line2:rgba(150,240,225,.3);--glass:rgba(8,18,34,.82);--glass2:rgba(18,34,58,.92);--tx:#EEF8FF;--tx2:#BCD0E0;--tx3:#93A9BD}
+h1,.bl h2,.stats-sec h2,.contact-sec h2,.donate-sec h2{font-family:Unbounded,Onest,system-ui,sans-serif!important;letter-spacing:-.02em!important;font-kerning:none!important;font-weight:600!important}
+main h1{font-size:clamp(25px,4.6vw,50px)!important;line-height:1.16!important}
+main h1 em{font-style:normal}
+header{position:sticky!important;top:0;z-index:30;background:rgba(3,8,18,.93)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+html[data-theme="light"] header{background:rgba(255,255,255,.95)!important}
+/* qaytish */
+.qayt{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 15px 0 11px;border:1px solid var(--aur);border-radius:21px;background:rgba(0,232,181,.12);color:inherit;font:600 15px/1 Onest,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.qayt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.qayt:hover{background:rgba(0,232,181,.24)}html[data-theme="light"] .qayt{border-color:#0B8F73;background:#fff}
+.bimg{float:right;width:clamp(104px,17vw,200px);height:auto;margin:-10px 0 6px 14px;pointer-events:none}
+.lead,.hero p,.thero p,.quiz-head .sub{color:var(--tx)!important}.hero.wrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+html:not([data-theme="light"]) :is(.mode,.dir,.cat,.thero,.note,.form,.item,.tcard,.stage,.st,.sd-don,.ad-slot,.empty){background-color:#0A1526!important}
+/* bosh sahifa */
+.bs{padding:clamp(22px,4vw,52px) 0 0}
+.bs h1{margin:0;font-weight:700!important;font-size:clamp(35px,8.6vw,96px)!important;line-height:1.05!important;letter-spacing:-.055em!important;background:linear-gradient(100deg,#D9FFF5,var(--aur) 26%,var(--cy) 52%,#B178FF 80%,#FF7BE0);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] .bs h1{background-image:linear-gradient(100deg,#07624F,#0A7C94 40%,#5B2FC4 80%,#A81F8C)}
+.bs-l{margin:10px 0 clamp(20px,3vw,34px);max-width:36em;font-size:clamp(17px,1.7vw,21px);line-height:1.45;color:var(--tx)}
+.blg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.bl{--c:#00E8B5;position:relative;grid-column:span 4;display:flex;flex-direction:column;justify-content:flex-end;min-height:290px;padding:20px 22px 22px;border:1.5px solid color-mix(in srgb,var(--c) 62%,transparent);border-radius:26px;background:linear-gradient(200deg,color-mix(in srgb,var(--c) 26%,#081223),#081223 58%);color:#fff;text-decoration:none;overflow:hidden;transition:transform .2s,border-color .2s}
+.bl:hover{transform:translateY(-3px);border-color:var(--c)}.bl:focus-within{border-color:var(--c)}
+.bl h2{margin:0;font-size:clamp(19px,2vw,26px)!important;line-height:1.2!important;color:#fff}
+.bl h2 a{color:inherit;text-decoration:none;outline-offset:4px}.bl h2 a::after{content:"";position:absolute;inset:0;border-radius:24px}
+.bl p{margin:7px 0 0;font-size:16px;line-height:1.42;color:#CFDFEC}
+.bl>img{position:absolute;right:14px;top:12px;width:min(56%,186px);height:auto}
+.bl-w{grid-column:span 8;padding-right:40%}.bl-w>img{width:min(37%,300px);top:50%;right:22px;transform:translateY(-50%)}
+.bl-k{grid-column:span 6;min-height:230px;padding-right:42%}.bl-k>img{width:min(37%,196px);top:50%;transform:translateY(-50%)}
+.ch-l{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ch-l a{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:21px;background:rgba(255,255,255,.12);color:#fff;font-size:15px;font-weight:500;text-decoration:none}.ch-l a:hover{background:#fff;color:#1B1040}
+@media(max-width:900px){.bl{grid-column:span 6}.bl-w{grid-column:1/-1}.bl-k{padding-right:22px;min-height:290px}.bl-k>img{width:min(56%,186px);top:12px;transform:none}}
+@media(max-width:560px){.blg{gap:10px}.bl{min-height:232px;padding:14px 14px 16px;border-radius:22px}.bl h2{font-size:16.5px!important;letter-spacing:-.035em!important}.bl p{font-size:15px;line-height:1.36;margin-top:5px}.bl>img{width:112px;right:50%;margin-right:-56px;top:10px}
+ .bl-w{min-height:0;padding:18px 16px}.bl-w h2{font-size:24px!important;padding-right:122px}.bl-w p{padding-right:122px;font-size:16px}.bl-w>img{width:126px;top:8px;right:10px;margin:0;transform:none}.ch-l a{padding:0 13px}
+ .bimg{width:104px;margin:-4px 0 4px 10px}.qayt span{display:none}.qayt{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){.bl{transition:none}}
+html:not([data-theme="light"]) .btn.sun,html:not([data-theme="light"]) .btn.pri{background:linear-gradient(100deg,#00E8B5,#38D6FF)!important;color:#03121C!important;border-color:transparent!important;box-shadow:none!important}
+html:not([data-theme="light"]) .acct{border-color:rgba(0,232,181,.7)!important;box-shadow:none!important;background:rgba(0,232,181,.1)!important}
+@media(max-width:720px){header .bar{height:auto!important;flex-wrap:wrap!important;padding-top:9px!important;padding-bottom:9px!important;row-gap:9px!important}header .bar nav{order:9!important;flex:1 0 100%!important;margin:0!important}header .bar .logo{margin-right:auto}}
+@media(max-width:560px){header:has(.qayt):has(.langs) .logo{display:none!important}header:has(.langs) .bar{column-gap:8px!important}}
+html[data-theme="light"] :is(.note,.empty){background-color:rgba(255,255,255,.92)!important}
+.quiz-head{display:flow-root;max-width:none!important}
+@media(max-width:560px){header:has(.qayt):has(.langs) .mus{display:none!important}}

@@ -2,20 +2,20 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<script>(function(){var t='light';try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var t='dark';try{var s=localStorage.getItem('tema');if(s==='dark'||s==='light')t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
 <script src="/tg.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Huquqiy maʼlumot — alisher.live</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="description" content="alisher.live saytidan foydalanish shartlari, maxfiylik siyosati, mualliflik huquqi, reklama qoidalari va ogohlantirishlar.">
-<meta name="theme-color" content="#07080B">
+<meta name="theme-color" content="#030812">
 <link rel="canonical" href="https://alisher.live/huquqiy.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Geist+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
@@ -23,7 +23,7 @@
   --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.17);
   --tx:#F3F4F6; --tx2:#A4A9B5; --tx3:#6F7581;
   --amber:#FFB547; --ember:#FF7A45; --ok:#3DDC97; --bad:#FF6B6B;
-  --f-d:"Geist",Onest,system-ui,sans-serif; --f-b:Onest,system-ui,sans-serif; --f-m:"Geist Mono",ui-monospace,Menlo,monospace;
+  --f-d:Onest,system-ui,sans-serif; --f-b:Onest,system-ui,sans-serif; --f-m:"Geist Mono",ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
@@ -200,21 +200,20 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
 @media (max-width:520px){html footer.sf .sf-grid{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:32px}}
 </style>
 <style id="nav-fix">@media(max-width:900px){header .wrap{padding-left:16px!important;padding-right:16px!important}}header nav,.bar nav,.top nav{min-width:0;overflow-x:auto;scrollbar-width:none}header nav::-webkit-scrollbar,.bar nav::-webkit-scrollbar{display:none}header nav a,.bar nav a{white-space:nowrap;flex:none}@media(min-width:900px) and (max-width:1439px){header nav a{padding-left:9px!important;padding-right:9px!important;font-size:13.5px!important}}@media(min-width:1200px){header .bar{width:auto!important;max-width:min(1440px,calc(100% - 40px))!important}}</style>
+<link rel="stylesheet" href="/fon.css">
+<style>.wrap{padding-left:16px;padding-right:16px}main{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,40px)!important}@media(max-width:900px){table{display:block;overflow-x:auto}}</style>
 </head>
 <body>
-<div class="bgv" id="bgv" aria-hidden="true"><canvas class="leaves"></canvas></div>
 
 
 <header>
   <div class="wrap bar">
     <a class="logo" href="/" aria-label="alisher.live bosh sahifa"><span class="logo-t">a</span><span>alisher.live</span></a>
     <nav class="top" aria-label="Asosiy menyu">
-      <a href="/">Bosh sahifa</a>
+      <a href="/vositalar.html">Vositalar</a>
       <a href="/testlar.html">Testlar</a>
       <a href="/avtotest.html">Haydovchilik</a>
-      <a href="/viktorina.html">Viktorina</a>
-      <a href="/taqdimot.html">Taqdimot</a><a href="/vositalar.html">Vositalar</a><a href="/manbalar.html">Manbalar</a>
-      <a href="/viktorina.html#board">Reyting</a>
+      <a href="/manbalar.html">Manbalar</a>
       <a href="/#donate">Donat</a>
       <a href="/#contact">Aloqa</a>
     </nav>
@@ -406,7 +405,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
 (function(){
   var b = document.getElementById('thm'); if (!b) return;
   var meta = document.querySelector('meta[name="theme-color"]');
-  function set(t){ document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('theme', t); } catch (e) {}
+  function set(t){ document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('tema', t); } catch (e) {}
     if (meta) meta.setAttribute('content', t === 'light' ? '#F5F6F8' : '#07080B');
     b.setAttribute('aria-label', t === 'light' ? 'Qora rejimga oʻtish' : 'Oq rejimga oʻtish'); b.title = b.getAttribute('aria-label'); }
   set(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
@@ -527,5 +526,6 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hash.indexOf("tgWebApp")<0)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});</script>
+<script src="/fon.js" defer></script>
 </body>
 </html>
