@@ -1,8 +1,9 @@
 /* alisher.live — vositalar uchun umumiy yordamchilar.
+   AI — rezyume matnini yaxshilash (Worker'ga GEMINI_KEY qoʻyilgach true qilinadi).
    PROC_API — «Jarayonlar boti» Worker manzili. Boʻsh boʻlsa xato xabari pochta orqali yuboriladi. */
 (function () {
   'use strict';
-  var V = window.V = { PROC_API: '', SITE: 'https://alisher.live/', MAIL: 'mralisheruz1@gmail.com' };
+  var V = window.V = { PROC_API: 'https://alisher-jarayon.abdurahimovalishera.workers.dev', AI: false, SITE: 'https://alisher.live/', MAIL: 'mralisheruz1@gmail.com' };
   var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
   V.$ = function (s, r) { return (r || document).querySelector(s); };
   V.$$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
