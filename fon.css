@@ -18,7 +18,7 @@ html[data-theme="light"] header{background:rgba(255,255,255,.95)!important}
 .qayt:hover{background:rgba(0,232,181,.24)}html[data-theme="light"] .qayt{border-color:#0B8F73;background:#fff}
 .bimg{float:right;width:clamp(104px,17vw,200px);height:auto;margin:-10px 0 6px 14px;pointer-events:none}
 .lead,.hero p,.thero p,.quiz-head .sub{color:var(--tx)!important}.hero.wrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
-html:not([data-theme="light"]) :is(.mode,.dir,.cat,.thero,.note,.form,.item,.tcard,.stage,.st,.sd-don,.ad-slot,.empty){background-color:#0A1526!important}
+html:not([data-theme="light"]) :is(.mode,.dir,.cat,.thero,.note,.form,.item,.tcard,.stage,.bento .st,.sd-don,.ad-slot,.empty){background-color:#0A1526!important}
 /* bosh sahifa */
 .bs{padding:clamp(22px,4vw,52px) 0 0}
 .bs h1{margin:0;font-weight:700!important;font-size:clamp(35px,8.6vw,96px)!important;line-height:1.05!important;letter-spacing:-.055em!important;background:linear-gradient(100deg,#D9FFF5,var(--aur) 26%,var(--cy) 52%,#B178FF 80%,#FF7BE0);-webkit-background-clip:text;background-clip:text;color:transparent}

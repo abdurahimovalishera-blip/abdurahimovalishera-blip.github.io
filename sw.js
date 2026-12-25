@@ -1,5 +1,5 @@
 /* Ilova kabi ishlash: vositalar internetsiz ham ochiladi. Fayllar oʻzgarganda VER ni oshiring */
-var VER = 'al-v4';
+var VER = 'al-v5';
 var ASOS = ['vositalar.html', 'summa.html', 'alifbo.html', 'kredit.html', 'valyuta.html', 'qr.html', 'pdf.html', 'savol.html', 'bellashuv.html', 'xarakter.html', 'rezyume.html', 'test-tuzish.html', 'nishonlar.html', 'v.css', 'v.js', 'soz.js', 'savollar.js', 'nishon.js', 'kasblar.js', 'pdfyoz.js', 'lib/qrcode.js', 'kurs.json', 'favicon.svg', 'fon.css', 'fon.js'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VER).then(function (c) { return Promise.all(ASOS.map(function (u) { return c.add(u).catch(function () {}); })); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x.indexOf('al-') === 0 && x !== VER; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });

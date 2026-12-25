@@ -983,7 +983,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
    ========================================================= */
 const CONFIG = {
   API_URL: 'https://alisher-contact.abdurahimovalishera.workers.dev',  // Cloudflare Worker manzili
-  GOOGLE_ID: '',  // Google Cloud'dagi OAuth Client ID. Boʻsh boʻlsa Google tugmasi chiqmaydi
+  GOOGLE_ID: '745675564240-p1pcnbq4ruvqk98ahrt6dkd2e5nl704c.apps.googleusercontent.com',  // Google Cloud'dagi OAuth Client ID. Boʻsh boʻlsa Google tugmasi chiqmaydi
   GOOGLE_API: 'https://alisher-jarayon.abdurahimovalishera.workers.dev/google',
   BOT_USERNAME: 'Alishel_bot',                                           // @ belgisisiz
   LINKS: {
@@ -1562,7 +1562,7 @@ function googleBox(box) {
         const code = r.ok && (await r.json()).code; if (!code) return toast(t('net_err'));
         const a = await api('/tglink?c=' + code), st = a.data && a.data.status;
         if (st === 'ok') return afterLogin(a.data);
-        if (st === 'need_name') return dialog(d => { d.appendChild(el('h3', '', t('tg_name_title'))); d.appendChild(el('p', '', t('tg_name_sub'))); nameField(d, a.data.suggest || '', name => register(name, { link: code })); });
+        if (st === 'need_name') return dialog(d => { d.appendChild(el('h3', '', t('tg_name_title'))); d.appendChild(el('p', '', { uz: 'Google orqali kirdingiz. Reytingda koʻrinadigan ismni tanlang.', ru: 'Вы вошли через Google. Выберите имя для рейтинга.', en: 'Signed in with Google. Pick a name for the leaderboard.' }[S.lang] || '')); nameField(d, a.data.suggest || '', name => register(name, { link: code })); });
         toast(t('net_err'));
       } catch (e) { toast(t('net_err')); }
     } });
