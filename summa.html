@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Summani soʻz bilan yozish — alisher.live</title>
+<meta name="description" content="Raqamni soʻz bilan yozish: oʻzbekcha lotin, yangi lotin, kirill, ruscha va inglizcha. Shartnoma, ishonchnoma va toʻlov hujjatlari uchun.">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#DCE6DD">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Onest:wght@400;600&display=swap">
+<link rel="stylesheet" href="v.css">
+<style>
+body{background:#DCE6DD;color:#17402F;font-family:Onest,system-ui,sans-serif;padding:14px}
+a{color:inherit}
+main{max-width:640px;min-height:calc(100vh - 28px);margin:auto;padding:16px 20px 26px;background:#F6FAF5;border:1px solid #6E9A83;outline:1px solid #6E9A83;outline-offset:-6px;display:flex;flex-direction:column;gap:20px}
+h1{font:700 34px/1.12 'PT Serif',serif}
+h2{font:700 22px/1.2 'PT Serif',serif}
+label{font-size:14px}
+#sum{width:100%;height:66px;border:0;border-bottom:2px solid #17402F;border-radius:0;background:none;font:700 clamp(26px,9.5vw,38px) 'PT Serif',serif;padding:0;outline-offset:4px}
+.words{min-height:152px;font:400 23px/38px 'PT Serif',serif;background:repeating-linear-gradient(transparent 0 37px,#B5CDBF 37px 38px);overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select{width:100%;height:48px;border:1px solid #17402F;border-radius:0;background:#F6FAF5;padding:0 10px;font-size:16px}
+.seg{display:flex;border:1px solid #17402F;overflow-x:auto}
+.seg button{flex:1 0 auto;height:48px;padding:0 12px;border:0;background:none;font-weight:600;font-size:14px}
+.seg [aria-pressed=true]{background:#17402F;color:#fff}
+.main{height:58px;border:0;background:#17402F;color:#fff;font-weight:600;font-size:17px}
+.list{display:flex;flex-direction:column}
+.list button{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;text-align:left;border:0;border-top:1px solid #B5CDBF;background:none;padding:12px 0;min-height:56px;line-height:1.4}
+.list b{font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px}
+.chk input[type=checkbox]{width:22px;height:22px;accent-color:#17402F;margin:0}
+.chk input[type=number]{width:70px;height:40px;border:1px solid #17402F;background:none;padding:0 8px}
+.note{font-size:14px;color:#3C6350}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.quick button{height:44px;padding:0 14px;border:1px solid #6E9A83;background:none;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="vositalar.html">← Vositalar</a>
+  <h1>Summa soʻz bilan</h1>
+  <div><label for="sum">Summa (tiyinni vergul bilan yozing)</label><input id="sum" inputmode="decimal" autocomplete="off" value="1 250 000"></div>
+  <div class="words" id="w" aria-live="polite"></div>
+  <div class="seg" id="til" role="group" aria-label="Til va yozuv"></div>
+  <button class="main" id="cp">Nusxa olish</button>
+  <div class="row">
+    <div><label for="cur">Pul birligi</label><select id="cur"></select></div>
+    <div><label for="ty">Tiyin</label><select id="ty"><option value="auto">Boʻlsa yozilsin</option><option value="ha">Doim yozilsin</option><option value="yoq">Yozilmasin</option></select></div>
+  </div>
+  <section><h2>Hujjatga tayyor koʻrinishlar</h2><div class="list" id="forms" style="margin-top:8px"></div></section>
+  <section><h2>Shu summadagi QQS</h2>
+    <div class="chk"><label for="qs" style="font-size:16px">Stavka, %</label><input type="number" id="qs" min="0" max="100" step="0.1" value="12"></div>
+    <div class="list" id="qqs"></div>
+  </section>
+  <section><h2>Tez tanlash</h2><div class="quick" id="quick" style="margin-top:10px"></div></section>
+  <p class="note">Hisob telefoningizning oʻzida bajariladi, raqamlar hech qayerga yuborilmaydi. Eng katta qiymat: 999 trillion.</p>
+  <button class="xato" data-xato style="align-self:flex-start">Xato topdingizmi?</button>
+</main>
+<script src="v.js"></script><script src="soz.js"></script>
+<script>
+{
+const $=V.$, T=[['lotin','Lotin'],['yangi','Yangi lotin'],['kirill','Кирилл'],['ru','Русский'],['en','English']];
+let til=V.get('summa_til','lotin'), ishlatildi=false;
+$('#cur').innerHTML=Object.keys(SOZ.CUR).map(k=>`<option value="${k}">${SOZ.CUR[k].n}</option>`).join('');
+$('#quick').innerHTML=[100000,500000,1000000,5000000,12500000,100000000,1000000000].map(n=>`<button data-n="${n}">${V.sp(n)}</button>`).join('');
+const parse=()=>{let s=$('#sum').value.replace(/[^\d.,]/g,'').replace(/\./g,',');const i=s.lastIndexOf(',');let w=s,f=null;
+  if(i>=0&&s.length-i-1<=2){w=s.slice(0,i);f=s.slice(i+1);}w=w.replace(/,/g,'').replace(/^0+(?=\d)/,'').slice(0,15)||'0';return{w,f:f?+(f+'0').slice(0,2):null,typing:i>=0&&s.length-i-1<=2};};
+const FMT={lotin:['Jami','shu jumladan QQS','soʻm'],yangi:['Jami','şu jumladan QQS','söm'],kirill:['Жами','шу жумладан ҚҚС','сўм'],ru:['Всего','в том числе НДС','сум'],en:['Total','including VAT','soums']};
+function calc(){
+  const {w,f}=parse(),cur=$('#cur').value,ty=$('#ty').value,fr=ty==='yoq'?null:ty==='ha'?(f||0):f;
+  const r=SOZ.soz(w,fr,til,cur);$('#w').textContent=r.toliq;
+  const c=SOZ.CUR[cur],uz=til!=='ru'&&til!=='en';
+  const birlik=cur==='yoq'?'':til==='ru'?SOZ.soz(w,null,'ru',cur).toliq.toLowerCase().replace(SOZ.soz(w,null,'ru','yoq').toliq.toLowerCase(),'').trim():uz?SOZ.soz('0',null,til,cur).toliq.split(' ').slice(1).join(' '):SOZ.soz(w,null,'en',cur).toliq.split(' ').slice(-1)[0];
+  const num=V.sp(w)+(fr!=null?','+('0'+fr).slice(-2):''), F=FMT[til];
+  const L=[`${num} (${r.son}) ${birlik}`.trim(),`${num} ${birlik} (${r.toliq})`.replace('  ',' '),`${F[0]}: ${num} ${birlik}. ${r.toliq}.`.replace(' .','.')];
+  $('#forms').innerHTML=L.map(x=>`<button data-t="${V.esc(x)}"><span>${V.esc(x)}</span><b>Nusxa</b></button>`).join('');
+  const q=Math.max(0,Math.min(100,+$('#qs').value||0)),jami=(+w)+(f||0)/100,y=x=>{const t=Math.round(x*100);return{w:String(Math.floor(t/100)),f:t%100};};
+  const bor=y(jami*q/(100+q)),ust=y(jami*q/100),yo=(o,n)=>{const s=SOZ.soz(o.w,o.f||null,til,cur).toliq;return`<button data-t="${V.esc(`${V.sp(o.w)}${o.f?','+('0'+o.f).slice(-2):''} (${s})`)}"><span>${n}<br><strong>${V.sp(o.w)}${o.f?','+('0'+o.f).slice(-2):''}</strong><br>${V.esc(s)}</span><b>Nusxa</b></button>`;};
+  $('#qqs').innerHTML=yo(bor,'Summa ichidagi QQS')+yo(y(jami-jami*q/(100+q)),'QQSsiz summa')+yo(ust,'Ustiga qoʻshiladigan QQS')+yo(y(jami+jami*q/100),'QQS qoʻshilgan jami');
+}
+function seg(){$('#til').innerHTML=T.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===til}">${n}</button>`).join('');}
+$('#til').onclick=e=>{const b=e.target.closest('button');if(!b)return;til=b.dataset.k;V.set('summa_til',til);seg();calc();};
+$('#sum').addEventListener('input',e=>{const el=e.target,p=parse(),tail=el.value.length-el.selectionStart;if(!/\d/.test(el.value)){calc();return;}
+  const m=el.value.match(/[.,](\d{0,2})$/);el.value=V.sp(p.w)+(m?','+m[1]:'');const at=Math.max(0,el.value.length-tail);el.setSelectionRange(at,at);if(!ishlatildi){ishlatildi=true;V.used('summa');}});
+$('#cp').onclick=()=>V.copy($('#w').textContent);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)V.copy(b.dataset.t);const n=e.target.closest('[data-n]');if(n){$('#sum').value=V.sp(n.dataset.n);$('#sum').dispatchEvent(new Event('input'));scrollTo({top:0});}});
+seg();V.keep('summa',['sum','cur','ty','qs'],calc);
+}
+</script>
+</body>
+</html>

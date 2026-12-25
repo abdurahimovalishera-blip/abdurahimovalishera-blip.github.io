@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rasm va Wordni PDF qilish — alisher.live</title>
+<meta name="description" content="Rasmlar va Word (.docx) fayllarni bitta PDF ga yigʻish. Fayllar serverga yuborilmaydi, hammasi telefoningizda bajariladi.">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8FA3CF">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="v.css">
+<style>
+html{background:#F3C3A0}
+body{min-height:100vh;background:linear-gradient(#8FA3CF,#D9B3BE 48%,#F3C3A0);color:#2B1A33;font-family:Onest,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:14px 20px 30px;display:grid;gap:20px}
+a{color:inherit}h1{font-size:clamp(34px,11vw,54px);line-height:1.02;font-weight:500;letter-spacing:-.045em}
+.st{position:relative;height:250px}.st>div{position:absolute;width:148px;height:196px;padding:14px;border-radius:6px;background:#fff;box-shadow:0 18px 30px -16px rgba(43,26,51,.55);display:flex;flex-direction:column;justify-content:space-between;font-size:14px;font-weight:600}
+.drop{border:2px dashed #2B1A33;border-radius:26px;padding:18px;display:grid;gap:10px;justify-items:center;text-align:center}
+.drop.on{background:rgba(255,255,255,.5)}
+.btn{min-height:56px;border:0;border-radius:28px;padding:0 28px;background:#2B1A33;color:#fff;font-weight:600;font-size:17px}
+.btn.w{background:#fff;color:#2B1A33;font-size:18px;min-height:60px}.btn:disabled{opacity:.55}
+.l{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.l li{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:rgba(255,255,255,.75);border-radius:16px;padding:8px}
+.l img,.l .dx{width:56px;height:64px;object-fit:cover;border-radius:8px;background:#4A5C95;color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px}
+.l b{display:block;font-weight:600;font-size:15px;overflow-wrap:anywhere;line-height:1.3}.l small{font-size:13px}
+.l .a{display:flex}.l button{width:44px;height:44px;border:0;background:none;border-radius:12px}
+.o{display:grid}.o div{min-height:58px;border-top:1px solid rgba(43,26,51,.4);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.o select{height:44px;border:1px solid #2B1A33;border-radius:22px;background:transparent;padding:0 14px;font-weight:600;font-size:15px;max-width:58%}
+.pr{height:10px;border-radius:5px;background:rgba(43,26,51,.2);overflow:hidden}.pr i{display:block;height:100%;width:0;background:#2B1A33;transition:width .2s}
+#ish{position:absolute;left:-20000px;top:0;width:900px;background:#fff;color:#000}
+.n{font-size:14px;line-height:1.45}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="vositalar.html">← Vositalar</a>
+  <h1>Rasm va Word bitta PDF boʻladi.</h1>
+  <div class="st" id="st" aria-hidden="true">
+    <div style="left:calc(50% - 158px);top:24px;transform:rotate(-8deg)"><svg viewBox="0 0 130 120"><path fill="#BFD0EE" d="M0 0h130v120H0z"/><circle cx="92" cy="34" r="14" fill="#F6B36B"/><path d="M0 120V92l38-38 30 32 20-18 42 40v12z" fill="#4A5C95"/></svg>1-rasm.jpg</div>
+    <div style="left:calc(50% + 6px);top:14px;transform:rotate(7deg)"><svg viewBox="0 0 126 120"><path d="M26 6h74M0 28h126M0 44h126M0 60h96M0 84h126M0 100h70" stroke="#A89AB0" stroke-width="5"/></svg>Shartnoma.docx</div>
+  </div>
+  <div class="drop" id="dr"><button class="btn" id="qo">Fayl qoʻshish</button><span class="n">JPG, PNG, WebP yoki Word (.docx). Bir nechtasini birdan tanlash mumkin.</span><input id="f" type="file" multiple accept="image/*,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></div>
+  <ul class="l" id="l"></ul>
+  <div class="o">
+    <div><label for="ol">Qogʻoz oʻlchami</label><select id="ol"><option value="a4">A4</option><option value="a5">A5</option><option value="let">Letter</option><option value="rasm">Rasm oʻlchamida</option></select></div>
+    <div><label for="yo">Yoʻnalishi</label><select id="yo"><option value="avto">Rasmga qarab</option><option value="tik">Tik</option><option value="yot">Yotiq</option></select></div>
+    <div><label for="ch">Chetdan joy</label><select id="ch"><option value="0">Yoʻq</option><option value="10" selected>1 sm</option><option value="20">2 sm</option></select></div>
+    <div><label for="si">Sifati</label><select id="si"><option value="yu">Yuqori</option><option value="or" selected>Oʻrtacha</option><option value="ki">Kichik hajm</option></select></div>
+    <div><label for="ra">Rangi</label><select id="ra"><option value="r">Rangli</option><option value="k">Oq-qora</option></select></div>
+  </div>
+  <div class="pr" id="pr" hidden><i></i></div>
+  <button class="btn w" id="go" disabled>PDF qilish</button>
+  <p class="n">Fayllaringiz serverga yuborilmaydi: hammasi shu qurilmaning oʻzida bajariladi. Word faylidagi murakkab jadval va shriftlar biroz siljishi mumkin, PDF ichidagi matn rasm koʻrinishida boʻladi. Eski .doc faylni avval .docx qilib saqlang.</p>
+  <button class="xato" data-xato style="justify-self:start">Xato topdingizmi?</button>
+</main>
+<div id="ish" aria-hidden="true"></div>
+<script src="v.js"></script><script src="pdfyoz.js"></script>
+<script>
+{
+const $=V.$;let F=[],band=false,id=0;
+function royxat(){
+  $('#st').hidden=F.length>0;$('#go').disabled=!F.length||band;$('#go').textContent=F.length?`PDF qilish (${F.length} ta fayl)`:'PDF qilish';
+  $('#l').innerHTML=F.map((x,i)=>`<li>${x.u?`<img alt="" src="${x.u}">`:'<span class="dx">DOCX</span>'}<span><b>${V.esc(x.f.name)}</b><small>${x.f.size>1048576?(x.f.size/1048576).toFixed(1).replace('.',',')+' MB':Math.ceil(x.f.size/1024)+' KB'}</small></span><span class="a">${i?`<button data-u="${x.id}" aria-label="Yuqoriga">↑</button>`:''}<button data-b="${x.id}" aria-label="Oʻchirish">✕</button></span></li>`).join('');
+}
+function qosh(fs){Array.from(fs).forEach(f=>{const im=/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name),dx=/\.docx$/i.test(f.name);if(!im&&!dx){V.toast(/\.doc$/i.test(f.name)?'Eski .doc fayl ochilmaydi, .docx qilib saqlang':'Bu turdagi fayl ochilmaydi: '+f.name);return;}F.push({id:++id,f,dx,u:im?URL.createObjectURL(f):''});});royxat();}
+$('#qo').onclick=()=>$('#f').click();$('#f').onchange=e=>{qosh(e.target.files);e.target.value='';};
+['dragover','dragleave','drop'].forEach(n=>$('#dr').addEventListener(n,e=>{e.preventDefault();$('#dr').classList.toggle('on',n==='dragover');if(n==='drop')qosh(e.dataTransfer.files);}));
+$('#l').onclick=e=>{const u=e.target.closest('[data-u]'),b=e.target.closest('[data-b]');if(band)return;if(u){const i=F.findIndex(x=>x.id==u.dataset.u);[F[i-1],F[i]]=[F[i],F[i-1]];royxat();}if(b){const i=F.findIndex(x=>x.id==b.dataset.b);if(F[i].u)URL.revokeObjectURL(F[i].u);F.splice(i,1);royxat();}};
+const SIF={yu:[2600,.92,2.2],or:[1800,.84,1.7],ki:[1150,.68,1.25]};
+const jpg=(c,q)=>new Promise((o,n)=>c.toBlob(b=>b?b.arrayBuffer().then(a=>o(new Uint8Array(a))):n(new Error('jpg')),'image/jpeg',q));
+function canvas(src,w,h,kul){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));const x=c.getContext('2d',{willReadFrequently:kul});x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);
+  if(kul){const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){const g=p[i]*.299+p[i+1]*.587+p[i+2]*.114;p[i]=p[i+1]=p[i+2]=g;}x.putImageData(d,0,0);}return c;}
+const rasm=u=>new Promise((o,n)=>{const i=new Image();i.onload=()=>o(i);i.onerror=()=>n(new Error('Rasm ochilmadi'));i.src=u;});
+$('#go').onclick=async()=>{
+  if(band||!F.length)return;band=true;royxat();const pr=$('#pr'),bar=pr.firstElementChild;pr.hidden=false;bar.style.width='4%';
+  const [maks,q,kat]=SIF[$('#si').value],kul=$('#ra').value==='k',ol=$('#ol').value,yo=$('#yo').value,ch=+$('#ch').value*2.83465,P=[],MM=2.83465,QO={a4:[210*MM,297*MM],a5:[148*MM,210*MM],let:[612,792]};
+  try{
+    for(let n=0;n<F.length;n++){const x=F[n];
+      if(!x.dx){const im=await rasm(x.u),W=im.naturalWidth,H=im.naturalHeight,k=Math.min(1,maks/Math.max(W,H)),c=canvas(im,W*k,H*k,kul),j=await jpg(c,q);
+        let pw,ph;if(ol==='rasm'){const s=Math.min(1,842/Math.max(W,H))||1;pw=W*s+ch*2;ph=H*s+ch*2;}else{[pw,ph]=QO[ol];if(yo==='yot'||(yo==='avto'&&W>H))[pw,ph]=[ph,pw];}
+        const s=Math.min((pw-ch*2)/W,(ph-ch*2)/H),w=W*s,h=H*s;P.push({pw,ph,x:(pw-w)/2,y:(ph-h)/2,w,h,iw:c.width,ih:c.height,j,kul:false});
+      }else{
+        await V.lib('lib/jszip.min.js');await V.lib('lib/docx-preview.min.js');await V.lib('lib/html2canvas.min.js');
+        const ish=$('#ish');ish.innerHTML='';await docx.renderAsync(await x.f.arrayBuffer(),ish,null,{inWrapper:false,breakPages:true,ignoreLastRenderedPageBreak:false,useBase64URL:true,experimental:true});
+        if(document.fonts)await document.fonts.ready;const S=V.$$('section',ish);
+        for(let a=0;a<S.length;a++){const el=S[a],cs=getComputedStyle(el),W=el.offsetWidth,bir=parseFloat(cs.minHeight)||W*1.414,H=el.offsetHeight,son=Math.max(1,Math.ceil((H-8)/bir));
+          const c=await html2canvas(el,{scale:kat,backgroundColor:'#ffffff',logging:false,windowWidth:1000});
+          /* Uzun boʻlimni varaqlarga boʻlish: satr oʻrtasidan emas, boʻsh qatordan kesiladi */
+          const g0=c.getContext('2d',{willReadFrequently:true}),pt=son>1?(parseFloat(cs.paddingTop)||60)*kat:0,pb=son>1?(parseFloat(cs.paddingBottom)||60)*kat:0,vh=Math.round(bir*kat);
+          const bosh=y=>{const d=g0.getImageData(0,y,c.width,1).data;for(let i=0;i<d.length;i+=16)if(d[i]<235||d[i+1]<235||d[i+2]<235)return false;return true;};
+          let y0=0,bet=0;while(y0<c.height-4&&bet<400){const joy=bet?vh-pt-pb:vh-pb;let y1=Math.min(c.height,Math.round(y0+joy));if(y1<c.height){let z=y1;const min=y1-Math.round(vh*.25);while(z>min&&!bosh(z))z--;if(z>min)y1=z;}
+            if(bet){let v=y0;while(v<y1&&bosh(v))v++;if(v>=y1&&y1>=c.height)break;}
+            const t=document.createElement('canvas');t.width=c.width;t.height=vh;const g=t.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,t.width,t.height);g.drawImage(c,0,y0,c.width,y1-y0,0,bet?Math.round(pt):0,c.width,y1-y0);const o=kul?canvas(t,t.width,t.height,true):t,pw=W*.75,ph=bir*.75;P.push({pw,ph,x:0,y:0,w:pw,h:ph,iw:o.width,ih:o.height,j:await jpg(o,Math.max(q,.8))});y0=y1;bet++;}
+          bar.style.width=(n+(a+1)/S.length)/F.length*96+'%';}
+        ish.innerHTML='';
+      }
+      bar.style.width=(n+1)/F.length*96+'%';await new Promise(r=>setTimeout(r));
+    }
+    const b=PDFYOZ(P);bar.style.width='100%';V.used('pdf');V.save(b,(F.length===1?F[0].f.name.replace(/\.[^.]+$/,''):'hujjat')+'.pdf');V.toast(`Tayyor: ${P.length} sahifa`);
+  }catch(x){console.error(x);V.toast('Fayl ochilmadi. Boshqa fayl bilan sinab koʻring');}
+  band=false;royxat();setTimeout(()=>{pr.hidden=true;bar.style.width=0;},1200);
+};
+V.keep('pdf',['ol','yo','ch','si','ra']);royxat();
+}
+</script>
+</body>
+</html>

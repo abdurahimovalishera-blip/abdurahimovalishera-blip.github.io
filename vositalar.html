@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foydali vositalar — alisher.live</title>
+<meta name="description" content="Bepul vositalar: summani soʻz bilan yozish, kirill-lotin, valyuta kursi, kredit kalkulyatori, QR-kod, PDF, rezyume, kunlik savol va viktorina bellashuvi.">
+<link rel="icon" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080B">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=PT+Serif:wght@700&family=Unbounded:wght@700&family=JetBrains+Mono:wght@700&family=Oswald:wght@600&family=Neucha&family=Forum&family=Outfit:wght@500;700&display=swap">
+<link rel="stylesheet" href="v.css">
+<style>
+body{background:#07080B;color:#F3F4F6;font-family:Onest,system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:16px 16px 40px;display:grid;gap:20px}
+a{color:inherit;text-decoration:none}
+.h{display:flex;justify-content:space-between;align-items:center}.h a{font-size:17px;font-weight:700;min-height:44px;display:flex;align-items:center}.h a+a{font-size:15px;font-weight:600;color:#FFB547}
+h1{font-size:clamp(32px,9vw,54px);line-height:1.06;letter-spacing:-.025em}h2{font-size:21px}
+.s{display:flex;align-items:center;gap:10px;height:54px;padding:0 16px;border:1px solid #3A3E48;border-radius:14px;background:#101217}.s input{flex:1;height:100%;border:0;outline:0;background:none;font-size:17px}.s:focus-within{border-color:#FFB547}.s input::placeholder{color:#A4A9B5}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.g a{position:relative;min-height:148px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;overflow:hidden}
+.g .w{grid-column:span 2}.g b{font-size:16px;font-weight:600;line-height:1.25}
+@media(min-width:760px){.g{grid-template-columns:repeat(4,1fr)}}
+.g .nj{min-height:104px;grid-column:1/-1}.nj{background:#fff;color:#17306B;border-radius:22px;flex-direction:row!important;align-items:center;justify-content:flex-start!important}.nj span{display:flex}.nj svg{width:62px;height:62px;margin-right:-14px}
+#res{display:grid;gap:8px}#res a{display:grid;gap:2px;padding:12px 16px;border:1px solid #2B2E37;border-radius:14px;background:#101217}#res small{color:#B4B9C4;font-size:14px}
+.l{display:flex;flex-wrap:wrap;gap:8px}.l a{min-height:46px;display:flex;align-items:center;padding:0 16px;border:1px solid #3A3E48;border-radius:23px;font-size:15px;font-weight:500}
+.xato{color:#FFB547}
+</style>
+</head>
+<body>
+<main>
+  <div class="h"><a href="/">alisher<span style="color:#FFB547">.live</span></a><a href="nishonlar.html">Nishonlarim</a></div>
+  <h1>Foydali vositalar</h1>
+  <label class="s"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="#A4A9B5" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5.500"/><path d="M12.500 12.500L16 16"/></svg><input id="q" type="search" placeholder="Saytdan qidirish" aria-label="Saytdan qidirish" autocomplete="off"></label>
+  <div id="res" aria-live="polite" hidden></div>
+  <div class="g" id="g">
+    <a class="w" href="summa.html" style="border-radius:6px;background:#EEF3EC;color:#17402F;box-shadow:inset 0 0 0 5px #EEF3EC,inset 0 0 0 6px #6E9A83;padding:20px"><span style="font:700 clamp(20px,5.6vw,26px)/1.2 'PT Serif',serif">Bir million ikki yuz ellik ming soʻm</span><b>Summani soʻz bilan yozish</b></a>
+    <a href="alifbo.html" style="border-radius:26px;background:#2346E8;color:#fff"><span style="font:700 clamp(27px,9vw,38px)/1 Unbounded,sans-serif">Ш→Ş</span><b>Kirill va lotin</b></a>
+    <a href="valyuta.html" style="border-radius:4px;background:#15171B;border:1px solid #3A3E48;color:#FFD23F"><span id="kr" style="font:700 clamp(14px,4.3vw,19px)/1.5 'JetBrains Mono',monospace;white-space:pre">USD ▲
+EUR ▼
+RUB ▲</span><b style="color:#F3F4F6">Valyuta kursi</b></a>
+    <a href="savol.html" style="border-radius:12px;background:#fff;color:#16181D;padding:0;justify-content:flex-start;gap:0"><span id="oy" style="background:#C8232C;color:#fff;padding:8px 16px;font:600 14px Oswald,sans-serif;text-transform:uppercase"></span><span id="kn" style="padding:4px 16px 0;font:600 54px/1.1 Oswald,sans-serif"></span><b style="padding:0 16px 14px;margin-top:auto">Kunlik savol</b></a>
+    <a href="bellashuv.html" style="border-radius:16px;background:linear-gradient(112deg,#FF6A3D 0 50%,#0F6E74 50.4%);color:#fff"><span style="font:700 36px/1 Unbounded,sans-serif;display:flex;justify-content:space-between"><i style="font-style:normal;color:#10120F">5</i>4</span><b style="align-self:flex-start;padding:4px 9px;border-radius:7px;background:#10120F">Bellashuv</b></a>
+    <a href="kredit.html" style="border-radius:20px;background:#fff;color:#0C1418"><svg aria-hidden="true" viewBox="0 0 180 90" preserveAspectRatio="none" style="position:absolute;inset:0 0 auto;width:100%;height:88px"><path fill="#061417" d="M0 0h180v90H0z"/><path fill="#1F7A76" d="M-10 60C40 50 90 20 100-20h46C130 40 70 74-10 84z"/><path fill="#D8B27A" d="M10 100C90 80 150 30 160-20h40v60C170 70 110 100 40 110z"/></svg><span style="position:relative;color:#fff;font-size:19px;font-weight:500;letter-spacing:-.02em">2 643 555</span><b>Kredit kalkulyatori</b></a>
+    <a href="qr.html" style="border-radius:10px;background:#FF9A4D;color:#241004"><svg aria-hidden="true" viewBox="0 0 70 70" style="width:72px"><path fill="none" stroke="#241004" stroke-width="7" d="M4 4h22v22H4zM44 4h22v22H44zM4 44h22v22H4z"/><path fill="#241004" d="M12 12h6v6h-6zM52 12h6v6h-6zM12 52h6v6h-6zM42 42h8v8h-8zM58 42h11v8H58zM42 58h8v11h-8zM56 56h13v13H56z"/></svg><b>QR-kod yasash</b></a>
+    <a href="pdf.html" style="border-radius:20px;background:linear-gradient(#8FA3CF,#D9B3BE 55%,#F3C3A0);color:#2B1A33"><span style="font-size:clamp(23px,7vw,29px);line-height:1;font-weight:500;letter-spacing:-.045em">Rasm va Word → PDF</span><b>PDF qilish</b></a>
+    <a href="rezyume.html" style="border-radius:20px;background:#ECEDEF;color:#14161A"><span style="font:500 clamp(30px,9.4vw,40px)/.9 Outfit,sans-serif;letter-spacing:-.05em">Ism Familiya</span><i aria-hidden="true" style="position:absolute;right:12px;bottom:14px;width:40px;height:36px;background:#FFE46B;transform:rotate(-7deg)"></i><b>Rezyume</b></a>
+    <a href="xarakter.html" style="border-radius:4px;background:#07182B;color:#F6EBD2;border:1px solid #D9B36A"><span style="font:400 clamp(21px,6.2vw,26px)/1.05 Forum,serif">Qaysi manzilga oʻxshaysiz?</span><b>Xarakter testi</b></a>
+    <a href="test-tuzish.html" style="border-radius:14px;background:#1F4D3A;color:#F4F7F2;border:5px solid #B98A55"><span style="font:400 clamp(24px,7vw,30px)/1.05 Neucha,cursive">2-sinf, nazorat ishi</span><b>Oʻz testingizni tuzing</b></a>
+    <a class="w nj" href="nishonlar.html"><span id="nj"></span><b style="margin-left:20px">Yutuq nishonlari</b></a>
+  </div>
+  <h2>Saytning boshqa boʻlimlari</h2>
+  <div class="l"><a href="testlar.html">Testlar</a><a href="avtotest.html">Haydovchilik testi</a><a href="viktorina.html">Viktorina va reyting</a><a href="taqdimot.html">AI taqdimot</a><a href="manbalar.html">Manbalar</a></div>
+  <button class="xato" data-xato style="justify-self:start">Xato topdingizmi? Bizga yozing</button>
+</main>
+<script src="v.js"></script><script src="nishon.js"></script>
+<script>
+{
+const $=V.$,B=new Date();$('#oy').textContent=V.OY[B.getMonth()];$('#kn').textContent=B.getDate();$('#nj').innerHTML=['registon','kalon','ichan','chimyon'].map(i=>MANZIL(i)).join('');
+fetch('kurs.json').then(r=>r.json()).then(d=>{$('#kr').textContent=['USD','EUR','RUB'].map(c=>{const x=d.find(y=>y.Ccy===c),n=+x.Rate;return c+' '+(n>=1000?V.sp(Math.round(n)):n.toFixed(1).replace('.',','))+(+x.Diff>0?'▲':+x.Diff<0?'▼':'');}).join('\n');}).catch(()=>{});
+/* Qidiruv: [nom, manzil, tavsif, kalit soʻzlar]. Yangi sahifani shu roʻyxatga qoʻshing */
+const S=[['Summani soʻz bilan yozish','summa.html','Shartnoma va ishonchnoma uchun, 5 xil til va yozuv','pul raqam son harf propis прописью сумма qqs nds shartnoma ishonchnoma tiyin'],['Kirill va lotin oʻgirgich','alifbo.html','Yangi alifbo bilan birga','alifbo krill кирилл лотин перевод tarjima yozuv translit harf'],['Valyuta kursi','valyuta.html','Markaziy bank kursi va kalkulyator','dollar euro yevro rubl tenge курс валюта cbu lira'],['Kredit kalkulyatori','kredit.html','Oylik toʻlov va toʻlov jadvali','ipoteka qarz foiz bank кредит annuitet'],['Muddatli toʻlov','kredit.html','Ustama va oylik toʻlovni hisoblash','rassrochka рассрочка nasiya boʻlib toʻlash'],['QR-kod yasash','qr.html','Havola, Wi-Fi, vizitka va boshqalar','kuar код vizitka wifi vayfay skaner'],['Rasm va Wordni PDF qilish','pdf.html','Bir nechta faylni bitta PDF ga yigʻish','docx jpg png пдф birlashtirish skan'],['Rezyume tuzish','rezyume.html','12 soha uchun tayyor matnlar','cv резюме ish obyektivka maʼlumotnoma'],['Kunlik savol','savol.html','Har kuni bitta yangi savol','bilim viktorina вопрос'],['Viktorina bellashuvi','bellashuv.html','Doʻstingiz bilan bir xil savollarda','duel oʻyin doʻst вызов'],['Xarakter testi','xarakter.html','16 savol, 8 xil manzil','psixologik тест psixologiya temperament'],['Oʻz testingizni tuzing','test-tuzish.html','Oʻqituvchilar uchun, havola orqali','oʻqituvchi sinf nazorat maktab конструктор'],['Yutuq nishonlari','nishonlar.html','Toʻplagan nishonlaringiz','medal yutuq sovrin'],['Haydovchilik testi','avtotest.html','Yoʻl belgilari, chorraha, imtihon rejimi','prava пдд yhq avto guvohnoma svetofor mashina'],['Ingliz tili testlari','testlar.html#english','A1 dan C1 gacha','english английский grammatika'],['Abituriyentlar uchun testlar','testlar.html#d/abit','Matematika, tarix, ona tili','dtm imtihon universitet'],['Umumiy bilim testlari','testlar.html#d/bilim','Geografiya, koinot, texnologiya','geografiya biologiya fizika kimyo sport'],['Mantiq testi','testlar.html#d/iq','Mantiqiy fikrlash','iq mantiq логика'],['Ish suhbatiga tayyorgarlik','testlar.html#d/job','Savol va javoblar','suhbat ish собеседование'],['Viktorina va reyting','viktorina.html','8 fan, dunyo reytingi, sertifikat','quiz reyting sertifikat'],['Sertifikatni tekshirish','sert.html','Kod orqali','sertifikat kod'],['AI taqdimot','taqdimot.html','Mavzudan tayyor slaydlar','prezentatsiya powerpoint slayd презентация'],['Manbalar','manbalar.html','Oʻquv materiallari','pdf kitob referat'],['Huquqiy maʼlumot','huquqiy.html','Foydalanish shartlari va maxfiylik','maxfiylik shart cookie']];
+const M={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'s',ч:'ch',ш:'sh',ъ:'',ь:'',э:'e',ю:'yu',я:'ya',ў:'o',қ:'q',ғ:'g',ҳ:'h',ы:'i','ö':'o','ğ':'g','ş':'sh','ç':'ch'};
+const nm=s=>s.toLowerCase().replace(/[а-яёўқғҳöğşç]/g,c=>M[c]!=null?M[c]:c).replace(/[ʻʼ'`‘’´]/g,'').replace(/x/g,'h');
+const I=S.map(x=>[nm(x[0]),nm(x[2]+' '+x[3])]);
+$('#q').oninput=()=>{const q=nm($('#q').value.trim()).split(/\s+/).filter(Boolean),bor=q.length>0;$('#g').hidden=bor;$('#res').hidden=!bor;if(!bor)return;
+  const R=S.map((x,i)=>[q.every(w=>I[i][0].includes(w)||I[i][1].includes(w))?q.reduce((a,w)=>a+(I[i][0].startsWith(w)?5:I[i][0].includes(w)?3:1),0):0,x]).filter(r=>r[0]).sort((a,b)=>b[0]-a[0]);
+  $('#res').innerHTML=R.map(r=>`<a href="${r[1][1]}"><b>${r[1][0]}</b><small>${r[1][2]}</small></a>`).join('')||'<p>Hech narsa topilmadi. Boshqa soʻz bilan sinab koʻring.</p>';};
+}
+</script>
+</body>
+</html>

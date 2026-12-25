@@ -1,0 +1,22 @@
+/* alisher.live — vositalar uchun umumiy asos. Har bir sahifaning oʻz uslubi oʻz faylida. */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-size:16px;line-height:1.45;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.back{min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:600;text-decoration:none}
+.xato{min-height:44px;border:0;background:none;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:0}
+#v-toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));margin:auto;max-width:420px;padding:14px 18px;border-radius:14px;background:#14161A;color:#fff;font:600 15px/1.4 Onest,system-ui,sans-serif;text-align:center;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:99}
+#v-toast.on{opacity:1;transform:none}
+dialog.v{width:min(440px,calc(100vw - 32px));max-height:86vh;border:0;border-radius:20px;padding:22px;background:#fff;color:#14161A;font:400 16px/1.45 Onest,system-ui,sans-serif}
+dialog.v::backdrop{background:rgba(8,10,14,.6)}
+dialog.v h2{font-size:21px;line-height:1.2;margin-bottom:10px}
+dialog.v textarea{width:100%;min-height:110px;border:1.5px solid #A9AEB7;border-radius:12px;padding:12px;resize:vertical;margin:12px 0}
+dialog.v img{display:block;max-width:100%;margin:12px auto;border-radius:10px}
+dialog.v .r{display:flex;gap:10px;flex-wrap:wrap}
+dialog.v .r>*{flex:1 1 130px;min-height:50px;border-radius:12px;border:1.5px solid #14161A;background:#fff;color:#14161A;font-weight:600;font-size:16px;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:0 14px}
+dialog.v .r>.p{background:#14161A;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valyuta kursi va kalkulyatori — alisher.live</title>
+<meta name="description" content="Markaziy bank kursi: dollar, yevro, rubl va yana 70 dan ortiq valyuta. Istalgan ikki valyuta oʻrtasida hisoblash.">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#15171B">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="v.css">
+<style>
+body{background:#15171B;color:#F1EFE6;font-family:'JetBrains Mono',ui-monospace,monospace}
+main{max-width:1000px;margin:auto;padding:14px 14px 30px;display:grid;gap:20px}
+.back,.xato{color:#FFD23F}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+h1{font-size:clamp(25px,8vw,34px);line-height:1.12;text-transform:uppercase}
+.hd p{font-size:14px;text-align:right;color:#C9C7BE}
+.calc{padding:16px;background:#FFD23F;color:#15171B;display:grid;gap:10px;align-content:start}
+.calc h2{font-size:16px}
+.ln{display:grid;grid-template-columns:1fr 104px;gap:8px}
+.ln input{height:58px;border:2px solid #15171B;border-radius:0;background:#FFF3C2;padding:0 12px;font-weight:700;font-size:22px}
+.ln select{height:58px;border:0;border-radius:0;background:#15171B;color:#FFD23F;padding:0 8px;font-weight:700;font-size:18px}
+.calc button{min-height:44px;border:2px solid #15171B;background:none;font-weight:700}
+#q{width:100%;height:50px;border:1px solid #4A4F5B;border-radius:0;background:#1D2026;padding:0 14px;color:#F1EFE6}
+#q::placeholder{color:#B9B7AE}
+.board{display:grid;gap:6px}
+.r{display:grid;grid-template-columns:70px 1fr 92px;gap:6px;min-height:66px;border:0;background:none;padding:0;text-align:left;width:100%}
+.r>*{background:#23262D;display:flex;align-items:center}
+.r .c{justify-content:center;font-weight:700;font-size:21px;color:#FFD23F}
+.r .k{flex-direction:column;align-items:flex-end;justify-content:center;padding:6px 12px;background:linear-gradient(#2A2E36 0 50%,#1F2228 50%)}
+.r .k b{font-size:clamp(18px,6vw,25px);line-height:1.1}.r .k small{font-size:12px;color:#C9C7BE;text-align:right;line-height:1.25}
+.r .d{justify-content:center;font-size:14px;font-weight:700;gap:4px}
+.up{color:#6FE3A5}.dn{color:#FF9A7A}.eq{color:#C9C7BE}
+.note{font-size:14px;color:#C9C7BE;line-height:1.5}
+.all{min-height:52px;border:1px solid #FFD23F;background:none;color:#FFD23F;font-weight:700}
+@media(min-width:860px){main{grid-template-columns:1fr 340px}.hd,.end{grid-column:1/-1}.calc{grid-column:2;grid-row:2;position:sticky;top:14px}.lst{grid-column:1;grid-row:2}}
+</style>
+</head>
+<body>
+<main>
+  <div class="hd"><div><a class="back" href="vositalar.html">← VOSITALAR</a><h1>Valyuta<br>kursi</h1></div><p>Markaziy bank<br><b id="sana">…</b></p></div>
+  <section class="calc">
+    <h2>HISOBLASH</h2>
+    <div class="ln"><input id="a" inputmode="decimal" aria-label="Miqdor" value="100"><select id="ca" aria-label="Qaysi valyutadan"></select></div>
+    <button id="sw">⇅ ALMASHTIRISH</button>
+    <div class="ln"><input id="b" inputmode="decimal" aria-label="Natija"><select id="cb" aria-label="Qaysi valyutaga"></select></div>
+    <p id="bir" style="font-size:14px;font-weight:700"></p>
+  </section>
+  <section class="lst board">
+    <input id="q" type="search" placeholder="Valyuta qidirish: dollar, lira, KZT">
+    <div class="board" id="bd" aria-live="polite"></div>
+    <button class="all" id="all"></button>
+  </section>
+  <div class="end"><p class="note" id="nt"></p><button class="xato" data-xato>Xato topdingizmi?</button></div>
+</main>
+<script src="v.js"></script>
+<script>
+{
+const $=V.$;let R=[],hammasi=false,bor=0;const NAMES={};
+const num=s=>+String(s).replace(/\s|\u00a0/g,'').replace(',','.')||0;
+const fm=(n,d)=>{if(!isFinite(n))return'0';const k=d!=null?d:Math.abs(n)>=100?2:Math.abs(n)>=1?4:6;const [w,f]=n.toFixed(k).split('.');const g=(f||'').replace(/0+$/,'');return V.sp(w)+(g?','+(g.length<2?g+'0':g):'');};
+const uz=c=>c==='UZS'?1:(x=>x?num(x.Rate)/(+x.Nominal||1):0)(R.find(x=>x.Ccy===c));
+function hisob(tersi){const x=uz($('#ca').value),y=uz($('#cb').value);if(!x||!y)return;if(tersi)$('#a').value=fm(num($('#b').value)*y/x);else $('#b').value=fm(num($('#a').value)*x/y);$('#bir').textContent=`1 ${$('#ca').value} = ${fm(x/y)} ${$('#cb').value}`;V.set('val',[$('#a').value,$('#ca').value,$('#cb').value]);}
+function board(){const q=$('#q').value.trim().toLowerCase().replace(/[ʻʼ'`‘’]/g,'');const L=R.filter(x=>!q||(x.Ccy+' '+x.CcyNm_UZ).toLowerCase().replace(/[ʻʼ'`‘’]/g,'').includes(q)),n=q||hammasi?L.length:8;
+  $('#bd').innerHTML=L.slice(0,n).map(x=>{const d=num(x.Diff);return`<button class="r" data-c="${V.esc(x.Ccy)}"><span class="c">${V.esc(x.Ccy)}</span><span class="k"><b>${fm(num(x.Rate),2)}</b><small>${+x.Nominal>1?V.esc(x.Nominal)+' ta, ':''}${V.esc(x.CcyNm_UZ)}</small></span><span class="d ${d>0?'up':d<0?'dn':'eq'}">${d>0?'▲':d<0?'▼':'='} ${fm(Math.abs(d),2)}</span></button>`;}).join('')||'<p class="note">Bunday valyuta topilmadi.</p>';
+  $('#all').hidden=!!q||L.length<=8;$('#all').textContent=hammasi?'YIGʻISH':`BARCHASI (${L.length})`;}
+function qoy(d,manba){
+  const top=['USD','EUR','RUB','KZT','CNY','GBP','TRY','KGS'];d=d.filter(x=>x&&/^[A-Z]{3}$/.test(x.Ccy)&&num(x.Rate)>=0);if(!d.length)throw 0;
+  R=d.map(x=>({...x,CcyNm_UZ:String(x.CcyNm_UZ||x.Ccy).replace(/([oOgG])[‘’'`]/g,'$1ʻ')})).sort((a,b)=>{const i=top.indexOf(a.Ccy),j=top.indexOf(b.Ccy);return(i<0?99:i)-(j<0?99:j)||a.Ccy.localeCompare(b.Ccy);});
+  const s=String(R[0].Date||'');$('#sana').textContent=s;const p=s.split('.');const eski=p.length===3?(Date.now()-new Date(+p[2],p[1]-1,+p[0]))/864e5:0;
+  $('#nt').textContent=(eski>4?`Diqqat: bu kurs ${s} sanasiga tegishli, yangisi hali yuklanmadi. `:'')+'Bu Markaziy bankning rasmiy kursi. Banklar va ayirboshlash shoxobchalarida narx farq qiladi. ▲▼ belgisi oldingi kursga nisbatan oʻzgarish.';
+  const o=['UZS',...R.map(x=>x.Ccy)].map(c=>`<option>${c}</option>`).join(''),v=V.get('val',['100','USD','UZS']);$('#ca').innerHTML=o;$('#cb').innerHTML=o;$('#a').value=v[0];$('#ca').value=v[1];$('#cb').value=v[2];if(!$('#ca').value)$('#ca').value='USD';if(!$('#cb').value)$('#cb').value='UZS';board();hisob();
+}
+const ol=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();});
+/* Avval saytdagi kurs.json (har kuni yangilanadi), ichida eski boʻlsa — bankning oʻzidan */
+ol('kurs.json').then(d=>{qoy(d);}).catch(()=>{$('#nt').textContent='Kurs yuklanmadi. Internetni tekshirib, sahifani yangilang.';$('#sana').textContent='yoʻq';}).finally(()=>{const b=new Date(),s=('0'+b.getDate()).slice(-2)+'.'+('0'+(b.getMonth()+1)).slice(-2)+'.'+b.getFullYear();if(!R[0]||R[0].Date!==s)ol('https://cbu.uz/uz/arkhiv-kursov-valyut/json/').then(qoy).catch(()=>{});});
+const u=()=>{if(!bor){bor=1;V.used('valyuta');}};
+$('#a').oninput=()=>{hisob();u();};$('#b').oninput=()=>{hisob(1);u();};$('#ca').onchange=$('#cb').onchange=()=>{hisob();u();};
+$('#sw').onclick=()=>{const t=$('#ca').value;$('#ca').value=$('#cb').value;$('#cb').value=t;hisob();u();};
+$('#q').oninput=board;$('#all').onclick=()=>{hammasi=!hammasi;board();};
+$('#bd').onclick=e=>{const b=e.target.closest('[data-c]');if(b){$('#ca').value=b.dataset.c;$('#cb').value='UZS';hisob();$('.calc').scrollIntoView({block:'center'});}};
+}
+</script>
+</body>
+</html>

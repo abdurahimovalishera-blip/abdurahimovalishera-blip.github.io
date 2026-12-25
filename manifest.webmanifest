@@ -1,0 +1,20 @@
+{
+  "name": "alisher.live — testlar va foydali vositalar",
+  "short_name": "alisher.live",
+  "lang": "uz",
+  "start_url": "/vositalar.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07080B",
+  "theme_color": "#07080B",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Kunlik savol", "url": "/savol.html" },
+    { "name": "Summa soʻz bilan", "url": "/summa.html" },
+    { "name": "Haydovchilik testi", "url": "/avtotest.html" }
+  ]
+}

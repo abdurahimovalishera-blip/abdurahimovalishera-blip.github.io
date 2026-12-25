@@ -1,0 +1,594 @@
+[
+{
+"Ccy": "USD",
+"CcyNm_UZ": "AQSH dollari",
+"Nominal": "1",
+"Rate": "12058.04",
+"Diff": "-13.1",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "EUR",
+"CcyNm_UZ": "Yevro",
+"Nominal": "1",
+"Rate": "12900.90",
+"Diff": "-22.46",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "RUB",
+"CcyNm_UZ": "Rossiya rubli",
+"Nominal": "1",
+"Rate": "146.08",
+"Diff": "0.69",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "KZT",
+"CcyNm_UZ": "Qozogʻiston tengesi",
+"Nominal": "1",
+"Rate": "26.01",
+"Diff": "0.01",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "CNY",
+"CcyNm_UZ": "Xitoy yuani",
+"Nominal": "1",
+"Rate": "1798.28",
+"Diff": "-2.2",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "GBP",
+"CcyNm_UZ": "Angliya funt sterlingi",
+"Nominal": "1",
+"Rate": "15427.06",
+"Diff": "-10.72",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "TRY",
+"CcyNm_UZ": "Turkiya lirasi",
+"Nominal": "1",
+"Rate": "234.30",
+"Diff": "-0.35",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "KGS",
+"CcyNm_UZ": "Qirgʻiz somi",
+"Nominal": "1",
+"Rate": "137.84",
+"Diff": "-0.15",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "TJS",
+"CcyNm_UZ": "Tojikiston somonisi",
+"Nominal": "1",
+"Rate": "1300.06",
+"Diff": "-3.52",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "TMT",
+"CcyNm_UZ": "Turkmaniston manati",
+"Nominal": "1",
+"Rate": "3445.15",
+"Diff": "-3.75",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "AED",
+"CcyNm_UZ": "BAA dirhami",
+"Nominal": "1",
+"Rate": "3282.80",
+"Diff": "-3.83",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "SAR",
+"CcyNm_UZ": "Saudiya Arabistoni riali",
+"Nominal": "1",
+"Rate": "3214.71",
+"Diff": "-3.15",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "KRW",
+"CcyNm_UZ": "Koreya Respublikasi voni",
+"Nominal": "1",
+"Rate": "9.01",
+"Diff": "-0.05",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "JPY",
+"CcyNm_UZ": "Yaponiya iyenasi",
+"Nominal": "1",
+"Rate": "74.61",
+"Diff": "-0.12",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "CHF",
+"CcyNm_UZ": "Shveytsariya franki",
+"Nominal": "1",
+"Rate": "13944.77",
+"Diff": "13.85",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "AZN",
+"CcyNm_UZ": "Ozarbayjon manati",
+"Nominal": "1",
+"Rate": "7092.96",
+"Diff": "-7.71",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "BDT",
+"CcyNm_UZ": "Bangladesh takasi",
+"Nominal": "1",
+"Rate": "96.35",
+"Diff": "-0.14",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "BHD",
+"CcyNm_UZ": "Bahrayn dinori",
+"Nominal": "1",
+"Rate": "31984.19",
+"Diff": "-34.75",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "BND",
+"CcyNm_UZ": "Bruney dollari",
+"Nominal": "1",
+"Rate": "9271.14",
+"Diff": "-4.36",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "BRL",
+"CcyNm_UZ": "Braziliya reali",
+"Nominal": "1",
+"Rate": "2133.64",
+"Diff": "5.93",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "BYN",
+"CcyNm_UZ": "Belarus rubli",
+"Nominal": "1",
+"Rate": "3995.90",
+"Diff": "6.76",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "CAD",
+"CcyNm_UZ": "Kanada dollari",
+"Nominal": "1",
+"Rate": "8398.72",
+"Diff": "27.61",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "CUP",
+"CcyNm_UZ": "Kuba pesosi",
+"Nominal": "1",
+"Rate": "502.42",
+"Diff": "-0.54",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "CZK",
+"CcyNm_UZ": "Chexiya kronasi",
+"Nominal": "1",
+"Rate": "528.17",
+"Diff": "0.29",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "DKK",
+"CcyNm_UZ": "Daniya kronasi",
+"Nominal": "1",
+"Rate": "1725.91",
+"Diff": "-2.84",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "DZD",
+"CcyNm_UZ": "Jazoir dinori",
+"Nominal": "1",
+"Rate": "86.06",
+"Diff": "-0.13",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "EGP",
+"CcyNm_UZ": "Misr funti",
+"Nominal": "1",
+"Rate": "224.01",
+"Diff": "0.14",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "AFN",
+"CcyNm_UZ": "Afgʻoniston afgʻonisi",
+"Nominal": "1",
+"Rate": "179.20",
+"Diff": "-0.95",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "ARS",
+"CcyNm_UZ": "Argentina pesosi",
+"Nominal": "1",
+"Rate": "7.41",
+"Diff": "-0.02",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "GEL",
+"CcyNm_UZ": "Gruziya larisi",
+"Nominal": "1",
+"Rate": "4668.23",
+"Diff": "-5.07",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "HKD",
+"CcyNm_UZ": "Gonkong dollari",
+"Nominal": "1",
+"Rate": "1539.25",
+"Diff": "-2.3",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "HUF",
+"CcyNm_UZ": "Vengriya forinti",
+"Nominal": "1",
+"Rate": "35.23",
+"Diff": "-0.09",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "IDR",
+"CcyNm_UZ": "Indoneziya rupiyasi",
+"Nominal": "10",
+"Rate": "6.54",
+"Diff": "-0.02",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "ILS",
+"CcyNm_UZ": "Isroil shekeli",
+"Nominal": "1",
+"Rate": "3616.80",
+"Diff": "-14.38",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "INR",
+"CcyNm_UZ": "Hindiston rupiyasi",
+"Nominal": "1",
+"Rate": "129.94",
+"Diff": "-0.74",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "IQD",
+"CcyNm_UZ": "Iroq dinori",
+"Nominal": "1",
+"Rate": "7.95",
+"Diff": "-0.01",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "IRR",
+"CcyNm_UZ": "Eron riali",
+"Nominal": "10",
+"Rate": "0.06",
+"Diff": "0",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "ISK",
+"CcyNm_UZ": "Islandiya kronasi",
+"Nominal": "1",
+"Rate": "94.86",
+"Diff": "0.11",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "JOD",
+"CcyNm_UZ": "Iordaniya dinori",
+"Nominal": "1",
+"Rate": "17007.11",
+"Diff": "-18.48",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "AUD",
+"CcyNm_UZ": "Avstraliya dollari",
+"Nominal": "1",
+"Rate": "7840.14",
+"Diff": "14.42",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "KHR",
+"CcyNm_UZ": "Kambodja riyeli",
+"Nominal": "1",
+"Rate": "2.96",
+"Diff": "0",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "KWD",
+"CcyNm_UZ": "Quvayt dinori",
+"Nominal": "1",
+"Rate": "38884.36",
+"Diff": "-29.7",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "LAK",
+"CcyNm_UZ": "Laos kipi",
+"Nominal": "1",
+"Rate": "0.53",
+"Diff": "0",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "LBP",
+"CcyNm_UZ": "Livan funti",
+"Nominal": "1",
+"Rate": "0.13",
+"Diff": "0",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "LYD",
+"CcyNm_UZ": "Liviya dinori",
+"Nominal": "1",
+"Rate": "1841.09",
+"Diff": "-2.14",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "MAD",
+"CcyNm_UZ": "Marokash dirhami",
+"Nominal": "1",
+"Rate": "1165.62",
+"Diff": "-0.32",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "MDL",
+"CcyNm_UZ": "Moldaviya leyi",
+"Nominal": "1",
+"Rate": "642.41",
+"Diff": "-8.39",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "MMK",
+"CcyNm_UZ": "Myanma kyati",
+"Nominal": "1",
+"Rate": "5.74",
+"Diff": "-0.01",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "MNT",
+"CcyNm_UZ": "Mongoliya tugriki",
+"Nominal": "1",
+"Rate": "3.33",
+"Diff": "-0.01",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "MXN",
+"CcyNm_UZ": "Meksika pesosi",
+"Nominal": "1",
+"Rate": "603.25",
+"Diff": "0.22",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "MYR",
+"CcyNm_UZ": "Malayziya ringgiti",
+"Nominal": "1",
+"Rate": "2887.81",
+"Diff": "4.81",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "NOK",
+"CcyNm_UZ": "Norvegiya kronasi",
+"Nominal": "1",
+"Rate": "1216.30",
+"Diff": "2.92",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "NZD",
+"CcyNm_UZ": "Yangi Zelandiya dollari",
+"Nominal": "1",
+"Rate": "6488.43",
+"Diff": "12.26",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "OMR",
+"CcyNm_UZ": "Ummon riali",
+"Nominal": "1",
+"Rate": "31319.58",
+"Diff": "-34.03",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "PHP",
+"CcyNm_UZ": "Filippin pesosi",
+"Nominal": "1",
+"Rate": "187.87",
+"Diff": "0.18",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "PKR",
+"CcyNm_UZ": "Pokiston rupiyasi",
+"Nominal": "1",
+"Rate": "43.68",
+"Diff": "0.02",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "PLN",
+"CcyNm_UZ": "Polsha zlotiyi",
+"Nominal": "1",
+"Rate": "2909.69",
+"Diff": "-9.85",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "QAR",
+"CcyNm_UZ": "Qatar riali",
+"Nominal": "1",
+"Rate": "3308.74",
+"Diff": "-4.32",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "RON",
+"CcyNm_UZ": "Ruminiya leyi",
+"Nominal": "1",
+"Rate": "2411.80",
+"Diff": "-4.55",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "RSD",
+"CcyNm_UZ": "Serbiya dinori",
+"Nominal": "1",
+"Rate": "109.51",
+"Diff": "-0.2",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "AMD",
+"CcyNm_UZ": "Armaniston drami",
+"Nominal": "1",
+"Rate": "33.73",
+"Diff": "0.09",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "SDG",
+"CcyNm_UZ": "Sudan funti",
+"Nominal": "1",
+"Rate": "20.09",
+"Diff": "-0.02",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "SEK",
+"CcyNm_UZ": "Shvetsiya kronasi",
+"Nominal": "1",
+"Rate": "1147.41",
+"Diff": "-1.38",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "SGD",
+"CcyNm_UZ": "Singapur dollari",
+"Nominal": "1",
+"Rate": "9271.14",
+"Diff": "-4.36",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "SYP",
+"CcyNm_UZ": "Suriya funti",
+"Nominal": "1",
+"Rate": "98.82",
+"Diff": "-0.12",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "THB",
+"CcyNm_UZ": "Tailand bati",
+"Nominal": "1",
+"Rate": "353.97",
+"Diff": "0.5",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "TND",
+"CcyNm_UZ": "Tunis dinori",
+"Nominal": "1",
+"Rate": "3884.05",
+"Diff": "-9.49",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "UAH",
+"CcyNm_UZ": "Ukraina grivnasi",
+"Nominal": "1",
+"Rate": "267.16",
+"Diff": "0.28",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "UYU",
+"CcyNm_UZ": "Urugvay pesosi",
+"Nominal": "1",
+"Rate": "290.28",
+"Diff": "0",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "VES",
+"CcyNm_UZ": "Venesuela bolivari",
+"Nominal": "1",
+"Rate": "12.73",
+"Diff": "-0.03",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "VND",
+"CcyNm_UZ": "Vyetnam dongi",
+"Nominal": "10",
+"Rate": "4.62",
+"Diff": "0",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "XDR",
+"CcyNm_UZ": "SDR (XVJ hisob birligi)",
+"Nominal": "1",
+"Rate": "16023.59",
+"Diff": "-21.29",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "YER",
+"CcyNm_UZ": "Yaman riali",
+"Nominal": "1",
+"Rate": "51.02",
+"Diff": "-0.05",
+"Date": "23.12.2026"
+},
+{
+"Ccy": "ZAR",
+"CcyNm_UZ": "Janubiy Afrika randi",
+"Nominal": "1",
+"Rate": "677.41",
+"Diff": "-3.45",
+"Date": "23.12.2026"
+}
+]

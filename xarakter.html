@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xarakteringiz qaysi manzilga oʻxshaydi? — alisher.live</title>
+<meta name="description" content="16 savolli koʻngilochar test: xarakteringiz Samarqandga oʻxshaydimi yoki Chimyon togʻlariga? 8 xil natija, kuchli tomonlar va mos ishlar.">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07182B">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Onest:wght@400;600&display=swap">
+<link rel="stylesheet" href="v.css">
+<style>
+body{background:#07182B;color:#F6EBD2;font-family:Onest,system-ui,sans-serif}
+main{max-width:520px;min-height:100vh;margin:auto;padding:14px 24px 28px;display:flex;flex-direction:column;gap:18px}
+a,.xato{color:#F0D9A8}
+h1,h2,.f{font-family:Forum,Georgia,serif;font-weight:400}
+h1{font-size:clamp(36px,11.4vw,48px);line-height:1.05;text-align:center}h2{font-size:27px;line-height:1.15}
+.ark{position:relative;flex:1;min-height:430px;margin:0 -2px}.ark svg{position:absolute;inset:0;width:100%;height:100%}
+.ark div{position:absolute;left:0;right:0;top:50%;text-align:center;color:#fff}.ark b{display:block;font:400 92px/1 Forum,serif}.ark span{font-size:18px;font-weight:600}
+.b{min-height:62px;border:0;background:#E8C27A;color:#07182B;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);font-weight:600;font-size:18px;padding:0 30px;width:100%}
+.b.s{background:#12395A;color:#F6EBD2}
+.n{font-size:14px;line-height:1.45;text-align:center;color:#D9CDB2}
+.p{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}.p i{height:6px;background:#1D4058}.p .y{background:#E8C27A}
+.q{font:400 clamp(28px,8.4vw,36px)/1.15 Forum,serif;min-height:128px;display:flex;align-items:center}
+.o{display:grid;gap:12px}.o button{min-height:92px;border:1.5px solid #D9B36A;border-radius:4px;background:#0C2A41;color:#F6EBD2;padding:14px 18px;text-align:left;font-size:18px;line-height:1.4}.o button:hover{background:#12395A}
+.r{width:min(74vw,290px);margin:0 auto}
+.k{display:grid;gap:12px}.k div{display:grid;grid-template-columns:1fr 1fr;font-size:15px;gap:5px}.k span:nth-child(2){text-align:right}.k p{grid-column:1/-1;height:12px;background:#1C7C8A;display:flex}.k p i{background:#E8C27A;border-right:3px solid #07182B}
+.t{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0 0}.t li{border:1px solid #D9B36A;padding:7px 13px;font-size:15px}
+.al{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.al button{border:0;background:none;padding:0;color:inherit;font-size:13px;line-height:1.25}
+section{display:grid;gap:8px;line-height:1.55}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script src="v.js"></script><script src="nishon.js"></script>
+<script>
+{
+const $=V.$,m=$('#m');
+/* [oʻq, birinchi javob harfi, savol, birinchi javob, ikkinchi javob]. T/I — davraga yoki oʻziga, R/E — reja yoki erkinlik, A/Y — aql yoki yurak */
+const Q=[
+['TI','T','Dam olish kuni sizga koʻproq nima yoqadi?','Doʻstlar bilan yigʻilib, biror joyga borish','Uyda yoki tabiatda tinch oʻtirish'],
+['RE','R','Sayohatga chiqyapsiz. Qanday tayyorlanasiz?','Yoʻl, vaqt va xarajatni oldindan yozib chiqaman','Yoʻlga chiqaman, qolganini joyida koʻraman'],
+['AY','A','Doʻstingiz muammosini aytdi. Avval nima qilasiz?','Yechim yoʻllarini birga hisoblab chiqaman','Uni oxirigacha tinglab, koʻnglini koʻtaraman'],
+['TI','I','Notanish davraga kirdingiz. Odatda nima boʻladi?','Avval kuzataman, bir-ikki kishi bilan gaplashaman','Tez orada hamma bilan tanishib olaman'],
+['RE','E','Ish stolingiz koʻpincha qanday koʻrinadi?','Biroz tartibsiz, lekin hammasi qayerdaligini bilaman','Har bir narsaning oʻz joyi bor'],
+['AY','Y','Muhim qarorda nimaga koʻproq tayanasiz?','Ichki sezgimga va yaqinlarim holatiga','Raqam, dalil va hisob-kitobga'],
+['TI','T','Yangi gʻoya qachon keladi?','Kimdir bilan gaplashib turganimda','Yolgʻiz qolib, oʻylaganimda'],
+['RE','R','Topshiriq muddati bir hafta. Qachon boshlaysiz?','Birinchi kundanoq, boʻlib-boʻlib qilaman','Ilhom kelganda, oxiriga yaqin tezlashaman'],
+['AY','A','Bahsda siz uchun muhimi nima?','Haqiqatni aniqlash','Munosabatni saqlab qolish'],
+['TI','I','Koʻp odam bilan oʻtgan kundan keyin oʻzingizni qanday sezasiz?','Yolgʻiz dam olgim keladi','Kayfiyatim koʻtariladi'],
+['RE','E','Reja kutilmaganda buzildi. Birinchi hissingiz?','Qiziq, endi yangi yoʻl topamiz','Yoqimsiz, tezda yangi reja kerak'],
+['AY','Y','Sovgʻa tanlashda nimaga qaraysiz?','Odamni quvontiradigan maʼnosiga','Foydasi va sifatiga'],
+['TI','T','Jamoada odatda qaysi ish sizga tushadi?','Odamlarni yigʻish va gapni boshlash','Oʻz qismimni puxta bajarish'],
+['RE','R','Yangi uskuna oldingiz. Nima qilasiz?','Qoʻllanmasini oʻqib chiqaman','Bosib koʻrib, oʻzim oʻrganaman'],
+['AY','A','Filmda sizga nima koʻproq yoqadi?','Puxta oʻylangan syujet','Qahramonlarning his-tuygʻulari'],
+['AY','Y','Xodim xato qildi. Unga nima deysiz?','Avval nima boʻlganini va holini soʻrayman','Xatoni va uni tuzatish yoʻlini koʻrsataman']
+];
+const R={
+TRA:['teleminora','Toshkent','Tashkilotchi','Siz harakatdan kuch olasiz. Odamlarni bir joyga yigʻib, ishni qismlarga boʻlib, oxiriga yetkazishni bilasiz. Toshkent kabi doim shoshilasiz, lekin yoʻlingiz aniq.',['Qatʼiyat','Tartib','Tez qaror','Yetakchilik'],'Hamma ham sizdek tez yurolmaydi. Baʼzan toʻxtab, jamoangizdan «charchamadinglarmi?» deb soʻrang.',['loyiha boshqaruvi','savdo boʻlimi rahbari','qurilish','logistika']],
+TRY:['registon','Samarqand','Mehmondoʻst yetakchi','Eshigingiz ochiq, dasturxoningiz tayyor. Odamlar sizga ishonadi, chunki siz vaʼdangizni bajarasiz va har kimning koʻngliga yoʻl topasiz. Registon kabi hammaga joy yetadi.',['Mehribonlik','Masʼuliyat','Muloqot','Anʼanaga hurmat'],'Hammani rozi qilishga urinib, oʻzingizni unutib qoʻyasiz. «Yoʻq» deyish ham hurmatning bir turi.',['taʼlim','mehmonxona va turizm','kadrlar bilan ishlash','tibbiyot'],'IEA'],
+TEA:['qoqon','Qoʻqon','Tadbirkor','Siz imkoniyatni boshqalardan oldin sezasiz. Savdo yoʻlidagi shahar kabi yangi odam, yangi gap va yangi foyda sizni oʻziga tortadi. Tavakkal qilasiz, lekin hisobini bilasiz.',['Topqirlik','Ishontirish','Moslashuvchanlik','Dadillik'],'Bir vaqtda koʻp ish boshlaysiz. Yangisini boshlashdan oldin bittasini tugating.',['tadbirkorlik','marketing','muzokara','jurnalistika'],'IRY'],
+TEY:['atlas','Margʻilon','Rang-barang ijodkor','Atlas kabi yorqin va takrorlanmassiz. Kayfiyatingiz davraga yuqadi, odamlarni quvontirish sizga zavq beradi. Qolipga sigʻmaysiz va bu sizning kuchingiz.',['Ijodkorlik','Quvnoqlik','Samimiylik','Tasavvur'],'Kayfiyat ishni boshqarib qoʻymasin. Kichik kundalik tartib ijodingizga xalaqit bermaydi.',['dizayn','sahna va bloging','bolalar bilan ishlash','tadbir tashkil qilish'],'IRA'],
+IRA:['ichan','Xiva','Sinchkov usta','Siz mayda qismlargacha koʻrasiz. Ichan-qalʼa devorlari kabi ishonchli va puxta: boshladingizmi, chala qoldirmaysiz. Gapdan koʻra ishingiz soʻzlaydi.',['Aniqlik','Sabr','Mustahkamlik','Mustaqil fikr'],'Mukammallikni kutib, ishni choʻzib yubormang. Baʼzan «yaxshi» ham yetarli.',['buxgalteriya','muhandislik','dasturlash','sifat nazorati'],'TEY'],
+IRY:['kalon','Buxoro','Donishmand','Siz kam gapirasiz, lekin gapingizda maʼno bor. Odamlar sizdan maslahat soʻraydi, chunki oshiqmaysiz va hukm chiqarmaysiz. Minorai Kalon kabi uzoqdan yoʻl koʻrsatasiz.',['Vazminlik','Sadoqat','Tinglay olish','Chuqur fikr'],'Fikringizni ichingizda saqlab qolmang. Uni kutayotganlar bor.',['oʻqituvchilik','psixologiya','kutubxona va arxiv','huquqshunoslik'],'TEA'],
+IEA:['chimyon','Chimyon togʻlari','Mustaqil tadqiqotchi','Siz oʻz soʻqmogʻingizdan yurasiz. «Nega?» degan savol sizni tinch qoʻymaydi, javobni oʻzingiz topguncha qidirasiz. Togʻ kabi erkin va mustaqilsiz.',['Qiziquvchanlik','Tahlil','Mustaqillik','Yangicha yondashuv'],'Topganingizni boshqalarga ham sodda qilib tushuntiring. Shunda gʻoyangiz ishga aylanadi.',['ilm-fan','maʼlumotlar tahlili','ixtirochilik','sayyohlik'],'TRY'],
+IEY:['kol','Aydarkoʻl','Xayolparast','Choʻl oʻrtasidagi koʻl kabi ichingizda butun bir olam bor. Goʻzallikni boshqalar koʻrmagan joyda koʻrasiz va odamlarning holini soʻzsiz tushunasiz.',['Nozik did','Hamdardlik','Tasavvur','Samimiylik'],'Orzuni qogʻozga tushiring va birinchi kichik qadamga sana qoʻying.',['yozuvchilik','musiqa va sanʼat','fotografiya','ijtimoiy ish'],'TRA']
+};
+
+let i=0,J=[];
+const arka=`<svg viewBox="0 0 342 470" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#0B2C4C"/><stop offset=".62" stop-color="#1C7C8A"/><stop offset="1" stop-color="#F0B772"/></linearGradient><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M13 1l3.500 8.500L25 13l-8.500 3.500L13 25l-3.500-8.500L1 13l8.500-3.500z" fill="none" stroke="#2C6F83" stroke-width="1.200"/></pattern></defs><path d="M22 470V6H320V470Z" fill="#0C2A41"/><path d="M22 470V6H320V470" fill="url(#g)" stroke="#D9B36A" stroke-width="2"/><path d="M64 470V200C64 130 122 106 171 44C220 106 278 130 278 200V470Z" fill="url(#s)" stroke="#D9B36A" stroke-width="3"/><g fill="#fff"><circle cx="171" cy="90" r="2"/><circle cx="134" cy="142" r="1.500"/><circle cx="212" cy="148" r="2"/><circle cx="96" cy="206" r="1.500"/><circle cx="248" cy="214" r="1.500"/></g><path d="M65 430C106 402 136 424 172 406C212 386 244 420 277 398V470H65Z" fill="#0A2235"/></svg>`;
+function bosh(){const o=V.get('xarakter','');m.innerHTML=`<a class="back" href="vositalar.html">← Vositalar</a><h1>Xarakteringiz qaysi manzilga oʻxshaydi?</h1><div class="ark">${arka}<div><b>16</b><span>savol</span></div></div><button class="b" id="go">Testni boshlash</button>${o&&R[o]?`<button class="b s" id="es">Oldingi natijam: ${R[o][1]}</button>`:''}<p class="n">Koʻngilochar test, psixologik tashxis emas.</p>`;$('#go').onclick=()=>{i=0;J=[];sav();};const e=$('#es');if(e)e.onclick=()=>nat(o,V.get('xarakter_f',null));}
+function sav(){const q=Q[i];m.innerHTML=`<button class="back" id="or" style="border:0;background:none;color:#F0D9A8;padding:0;align-self:flex-start">← ${i?'Oldingi savol':'Boshiga'}</button><div class="p" role="img" aria-label="${i+1}-savol, jami 16 ta">${Q.map((_,a)=>`<i class="${a<=i?'y':''}"></i>`).join('')}</div><p class="q">${q[2]}</p><div class="o"><button data-a="0">${q[3]}</button><button data-a="1">${q[4]}</button></div>`;scrollTo(0,0);
+  $('#or').onclick=()=>{if(!i)return bosh();i--;J.pop();sav();};$('.o').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=q[1],y=q[0].replace(x,'');J.push(b.dataset.a==='0'?x:y);i++;i<Q.length?sav():hisob();};}
+function hisob(){const n=c=>J.filter(x=>x===c).length,f={};let k='';['TI','RE','AY'].forEach(o=>{const a=n(o[0]),b=n(o[1]);f[o]=Math.round(a/(a+b)*100);k+=a===b?J[Q.findIndex(q=>q[0]===o)]:a>b?o[0]:o[1];});V.set('xarakter',k);V.set('xarakter_f',f);V.up('xarakter');V.used('xarakter');nat(k,f);}
+function nat(k,f){const r=R[k],N={TI:['Davraga ochiq','Oʻziga yaqin'],RE:['Rejali','Erkin'],AY:['Aql bilan','Yurak bilan']};
+  m.innerHTML=`<a class="back" href="vositalar.html">← Vositalar</a><div class="r">${MANZIL(r[0])}</div><p class="n" style="font-size:16px">Sizning manzilingiz</p><h1>${r[1]}</h1><h2 style="text-align:center;color:#E8C27A">${r[2]}</h2><p style="font-size:17px;line-height:1.6">${r[3]}</p>
+  ${f?`<div class="k">${Object.keys(N).map(o=>`<div><span>${N[o][0]} ${f[o]}%</span><span>${N[o][1]} ${100-f[o]}%</span><p><i style="width:${f[o]}%"></i></p></div>`).join('')}</div>`:''}
+  <section><h2>Kuchli tomonlaringiz</h2><ul class="t">${r[4].map(x=>`<li>${x}</li>`).join('')}</ul></section><section><h2>Kichik maslahat</h2><p>${r[5]}</p></section><section><h2>Sizga yoqishi mumkin boʻlgan ishlar</h2><ul class="t">${r[6].map(x=>`<li>${x}</li>`).join('')}</ul></section>
+  <button class="b" id="ul">Doʻstlarga yuborish</button><button class="b s" id="qa">Qayta topshirish</button>
+  <section><h2>Boshqa manzillar</h2><div class="al">${Object.keys(R).filter(x=>x!==k).map(x=>`<button data-k="${x}">${MANZIL(R[x][0])}${R[x][1]}</button>`).join('')}</div></section><p class="n">Koʻngilochar test, psixologik tashxis emas.</p><button class="xato" data-xato style="align-self:center">Xato topdingizmi?</button>`;scrollTo(0,0);
+  $('#ul').onclick=()=>V.share(`Xarakterim ${r[1]} kabi ekan: ${r[2].toLowerCase()}. Siz qaysi manzilsiz?`,V.SITE+'xarakter.html');$('#qa').onclick=()=>{i=0;J=[];sav();};$('.al').onclick=e=>{const b=e.target.closest('button');if(b)nat(b.dataset.k,null);};}
+bosh();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kredit va muddatli toʻlov kalkulyatori — alisher.live</title>
+<meta name="description" content="Kredit va muddatli toʻlovni hisoblash: annuitet va differensial usul, oylik toʻlov, ortiqcha toʻlov, toʻlov jadvali, muddatidan oldin toʻlash.">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#061417">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="v.css">
+<style>
+body{background:#fff;color:#0C1418;font-family:Onest,system-ui,sans-serif;padding:12px}
+main{max-width:1080px;margin:auto;display:grid;gap:24px}
+.hero{position:relative;min-height:380px;border-radius:22px;overflow:hidden;background:#061417;color:#fff;padding:10px 18px 18px;display:flex;flex-direction:column}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}.hero>*{position:relative}.hero a{color:#fff}
+h1{margin-top:6px;font-size:clamp(32px,10vw,44px);line-height:1.05;font-weight:500;letter-spacing:-.03em}
+h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.glass{margin-top:auto;padding:16px 18px;border-radius:16px;background:rgba(4,20,24,.8);border:1px solid rgba(255,255,255,.28)}
+.glass b{display:block;font-size:clamp(26px,8.6vw,38px);line-height:1.15;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.f{padding:0 8px;display:grid;gap:18px;align-content:start}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#E8EDEE;border-radius:14px;padding:4px}
+.tabs button{height:46px;border:0;border-radius:11px;background:none;font-weight:600}
+.tabs [aria-pressed=true]{background:#14606B;color:#fff}
+.sl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px}
+.sl label{color:#47555B;font-size:15px}
+.sl .n{display:flex;align-items:center;gap:6px;font-weight:600;font-size:19px}
+.sl input[inputmode]{width:9.2em;height:42px;border:1.5px solid #B9C4C8;border-radius:10px;text-align:right;padding:0 10px;font-weight:600;background:#fff}
+.sl input.s{width:5em}
+.sl input[type=range]{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:#14606B}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:16px;border-top:1px solid #D5DCDE}
+.res span{font-size:14px;color:#47555B;display:block}.res b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;display:flex;height:16px;border-radius:8px;overflow:hidden;background:#E9B872}.bar i{background:#14606B}
+.tb{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:10px 6px;text-align:right;border-bottom:1px solid #E1E7E9}th:first-child,td:first-child{text-align:left}th{font-weight:600;font-size:13px;color:#47555B}
+.btn{min-height:52px;border-radius:14px;border:1.5px solid #14606B;background:#fff;color:#0E4A53;font-weight:600;padding:0 18px}
+.note{font-size:14px;color:#47555B;line-height:1.45}
+@media(min-width:860px){main{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <svg aria-hidden="true" viewBox="0 0 366 410" preserveAspectRatio="none"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#0B3B40"/><stop offset=".5" stop-color="#1F7A76"/><stop offset="1" stop-color="#0A2A33"/></linearGradient><linearGradient id="b" y1="1" x2="1" y2="0"><stop stop-color="#04161B"/><stop offset=".55" stop-color="#1F7F8C"/><stop offset="1" stop-color="#F2C98B"/></linearGradient></defs><path d="M-20 250C80 210 150 120 200-20H300C270 130 160 270-20 330Z" fill="url(#a)"/><path d="M-20 352C140 310 290 190 330-20H400V130C340 280 180 400-20 430Z" fill="url(#b)"/></svg>
+    <a class="back" href="vositalar.html">← Vositalar</a>
+    <h1>Kredit<br>kalkulyatori</h1>
+    <div class="glass"><span id="pl">Oylik toʻlov</span><b id="pay"></b></div>
+  </section>
+  <section class="f">
+    <div class="tabs" id="tur" role="group" aria-label="Hisob turi"><button data-k="kredit">Kredit</button><button data-k="muddat">Muddatli toʻlov</button></div>
+    <div id="fields" style="display:grid;gap:16px"></div>
+    <div class="tabs" id="usul" role="group" aria-label="Toʻlash usuli"><button data-k="ann">Teng toʻlov</button><button data-k="dif">Kamayib boruvchi</button></div>
+    <div class="res" id="res" aria-live="polite"></div>
+  </section>
+  <section class="f wide">
+    <h2>Toʻlov jadvali</h2>
+    <div class="tb"><table><thead><tr><th>Oy</th><th>Toʻlov</th><th>Asosiy qarz</th><th>Foiz</th><th>Qoldiq</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="more"></button><button class="btn" id="csv">Jadvalni Excel uchun yuklash</button></div>
+    <p class="note">Hisob taxminiy: har oy teng deb olinadi, komissiya va sugʻurta kirmaydi. Aniq shartlar shartnomada yoziladi. Bu moliyaviy maslahat emas.</p>
+    <button class="xato" data-xato style="justify-self:start">Xato topdingizmi?</button>
+  </section>
+</main>
+<script src="v.js"></script>
+<script>
+{
+const $=V.$, D={
+ kredit:[['s','Kredit summasi','soʻm',1e6,5e8,1e6,5e7],['b','Boshlangʻich toʻlov','soʻm',0,2e8,1e6,0],['m','Muddat','oy',1,240,1,24],['r','Yillik foiz','%',0,60,.5,24],['q','Har oy qoʻshimcha toʻlov','soʻm',0,1e7,1e5,0]],
+ muddat:[['s','Tovar narxi','soʻm',1e5,1e8,1e5,6e6],['b','Boshlangʻich toʻlov','soʻm',0,5e7,1e5,0],['m','Muddat','oy',1,36,1,12],['r','Ustama (butun muddatga)','%',0,100,1,30]]};
+let tur=V.get('kr_tur','kredit'),usul=V.get('kr_usul','ann'),S=V.get('kr_s',{}),hammasi=false,J=[],bor=0;
+const f=n=>V.sp(Math.round(n)), val=k=>{const d=D[tur].find(x=>x[0]===k);return d?(S[tur+k]!=null?S[tur+k]:d[6]):0;};
+function fields(){
+  $('#fields').innerHTML=D[tur].map(([k,n,u,a,b,st])=>`<div class="sl"><label for="n${k}">${n}</label><span class="n"><input id="n${k}" data-k="${k}" class="${u==='soʻm'?'':'s'}" inputmode="decimal" autocomplete="off" value="${u==='soʻm'?f(val(k)):String(val(k)).replace('.',',')}">${u}</span><input type="range" aria-label="${n}" data-k="${k}" min="${a}" max="${b}" step="${st}" value="${val(k)}"></div>`).join('');
+  V.$$('#tur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===tur));V.$$('#usul button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===usul));$('#usul').hidden=tur!=='kredit';
+}
+function hisob(){
+  const P=Math.max(0,val('s')-val('b')),m=Math.max(1,Math.min(600,Math.round(val('m')))),r=val('r'),q=val('q');J=[];let ost=P;
+  if(tur==='muddat'){const jami=P*(1+r/100),t=jami/m,u=P*r/100/m;for(let i=1;i<=m;i++){ost-=P/m;J.push([i,t,P/m,u,Math.max(0,jami-t*i)]);}}
+  else{const i=r/1200,A=i?P*i/(1-Math.pow(1+i,-m)):P/m;for(let k=1;k<=m&&ost>.5;k++){const z=ost*i;let d=(usul==='ann'?A-z:P/m)+q;if(d>ost||k===m)d=ost;ost-=d;J.push([k,d+z,d,z,Math.max(0,ost)]);}}
+  const tol=J.reduce((a,x)=>a+x[1],0),foiz=tol-P,bir=J[0]?J[0][1]:0,ox=J.length?J[J.length-1][1]:0;
+  const kam=tur==='kredit'&&usul==='dif';$('#pl').textContent=kam?'Birinchi oy toʻlovi':'Oylik toʻlov';$('#pay').textContent=f(bir)+' soʻm';
+  let x='';
+  if(tur==='kredit'&&q>0){const i=r/1200,A=i?P*i/(1-Math.pow(1+i,-m)):P/m;let f0=0,o=P;for(let k=1;k<=m;k++){const z=o*i;f0+=z;o-=usul==='ann'?A-z:P/m;}x=`<div><span>Muddat qisqaradi</span><b>${m-J.length} oy</b></div><div><span>Foizdan tejaladi</span><b>${f(Math.max(0,f0-foiz))} soʻm</b></div>`;}
+  $('#res').innerHTML=`<div class="bar" role="img" aria-label="Asosiy qarz ${Math.round(P/(tol||1)*100)} foiz"><i style="width:${P/(tol||1)*100}%"></i></div><div><span>Asosiy qarz</span><b>${f(P)} soʻm</b></div><div><span>${tur==='kredit'?'Jami foiz':'Ustama'}</span><b>${f(foiz)} soʻm</b></div><div><span>Jami toʻlov</span><b>${f(tol)} soʻm</b></div><div><span>${kam?'Oxirgi oy toʻlovi':'Ortiqcha toʻlov'}</span><b>${kam?f(ox)+' soʻm':(P?(foiz/P*100).toFixed(1).replace('.',','):0)+'%'}</b></div>${x}`;
+  jadval();
+}
+function jadval(){const n=hammasi?J.length:Math.min(6,J.length);$('#tb').innerHTML=J.slice(0,n).map(r=>`<tr>${r.map((c,i)=>`<td>${i?f(c):c}</td>`).join('')}</tr>`).join('');$('#more').hidden=J.length<=6;$('#more').textContent=hammasi?'Yigʻish':`Hammasini koʻrsatish (${J.length} oy)`;}
+$('#fields').addEventListener('input',e=>{const k=e.target.dataset.k,d=D[tur].find(x=>x[0]===k),range=e.target.type==='range';let v=+String(e.target.value).replace(/[^\d.,]/g,'').replace(',','.')||0;if(!range)v=Math.min(v,k==='m'?600:k==='r'?500:1e13);S[tur+k]=v;V.set('kr_s',S);
+  const box=e.target.closest('.sl'),nI=box.querySelector('[inputmode]'),rI=box.querySelector('[type=range]');if(range)nI.value=d[2]==='soʻm'?f(v):String(v).replace('.',',');else{rI.value=v;if(d[2]==='soʻm'){const t=nI.value.length-nI.selectionStart;nI.value=v?f(v):'';const at=Math.max(0,nI.value.length-t);nI.setSelectionRange(at,at);}}
+  if(!bor){bor=1;V.used('kredit');}hisob();});
+$('#tur').onclick=e=>{const b=e.target.closest('button');if(b){tur=b.dataset.k;V.set('kr_tur',tur);fields();hisob();}};
+$('#usul').onclick=e=>{const b=e.target.closest('button');if(b){usul=b.dataset.k;V.set('kr_usul',usul);fields();hisob();}};
+$('#more').onclick=()=>{hammasi=!hammasi;jadval();};
+$('#csv').onclick=()=>V.save(new Blob(['\ufeffOy;Toʻlov;Asosiy qarz;Foiz;Qoldiq\r\n'+J.map(r=>r.map((c,i)=>i?Math.round(c):c).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'tolov-jadvali.csv');
+fields();hisob();
+}
+</script>
+</body>
+</html>

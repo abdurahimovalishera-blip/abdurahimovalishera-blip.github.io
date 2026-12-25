@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kunlik savol — alisher.live</title>
+<meta name="description" content="Har kuni bitta yangi savol: geografiya, tarix, fan, koinot, til va mantiq. Ketma-ket kunlarni toʻplang, doʻstlaringiz bilan ulashing.">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#C9D3DC">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Onest:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="v.css">
+<style>
+body{background:#C9D3DC;color:#16181D;font-family:Onest,system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:14px 20px 30px;display:grid;gap:22px}
+a{color:inherit}
+.cal{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 5px 0 #EEF1F4,0 10px 0 #DDE3E9,0 22px 30px -12px rgba(22,24,29,.35)}
+.top{background:#C8232C;color:#fff;padding:11px 20px;display:flex;justify-content:space-between;font:500 18px Oswald,sans-serif;text-transform:uppercase}
+.in{padding:2px 20px 22px;display:grid;gap:14px}
+.day{text-align:center;font:600 clamp(96px,32vw,132px)/1.1 Oswald,sans-serif}
+.kat{font-size:14px;color:#3D444E}
+h1{padding-top:14px;border-top:2px dashed #B8C2CC;font-size:22px;line-height:1.35;font-weight:600}
+.o{display:grid;gap:8px}.o button{min-height:52px;padding:8px 16px;border:2px solid #C3CBD4;border-radius:8px;background:#fff;text-align:left;font-weight:500;font-size:17px;color:#16181D}
+.o .t{border-color:#1C7A4B;background:#DDF3E6}.o .x{border-color:#C8232C;background:#FBE3E4}
+.iz{min-height:44px;font-size:16px;line-height:1.45}
+.b{min-height:52px;border:0;border-radius:8px;background:#C8232C;color:#fff;font-weight:600;font-size:17px;padding:0 18px}.b.q{background:none;border:2px solid #16181D;color:#16181D}
+h2{font:600 22px/1.2 Oswald,sans-serif}
+.w{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.w button{height:52px;border:0;border-radius:6px;background:#B3BFCA;font:600 19px Oswald,sans-serif;padding:0;color:#16181D}
+.w .t{background:#1C7A4B;color:#fff}.w .x{background:#C8232C;color:#fff}.w .s{outline:3px solid #16181D;outline-offset:1px}.w :disabled{opacity:.4}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.st div{background:#fff;border-radius:8px;padding:12px;font-size:14px;line-height:1.3}.st b{display:block;font:600 32px/1.1 Oswald,sans-serif}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="vositalar.html">← Vositalar</a>
+  <section class="cal"><div class="top"><span id="oy"></span><span id="hf"></span></div><div class="in"><div class="day" id="kun"></div><h1 id="q"></h1><p class="kat" id="kat"></p><div class="o" id="o"></div><p class="iz" id="iz" aria-live="polite"></p><button class="b" id="ul" hidden>Doʻstlarga yuborish</button></div></section>
+  <section class="st" id="st"></section>
+  <section><h2>Soʻnggi kunlar</h2><div class="w" id="w"></div><p class="kat" style="margin-top:10px">Oʻtgan kunning savoliga ham javob bersa boʻladi, lekin ketma-ketlik faqat oʻz kunida hisoblanadi.</p></section>
+  <section style="display:grid;gap:10px"><h2>Yana savol kerakmi?</h2><a class="b" href="bellashuv.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Viktorina bellashuvi</a><button class="b q" id="tas">Tasodifiy savol</button></section>
+  <button class="xato" id="xt" style="justify-self:start">Bu savolda xato topdingizmi?</button>
+</main>
+<script src="v.js"></script><script src="savollar.js"></script>
+<script>
+{
+const $=V.$,K=Object.keys(SAVOL.BAZA),bosh=new Date(2026,11,24),B=new Date();let kun=new Date(B.getFullYear(),B.getMonth(),B.getDate()),A=V.get('kunlik',{}),tas=null;
+const nn=d=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-bosh)/864e5);
+/* Har kuni boshqa mavzu; mavzu ichida savollar tugaguncha takrorlanmaydi */
+function sav(d){const n=nn(d)+K.length*400,k=K[n%K.length],L=SAVOL.BAZA[k],t=Math.floor(n/K.length);let p=7;while(L.length%p===0)p+=4;return{k,q:L[(t*p)%L.length]};}
+const tart=(q,s)=>{const a=q[1].slice();let x=s*7919+q[0].length*31+7;for(let i=3;i>0;i--){x=(x*1103515245+12345)%2147483648;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+function streak(){let n=0,d=new Date(B.getFullYear(),B.getMonth(),B.getDate());if(!A[V.today(d)]||!A[V.today(d)][2])d.setDate(d.getDate()-1);while(A[V.today(d)]&&A[V.today(d)][2]){n++;d.setDate(d.getDate()-1);}return n;}
+const sq=d=>{const j=A[V.today(d)];if(j&&j[3]&&SAVOL.BAZA[j[3]]&&SAVOL.BAZA[j[3]][j[4]])return{k:j[3],q:SAVOL.BAZA[j[3]][j[4]]};return sav(d);};
+function chiz(){
+  const S=tas||sq(kun),key=V.today(kun),j=tas?tas.j:A[key],op=tart(S.q,tas?tas.s:nn(kun)+500);
+  $('#oy').textContent=tas?'Mashq':V.OY[kun.getMonth()];$('#hf').textContent=tas?'tasodifiy':V.HAFTA[kun.getDay()];$('#kun').textContent=tas?'?':kun.getDate();$('#q').textContent=S.q[0];$('#kat').textContent='Mavzu: '+SAVOL.NOM[S.k];
+  $('#o').innerHTML=op.map((o,i)=>`<button data-i="${i}" ${j?'disabled':''} class="${j?(o===S.q[1][0]?'t':o===j[0]?'x':''):''}">${V.esc(o)}</button>`).join('');
+  $('#iz').innerHTML=j?`<b>${j[1]?'Toʻgʻri!':'Xato.'}</b> ${V.esc(S.q[2])}`:tas?'Mashq savoli hisobga kirmaydi.':'Bir savol, bir urinish. Yangisi har kuni yarim tunda ochiladi.';
+  $('#ul').hidden=!j||!!tas;
+  const v=Object.values(A),ok=v.filter(x=>x[1]).length;$('#st').innerHTML=`<div><b>${streak()}</b>kun ketma-ket</div><div><b>${ok}</b>toʻgʻri javob</div><div><b>${v.length?Math.round(ok/v.length*100):0}%</b>aniqlik</div>`;
+  let h='';for(let i=27;i>=0;i--){const d=new Date(B.getFullYear(),B.getMonth(),B.getDate()-i),x=A[V.today(d)];h+=`<button data-d="${i}" class="${x?(x[1]?'t':'x'):''} ${!tas&&V.today(d)===key?'s':''}" aria-label="${d.getDate()} ${V.OY[d.getMonth()]}">${d.getDate()}</button>`;}$('#w').innerHTML=h;
+}
+$('#o').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const S=tas||sav(kun),op=tart(S.q,tas?tas.s:nn(kun)+500),o=op[+b.dataset.i],ok=o===S.q[1][0];
+  if(tas)tas.j=[o,ok];else{const oz=V.today(kun)===V.today(B);A[V.today(kun)]=[o,ok,oz,S.k,SAVOL.BAZA[S.k].indexOf(S.q)];V.set('kunlik',A);if(ok){V.up('togri');V.up('kunlik_ok');}if(oz)V.up('ketma',streak());}chiz();};
+$('#w').onclick=e=>{const b=e.target.closest('button');if(!b)return;tas=null;kun=new Date(B.getFullYear(),B.getMonth(),B.getDate()-b.dataset.d);chiz();scrollTo({top:0,behavior:'smooth'});};
+$('#tas').onclick=()=>{const k=K[Math.random()*K.length|0],L=SAVOL.BAZA[k];tas={k,q:L[Math.random()*L.length|0],s:Math.random()*1e4|0};chiz();scrollTo({top:0,behavior:'smooth'});};
+$('#ul').onclick=()=>{const S=sq(kun),j=A[V.today(kun)];V.share(`Kunlik savol, ${kun.getDate()}-${V.OY[kun.getMonth()]}: «${S.q[0]}» Men ${j[1]?'topdim':'topolmadim'}. ${streak()>1?streak()+' kun ketma-ket javob beryapman. ':''}Siz bilasizmi?`,V.SITE+'savol.html');};
+$('#xt').onclick=()=>V.report('Savol: '+(tas||sq(kun)).q[0]);
+chiz();
+}
+</script>
+</body>
+</html>

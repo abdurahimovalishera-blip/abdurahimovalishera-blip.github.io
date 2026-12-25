@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yutuq nishonlari — alisher.live</title>
+<meta name="description" content="Registon, Ichan-qalʼa, Minorai Kalon va boshqa 12 ta nishonni toʻplang.">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="v.css">
+<style>
+body{background:#fff;color:#17306B;font-family:Onest,system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:14px 20px 40px;display:grid;gap:22px}
+a,.xato{color:#17306B}h1{font-size:clamp(34px,10.6vw,52px);line-height:1.04;font-weight:700;letter-spacing:-.03em}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:26px 18px}
+.g div{display:grid;gap:6px;align-content:start;text-align:center}.g b{font-size:17px;line-height:1.2}.g span{font-size:14px;line-height:1.35;color:#43557F}
+.g p{height:8px;border-radius:4px;background:#DCE6F7;overflow:hidden}.g p i{display:block;height:100%;background:#2BA6A6}
+.s{display:flex;align-items:baseline;gap:12px}.s b{font-size:64px;line-height:1;font-weight:700;letter-spacing:-.04em}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="vositalar.html">← Vositalar</a>
+  <h1>Yurtimiz boʻylab nishonlar</h1>
+  <p class="s"><b id="n"></b><span id="t"></span></p>
+  <div class="g" id="g"></div>
+  <p style="font-size:14px;color:#43557F">Nishonlar shu telefon brauzerida saqlanadi. Brauzer maʼlumotlarini tozalasangiz, ular ham oʻchadi.</p>
+  <button class="xato" data-xato style="justify-self:start">Xato topdingizmi?</button>
+</main>
+<script src="v.js"></script><script src="nishon.js"></script>
+<script>
+{
+const L=V.NISHON.map(b=>({b,o:V.get('b_'+b[0],null),c:Math.min(b[4],V.cnt(b[3]))}));
+V.$('#n').textContent=L.filter(x=>x.o).length+' / '+L.length;V.$('#t').textContent='nishon toʻplandi';
+V.$('#g').innerHTML=L.map(({b,o,c})=>`<div>${MANZIL(b[0],!!o)}<b>${b[1]}</b><span>${b[2]}</span>${o?`<span>${o.split('-').reverse().join('.')} da olindi</span>`:`<p role="img" aria-label="${c} / ${b[4]}"><i style="width:${c/b[4]*100}%"></i></p><span>${c} / ${b[4]}</span>`}</div>`).join('');
+}
+</script>
+</body>
+</html>

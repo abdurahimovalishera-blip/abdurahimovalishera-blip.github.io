@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kirill va lotin oʻgirgich — alisher.live</title>
+<meta name="description" content="Oʻzbekcha matnni kirilldan lotinga, lotindan kirillga va yangi lotin alifbosiga (Ö, Ğ, Ş, Ç) oʻgirish. Matn fayllari bilan ham ishlaydi.">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2346E8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;600&display=swap">
+<link rel="stylesheet" href="v.css">
+<style>
+body{background:#2346E8;color:#fff;font-family:Onest,system-ui,sans-serif}
+.w{max-width:1100px;margin:auto;min-height:100vh;display:grid;grid-template-rows:auto 1fr}
+.src{padding:16px 20px 26px;display:flex;flex-direction:column;gap:12px}
+.src a{color:#fff}
+.h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1,h2{font:700 clamp(22px,7vw,29px)/1.15 Unbounded,sans-serif}
+textarea,#out{font:400 20px/1.5 Onest,sans-serif;width:100%}
+textarea{min-height:220px;border:0;background:none;color:#fff;padding:0;resize:vertical;outline-offset:8px}
+textarea::placeholder{color:#C9D4FF}
+.dst{background:#F2F4FF;color:#101A4D;border-radius:34px 34px 0 0;padding:24px 20px 28px;display:flex;flex-direction:column;gap:16px}
+#out{min-height:180px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.b{height:44px;padding:0 18px;border:0;border-radius:22px;background:#101A4D;color:#fff;font-weight:600;font-size:15px}
+.src .b{background:#1734B8}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.big button{min-height:88px;border:2px solid #2346E8;border-radius:20px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 4px;font-size:14px;font-weight:600}
+.big span{font:700 clamp(13px,4.1vw,19px)/1.2 Unbounded,sans-serif}
+.big [aria-pressed=true]{background:#2346E8;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{text-align:left;padding:9px 6px;border-top:1px solid #C5CFF7}th{font-size:14px;font-weight:600}
+summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.n{font-size:14px;color:#3A4680}
+@media(min-width:860px){.w{grid-template:1fr/1fr 1fr}.dst{border-radius:0;padding-left:32px}.src{padding-right:32px}textarea{flex:1}}
+</style>
+</head>
+<body>
+<div class="w">
+  <section class="src">
+    <a class="back" href="vositalar.html">← Vositalar</a>
+    <div class="h"><h1 id="t1">Кирилл</h1><button class="b" id="alm">Almashtirish</button></div>
+    <textarea id="src" aria-label="Oʻgiriladigan matn" placeholder="Matnni shu yerga yozing yoki joylashtiring" spellcheck="false">Ассалому алайкум! Ўзбекистонда ёшлар чет тилларини ўрганишга қизиқади. Ғалаба шошилмаганники.</textarea>
+    <div class="h"><span id="son" style="font-size:14px"></span><span><button class="b" id="fayl">.txt fayl</button> <button class="b" id="toz">Tozalash</button></span></div>
+    <input type="file" id="f" accept=".txt,.srt,.csv,text/plain" hidden>
+  </section>
+  <section class="dst">
+    <div class="h"><h2 id="t2">Lotin</h2><span><button class="b" id="cp">Nusxa olish</button></span></div>
+    <div id="out" tabindex="0"></div>
+    <div class="big" id="ga" role="group" aria-label="Qaysi yozuvga"></div>
+    <button class="b" id="yuk" style="background:#2346E8">Matn faylini yuklab olish</button>
+    <details><summary>Harflar jadvali</summary><table><thead><tr><th>Кирилл</th><th>Amaldagi lotin</th><th>Yangi lotin</th></tr></thead><tbody id="tb"></tbody></table></details>
+    <p class="n" id="izoh"></p>
+    <button class="xato" data-xato style="align-self:flex-start">Xato topdingizmi?</button>
+  </section>
+</div>
+<script src="v.js"></script><script src="soz.js"></script>
+<script>
+{
+const $=V.$, N={lotin:['Lotin','Oʻ Gʻ Sh Ch','Amaldagi'],yangi:['Yangi lotin','Ö Ğ Ş Ç','Yangi'],kirill:['Кирилл','Ў Ғ Ш Ч','Kirill']};
+let ga=V.get('alifbo_ga','yangi'),bor=0;
+$('#tb').innerHTML=[['А а','A a','A a'],['Б б','B b','B b'],['В в','V v','V v'],['Г г','G g','G g'],['Д д','D d','D d'],['Е е','E e, Ye ye','E e, Ye ye'],['Ё ё','Yo yo','Yo yo'],['Ж ж','J j','J j'],['З з','Z z','Z z'],['И и','I i','I i'],['Й й','Y y','Y y'],['К к','K k','K k'],['Л л','L l','L l'],['М м','M m','M m'],['Н н','N n','N n'],['О о','O o','O o'],['П п','P p','P p'],['Р р','R r','R r'],['С с','S s','S s'],['Т т','T t','T t'],['У у','U u','U u'],['Ф ф','F f','F f'],['Х х','X x','X x'],['Ц ц','S s, Ts ts','S s, Ts ts'],['Ч ч','Ch ch','Ç ç'],['Ш ш','Sh sh','Ş ş'],['Ъ ъ','ʼ','ʼ'],['Ь ь','yozilmaydi','yozilmaydi'],['Э э','E e','E e'],['Ю ю','Yu yu','Yu yu'],['Я я','Ya ya','Ya ya'],['Ў ў','Oʻ oʻ','Ö ö'],['Қ қ','Q q','Q q'],['Ғ ғ','Gʻ gʻ','Ğ ğ'],['Ҳ ҳ','H h','H h']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+$('#izoh').textContent=`Lotindan kirillga oʻgirishda «ц» va «ь» qoidasi soʻzga bogʻliq. Buning uchun ${SOZ.lugatSoni} ta oʻzakli lugʻat ishlatiladi. Rasmiy hujjatni yuborishdan oldin bir bor oʻqib chiqing.`;
+function run(){
+  const s=$('#src').value,dan=SOZ.aniqla(s);if(dan===ga&&s.trim())ga=dan==='kirill'?'lotin':dan==='lotin'?'yangi':'lotin';
+  $('#t1').textContent=s.trim()?N[dan][0]:'Matn';$('#t2').textContent=N[ga][0];$('#out').textContent=SOZ.ogir(s,dan,ga);
+  $('#son').textContent=V.sp(s.length)+' belgi, '+V.sp((s.match(/\S+/g)||[]).length)+' soʻz';
+  $('#ga').innerHTML=Object.keys(N).map(k=>`<button data-k="${k}" aria-pressed="${k===ga}" ${k===dan&&s.trim()?'disabled style="opacity:.45"':''}><span>${N[k][1]}</span>${N[k][2]}</button>`).join('');
+}
+$('#ga').onclick=e=>{const b=e.target.closest('button');if(!b)return;ga=b.dataset.k;V.set('alifbo_ga',ga);run();};
+$('#cp').onclick=()=>V.copy($('#out').textContent);
+$('#alm').onclick=()=>{const d=SOZ.aniqla($('#src').value);$('#src').value=$('#out').textContent;ga=d;$('#src').dispatchEvent(new Event('input'));};
+$('#toz').onclick=()=>{$('#src').value='';$('#src').dispatchEvent(new Event('input'));$('#src').focus();};
+$('#fayl').onclick=()=>$('#f').click();
+$('#f').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>3e6){V.toast('Fayl 3 MB dan kichik boʻlsin');return;}f.arrayBuffer().then(b=>{let t=new TextDecoder('utf-8').decode(b);if(t.includes('\uFFFD'))t=new TextDecoder('windows-1251').decode(b);$('#src').value=t;$('#src').dispatchEvent(new Event('input'));});e.target.value='';};
+$('#yuk').onclick=()=>V.save(new Blob(['\ufeff'+$('#out').textContent],{type:'text/plain;charset=utf-8'}),'matn-'+ga+'.txt');
+$('#src').addEventListener('input',()=>{if(!bor){bor=1;V.used('alifbo');}});
+V.keep('alifbo',['src'],run);
+}
+</script>
+</body>
+</html>
