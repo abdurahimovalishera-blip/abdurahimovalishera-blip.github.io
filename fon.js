@@ -71,7 +71,7 @@
     id = 0; if (document.hidden || sokin) return;
     if (old) { var d = v - old; if (son < 90 && d < 400) { son++; jami += d; if (son === 90 && jami / 90 > 30) { sokin = true; D.dataset.fon = 'sokin'; return; } } }
     old = v; if (v - ich >= 40) { ich = v; chiz(v / 1000); }
-    id = requestAnimationFrame(kadr);
+    if (son < 90) id = requestAnimationFrame(kadr); else id = setTimeout(function () { id = requestAnimationFrame(kadr); }, 34); /* tezlik oʻlchangach, bekorga kadr soʻralmaydi */
   }
   function yur() { old = 0; if (!id && !sokin && tayyor) id = requestAnimationFrame(kadr); }
   function hammasi() { manzara(); olcham(); chiz(performance.now() / 1000); }
@@ -79,6 +79,8 @@
   var eni = innerWidth, tr = 0; addEventListener('resize', function () { if (innerWidth === eni && Math.abs(m.clientHeight - H) < 2) return; eni = innerWidth; clearTimeout(tr); tr = setTimeout(hammasi, 120); });
   new MutationObserver(hammasi).observe(D, { attributes: true, attributeFilter: ['data-theme'] });
   document.addEventListener('visibilitychange', yur);
+  /* Ekranda koʻrinmayotgan harakatlar toʻxtab turadi */
+  if (window.IntersectionObserver) { var io = new IntersectionObserver(function (e) { e.forEach(function (x) { x.target.classList.toggle('tin', !x.isIntersecting); }); }); Array.prototype.forEach.call(document.querySelectorAll('.uch,#links,#statsBox,.stage'), function (x) { io.observe(x); }); }
   f.addEventListener('webglcontextlost', function (e) { e.preventDefault(); tayyor = false; f.style.display = 'none'; });
   if (document.readyState === 'complete') yur(); else addEventListener('load', function () { setTimeout(yur, 200); });
 })();
