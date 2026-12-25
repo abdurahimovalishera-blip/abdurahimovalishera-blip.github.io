@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Taqdimot yaratuvchi — alisher.live</title>
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="description" content="Mavzuni yozing — sunʼiy intellekt bir necha soniyada tayyor taqdimot (PowerPoint va PDF) tuzib beradi. Bepul.">
 <meta name="theme-color" content="#F5F6F8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -150,12 +151,13 @@ footer a{text-decoration:none}
   .pslide .wm{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-24deg);font-size:60pt;font-weight:800;opacity:.12;white-space:nowrap;pointer-events:none}
 }
 </style>
+<style id="nav-fix">@media(max-width:900px){header .wrap{padding-left:16px!important;padding-right:16px!important}}header nav,.bar nav,.top nav{min-width:0;overflow-x:auto;scrollbar-width:none}header nav::-webkit-scrollbar,.bar nav::-webkit-scrollbar{display:none}header nav a,.bar nav a{white-space:nowrap;flex:none}@media(min-width:900px) and (max-width:1439px){header nav a{padding-left:9px!important;padding-right:9px!important;font-size:13.5px!important}}</style>
 </head>
 <body>
 <header>
   <div class="wrap bar">
     <a class="logo" href="/"><span class="mk">a</span><b>alisher.live</b></a>
-    <nav><a href="/testlar.html">Testlar</a><a href="/viktorina.html">Viktorina</a><a href="/taqdimot.html" aria-current="page">Taqdimot</a><a href="/manbalar.html">Manbalar</a></nav>
+    <nav><a href="/testlar.html">Testlar</a><a href="/viktorina.html">Viktorina</a><a href="/taqdimot.html" aria-current="page">Taqdimot</a><a href="/vositalar.html">Vositalar</a><a href="/manbalar.html">Manbalar</a></nav>
     <div class="acctwrap">
       <button class="acctbtn" id="loginBtn" type="button" hidden><i class="ti ti-brand-telegram"></i><span>Kirish</span></button>
       <div class="acctbox" id="acctBox" hidden><span class="acctbadge" id="acctBadge"></span><button class="acctout" id="logoutBtn" type="button" title="Chiqish"><i class="ti ti-logout"></i></button></div>
@@ -574,5 +576,6 @@ footer a{text-decoration:none}
   topic.focus();
 })();
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hash.indexOf("tgWebApp")<0)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});</script>
 </body>
 </html>

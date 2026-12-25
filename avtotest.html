@@ -9,6 +9,7 @@
 <script src="/tg.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Haydovchilik testi — alisher.live</title>
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="description" content="Haydovchilik guvohnomasi uchun nazariy test: yoʻl belgilari, chorrahada ustunlik, tezlik rejimi va boshqalar. Rasmli savollar, haqiqiy imtihondek.">
 <meta name="theme-color" content="#07080B">
 <link rel="canonical" href="https://alisher.live/avtotest.html">
@@ -146,6 +147,7 @@ h1{font:500 clamp(28px,4.4vw,46px)/1.05 var(--f-d);letter-spacing:-.035em;margin
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--tx3);font-size:13px;text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
+<style id="nav-fix">@media(max-width:900px){header .wrap{padding-left:16px!important;padding-right:16px!important}}header nav,.bar nav,.top nav{min-width:0;overflow-x:auto;scrollbar-width:none}header nav::-webkit-scrollbar,.bar nav::-webkit-scrollbar{display:none}header nav a,.bar nav a{white-space:nowrap;flex:none}@media(min-width:900px) and (max-width:1439px){header nav a{padding-left:9px!important;padding-right:9px!important;font-size:13.5px!important}}</style>
 </head>
 <body>
 <header>
@@ -155,8 +157,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--tx3);font-siz
       <a href="/">Bosh sahifa</a>
       <a href="/testlar.html">Testlar</a>
       <a href="/avtotest.html" aria-current="page">Haydovchilik</a>
+      <a href="/vositalar.html">Foydali vositalar</a>
       <a href="/viktorina.html">Viktorina</a>
       <a href="/taqdimot.html">Taqdimot</a>
+      <a href="/vositalar.html">Vositalar</a>
       <a href="/manbalar.html">Manbalar</a>
       <a href="/#contact">Aloqa</a>
     </nav>
@@ -184,6 +188,12 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--tx3);font-siz
         <h3>Mavzu boʻyicha oʻrganish</h3>
         <p>Har bir mavzuni alohida oʻrganing. Har savoldan keyin darhol toʻgʻri javob va izoh koʻrsatiladi.</p>
         <span class="go">Mavzularni koʻrish →</span>
+      </button>
+      <button class="mode" type="button" id="mXato" hidden>
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5"/></svg></span>
+        <h3>Xatolarim ustida ishlash</h3>
+        <p>Oldin xato qilgan savollaringiz: <b id="stX">0</b> ta. Toʻgʻri javob bersangiz, savol roʻyxatdan chiqadi.</p>
+        <span class="go">Xatolarni takrorlash →</span>
       </button>
     </div>
 
@@ -239,6 +249,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--tx3);font-siz
     <h2 class="rtitle" id="rTitle">Natija</h2>
     <p class="rsub" id="rSub">—</p>
     <div class="ctr">
+      <a class="btn ghost" id="rTg" target="_blank" rel="noopener" href="#" style="margin-left:0">Telegramda ulashish</a>
       <button class="btn primary" id="rAgain">Qayta urinish</button>
       <button class="btn" id="rHome">Bosh menyu</button>
     </div>
@@ -246,7 +257,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--tx3);font-siz
   </section>
 </main>
 
-<footer class="wrap">alisher.live — haydovchilik nazariy testi. Maʼlumot oʻquv maqsadida; rasmiy imtihon talablari oʻzgarishi mumkin.</footer>
+<footer class="wrap">alisher.live — haydovchilik nazariy testi. Savollar Yoʻl harakati qoidalari (<a href="https://lex.uz/docs/-5953883" target="_blank" rel="noopener">VM 172-son qarori</a>) asosida oʻquv maqsadida tuzilgan, rasmiy imtihon savollari emas. Qoidalar oʻzgarishi mumkin.</footer>
 
 <script>
 /* ====================== SVG BELGI KUTUBXONASI ====================== */
@@ -287,12 +298,12 @@ function intersection(cfg){
   const dash=`stroke="#f2c84b" stroke-width="2.5" stroke-dasharray="10 9"`;
   let lines='';
   if(type==='cross'||type.startsWith('t')){
-    lines=`<line x1="${cx}" y1="0" x2="${cx}" y2="${H}" ${dash}/><line x1="0" y1="${cy}" x2="${W}" y2="${cy}" ${dash}/>`;
+    lines=`<line x1="${cx}" y1="${type==='t-down'?cy:0}" x2="${cx}" y2="${type==='t-up'?cy:H}" ${dash}/><line x1="0" y1="${cy}" x2="${W}" y2="${cy}" ${dash}/>`;
   }
   // mashinalar
   const posMap={
-    up:[cx-18,H-34],      // pastdan yuqoriga (quyida turadi)
-    down:[cx+18,34],      // yuqoridan pastga
+    up:[cx+18,H-34],      // pastdan yuqoriga (quyida turadi)
+    down:[cx-18,34],      // yuqoridan pastga
     left:[W-34,cy-18],    // oʻngdan chapga
     right:[34,cy+18]      // chapdan oʻngga
   };
@@ -311,7 +322,7 @@ function dirFromTo(from){return {up:'up',down:'down',left:'left',right:'right'}[
 const S = {
   stop: VB(`<path d="M38 12 H82 L108 38 V82 L82 108 H38 L12 82 V38 Z" fill="#C1272D" stroke="#fff" stroke-width="5"/><text x="60" y="71" font-family="Geist,Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">STOP</text>`),
   giveWay: VB(`<path d="M60 108 L8 16 H112 Z" fill="#FFF" stroke="#E4322B" stroke-width="10" stroke-linejoin="round"/>`),
-  mainRoad: VB(`<rect x="60" y="14" width="46" height="46" transform="rotate(45 60 60)" fill="#F5C518" stroke="#fff" stroke-width="5"/>`),
+  mainRoad: VB(`<rect x="33" y="33" width="54" height="54" transform="rotate(45 60 60)" fill="#F5C518" stroke="#fff" stroke-width="5"/>`),
   noEntry: VB(`<circle cx="60" cy="60" r="50" fill="#C1272D"/><rect x="26" y="50" width="68" height="20" rx="2" fill="#fff"/>`),
   speed60: prohFrame(`<text x="60" y="76" font-family="Geist,Arial" font-size="42" font-weight="700" fill="#111" text-anchor="middle">60</text>`),
   speed40: prohFrame(`<text x="60" y="76" font-family="Geist,Arial" font-size="42" font-weight="700" fill="#111" text-anchor="middle">40</text>`),
@@ -321,12 +332,12 @@ const S = {
   pedCrossInfo: VB(`<rect x="12" y="12" width="96" height="96" rx="8" fill="#0A58CA"/><path d="M30 86 L60 26 L90 86 Z" fill="#fff"/>${ped(60,66,1.3,'#0A58CA')}<path d="M48 84 h24" stroke="#0A58CA" stroke-width="4"/>`),
   straightOnly: mandFrame(`<path d="M60 86 V40 M60 40 l-12 14 M60 40 l12 14" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
   rightOnly: mandFrame(`<path d="M40 60 H80 M80 60 l-14 -12 M80 60 l-14 12" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
-  roundabout: mandFrame(`<g fill="none" stroke="#fff" stroke-width="7"><circle cx="60" cy="60" r="22"/></g><path d="M60 30 l-8 10 M60 30 l8 10" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M84 66 l-10 -6 M84 66 l-6 10" stroke="#0A58CA" stroke-width="0"/>`),
+  roundabout: mandFrame(`<g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">${[0,120,240].map(a=>`<g transform="rotate(${a} 60 60)"><path d="M42 40A27 27 0 0 1 78 40M78 40V26M78 40H64"/></g>`).join("")}</g>`),
   noTruck: prohFrame(`<g transform="translate(60,60) scale(0.9)"><rect x="-30" y="-6" width="34" height="18" rx="2" fill="#111"/><rect x="4" y="-2" width="16" height="14" fill="#111"/><circle cx="-18" cy="14" r="5" fill="#111"/><circle cx="12" cy="14" r="5" fill="#111"/></g>`),
   slippery: warnFrame(`<path d="M44 44 q10 10 0 20 q-10 10 0 20" stroke="#111" stroke-width="4" fill="none"/><path d="M62 70 l14 -20 2 8 6 -4" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>`),
   bump: warnFrame(`<path d="M34 86 q26 -46 52 0" stroke="#111" stroke-width="7" fill="none"/>`),
-  twoWay: warnFrame(`<g stroke="#111" stroke-width="6" fill="none" stroke-linecap="round"><path d="M50 40 V82"/><path d="M50 40 l-8 10 M50 40 l8 10 M50 82 l-8 -10 M50 82 l8 -10"/><path d="M70 40 V82"/><path d="M70 40 l-8 10 M70 40 l8 10 M70 82 l-8 -10 M70 82 l8 -10"/></g>`),
-  railway: warnFrame(`<path d="M30 76 L90 44 M36 86 L96 54" stroke="#111" stroke-width="5"/><path d="M52 50 L70 82" stroke="#111" stroke-width="5"/>`),
+  twoWay: warnFrame(`<g stroke="#111" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 90V52M50 50l-8 11M50 50l8 11M71 52V90M71 92l-8-11M71 92l8-11"/></g>`),
+  railway: warnFrame(`<path d="M36 84V62H48V50H64V62H68V52H75V62H84V84Z" fill="#111"/><rect x="52" y="54" width="8" height="8" fill="#fff"/><circle cx="47" cy="88" r="6" fill="#111"/><circle cx="62" cy="88" r="6" fill="#111"/><circle cx="77" cy="88" r="6" fill="#111"/>`),
   parking: infoFrame(`<text x="60" y="80" font-family="Geist,Arial" font-size="60" font-weight="700" fill="#fff" text-anchor="middle">P</text>`),
   noStop: VB(`<circle cx="60" cy="60" r="50" fill="#0A58CA" stroke="#C1272D" stroke-width="9"/><line x1="26" y1="26" x2="94" y2="94" stroke="#C1272D" stroke-width="9"/><line x1="94" y1="26" x2="26" y2="94" stroke="#C1272D" stroke-width="9"/>`),
   noPark: VB(`<circle cx="60" cy="60" r="50" fill="#0A58CA" stroke="#C1272D" stroke-width="9"/><line x1="26" y1="26" x2="94" y2="94" stroke="#C1272D" stroke-width="9"/><text x="60" y="76" font-family="Geist,Arial" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">P</text>`)
@@ -351,7 +362,7 @@ const Q = [
 {c:'belgi', img:S.mainRoad, q:'Ushbu belgi nimani anglatadi?', o:['Bosh yoʻl — sizda ustunlik bor','Yoʻl bering','Harakat taqiqlangan','Turar-joy zonasi'], a:0, e:'«Bosh yoʻl» belgisi harakatlanayotgan yoʻlingiz bosh yoʻl ekanini, tartibga solinmagan chorrahalarda sizda ustunlik borligini bildiradi.'},
 {c:'belgi', img:S.noEntry, q:'Oq koʻndalang chiziqli qizil doira — bu belgi nimani bildiradi?', o:['Toʻxtash taqiqlangan','Harakatlanish taqiqlangan (kirish mumkin emas)','Bir tomonlama harakat','Tezlik cheklovi'], a:1, e:'«Kirish taqiqlangan» (“gʻisht”) belgisi — bu yoʻnalishda barcha transport vositalarining harakati taqiqlanadi.'},
 {c:'belgi', img:S.speed60, q:'Ushbu belgidan keyin ruxsat etilgan eng katta tezlik qancha?', o:['60 km/soat dan oshmaslik','Kamida 60 km/soat','60 km/soat faqat yuk mashinalariga','Tavsiya etilgan tezlik 60'], a:0, e:'«Eng katta tezlikni cheklash» belgisi — koʻrsatilgan qiymatdan (60 km/soat) yuqori tezlikda harakatlanish taqiqlanadi.'},
-{c:'belgi', img:S.noOvertake, q:'Ushbu belgi nimani taqiqlaydi?', o:['Yuk mashinalari harakatini','Barcha transportga oboganishni (quvib oʻtishni)','Toʻxtab turishni','Signal berishni'], a:1, e:'«Oboganish taqiqlangan» belgisi — sekin harakatlanayotgan transportdan tashqari, barcha transport vositalarini quvib oʻtish taqiqlanadi.'},
+{c:'belgi', img:S.noOvertake, q:'Ushbu belgi nimani taqiqlaydi?', o:['Yuk mashinalari harakatini','Barcha transportga quvib oʻtishni','Toʻxtab turishni','Signal berishni'], a:1, e:'«Quvib oʻtish taqiqlangan» belgisi — sekin harakatlanayotgan transportdan tashqari, barcha transport vositalarini quvib oʻtish taqiqlanadi.'},
 {c:'belgi', img:S.children, q:'Uchburchak ichidagi bolalar tasviri — bu belgi nimani ogohlantiradi?', o:['Maktab majburiy toʻxtash joyi','«Bolalar» — yoʻl yaqinida bolalar boʻlishi mumkin','Oʻyin maydoni taqiqlangan','Piyodalar harakati taqiqlangan'], a:1, e:'«Bolalar» ogohlantiruvchi belgisi — maktab, bogʻcha yaqinida bolalar yoʻlga chiqishi mumkin, ehtiyot boʻling va tezlikni kamaytiring.'},
 {c:'belgi', img:S.pedCrossInfo, q:'Koʻk kvadrat ichidagi piyoda tasviri (axborot belgisi) nimani bildiradi?', o:['Piyodalar oʻtish joyi','Piyodalar harakati taqiqlangan','Piyodalar yoʻli','Yer osti yoʻlagi'], a:0, e:'Koʻk «Piyodalar oʻtish joyi» axborot-koʻrsatma belgisi — shu joyda piyodalar yoʻlni kesib oʻtadi; ularga yoʻl bering.'},
 {c:'belgi', img:S.straightOnly, q:'Koʻk doiradagi yuqoriga oʻq — bu belgi nimani buyuradi?', o:['Faqat toʻgʻriga harakatlanish','Toʻgʻriga harakat taqiqlangan','Bir tomonlama yoʻl','Tavsiya etilgan yoʻnalish'], a:0, e:'«Harakat yoʻnalishi» buyuruvchi belgisi — faqat oʻq koʻrsatgan yoʻnalishda (bu holda toʻgʻriga) harakatlanishga ruxsat.'},
@@ -361,13 +372,12 @@ const Q = [
 {c:'belgi', img:S.noTruck, q:'Ichida yuk mashinasi tasviri boʻlgan qizil doira nimani bildiradi?', o:['Yuk mashinalari toʻxtab turishi','Yuk avtomobillari harakati taqiqlangan','Yuk tushirish joyi','Faqat yuk mashinalari uchun'], a:1, e:'Belgi — ruxsat etilgan eng katta massasi koʻrsatilgan qiymatdan ortiq yuk avtomobillari harakatini taqiqlaydi.'},
 {c:'belgi', img:S.slippery, q:'Uchburchak ichida sirpanayotgan mashina izi — bu belgi nimani ogohlantiradi?', o:['Notekis yoʻl','Sirpanchiq yoʻl','Yoʻl taʼmirlanmoqda','Tik nishablik'], a:1, e:'«Sirpanchiq yoʻl» ogohlantiruvchi belgisi — yoʻl qoplamasi sirpanchiq; keskin tormoz va manyovrdan saqlaning.'},
 {c:'belgi', img:S.bump, q:'Uchburchak ichidagi doʻnglik tasviri nimani bildiradi?', o:['Notekis yoʻl / sunʼiy doʻnglik','Koʻprik','Tik koʻtarilish','Chuqurlik'], a:0, e:'«Notekis yoʻl» yoki «Sunʼiy notekislik» belgisi — oldinda doʻnglik bor, tezlikni kamaytiring.'},
-{c:'belgi', img:S.railway, q:'Shlagbaumsiz temir yoʻl kesishmasini qaysi belgi ogohlantiradi?', o:['Koʻprik belgisi','Shlagbaumsiz temir yoʻl kesishmasi','Tramvay yoʻli','Avtomagistral'], a:1, e:'Uchburchak ichida bugʻ lokomotivi/relslar tasviri — shlagbaumsiz temir yoʻl kesishmasi yaqinlashayotganini bildiradi.'},
+{c:'belgi', img:S.railway, q:'Ushbu belgi nimadan ogohlantiradi?', o:['Koʻprikdan','Shlagbaumsiz temir yoʻl kesishmasidan','Tramvay yoʻlidan','Avtomagistraldan'], a:1, e:'Belgi shlagbaumsiz temir yoʻl kesishmasi yaqinlashayotganini bildiradi.'},
 
 /* ---------- CHORRAHADA USTUNLIK ---------- */
 {c:'ustunlik', img:intersection({roads:'cross',cars:[{from:'up',color:'#E4322B'},{from:'left',color:'#2d7dd2'}]}), q:'Teng ahamiyatli chorraha (belgisiz). Qizil mashina — siz. Koʻk mashina oʻngingizdan kelmoqda. Kim birinchi oʻtadi?', o:['Qizil (siz), chunki toʻgʻri ketyapsiz','Koʻk mashina — u oʻng tomonda','Yoʻlda kim tez boʻlsa','Bir vaqtda'], a:1, e:'Teng ahamiyatli (tartibga solinmagan) chorrahada «oʻng qoʻl qoidasi» amal qiladi — oʻngdan kelayotgan transportga yoʻl beriladi.'},
 {c:'ustunlik', img:intersection({roads:'cross',cars:[{from:'up',color:'#E4322B'},{from:'down',color:'#2d7dd2'}]}), q:'Qizil mashina (siz) chapga burilmoqchi. Koʻk mashina qarshidan toʻgʻriga ketmoqda. Kim yoʻl beradi?', o:['Koʻk mashina yoʻl beradi','Qizil (siz) yoʻl berasiz','Hech kim, bemalol','Signal bergan oʻtadi'], a:1, e:'Chapga burilayotganda qarama-qarshi yoʻnalishdan toʻgʻriga yoki oʻngga ketayotgan transportga yoʻl berish kerak. Demak siz yoʻl berasiz.'},
-{c:'ustunlik', img:intersection({roads:'cross',cars:[{from:'up',color:'#E4322B'},{from:'right',color:'#2d7dd2'}],signs:[{x:150,y:150,type:'main'}]}), q:'Siz (qizil) bosh yoʻldasiz (sariq romb belgisi). Koʻk mashina oʻngdan, ikkinchi darajali yoʻldan kelmoqda. Kim oʻtadi?', o:['Qizil (siz) — bosh yoʻldasiz','Koʻk — u oʻng tomonda','Navbat bilan','Koʻk, chunki tezroq'], a:0, e:'«Oʻng qoʻl qoidasi» faqat teng yoʻllarda ishlaydi. Bu yerda siz bosh yoʻldasiz — ikkinchi darajali yoʻldan kelayotgan koʻk mashina sizga yoʻl beradi.'},
-{c:'ustunlik', img:intersection({roads:'t-right',cars:[{from:'left',color:'#E4322B'},{from:'right',color:'#2d7dd2'}]}), q:'T-shaklidagi chorraha. Qizil va koʻk toʻgʻri yoʻ (koʻndalang yoʻl) boʻylab, qoʻshimcha yoʻl oʻngdan qoʻshiladi. Belgisiz holatda ustunlik kimda?', o:['Koʻndalang (asosiy) yoʻldagilarda','Yon yoʻldan chiqayotganda','Doim oʻngdagida','Qizilda'], a:0, e:'T-shaklidagi tartibga solinmagan chorrahada yon (tutash) yoʻldan chiqayotgan transport, toʻgʻri davom etayotgan koʻndalang yoʻldagi transportga yoʻl beradi.'},
+{c:'ustunlik', img:intersection({roads:'cross',cars:[{from:'up',color:'#E4322B'},{from:'left',color:'#2d7dd2'}],signs:[{x:176,y:196,type:'main'}]}), q:'Siz (qizil) bosh yoʻldasiz (sariq romb belgisi). Koʻk mashina oʻngdan, ikkinchi darajali yoʻldan kelmoqda. Kim oʻtadi?', o:['Qizil (siz) — bosh yoʻldasiz','Koʻk — u oʻng tomonda','Navbat bilan','Koʻk, chunki tezroq'], a:0, e:'«Oʻng qoʻl qoidasi» faqat teng yoʻllarda ishlaydi. Bu yerda siz bosh yoʻldasiz — ikkinchi darajali yoʻldan kelayotgan koʻk mashina sizga yoʻl beradi.'},
 {c:'ustunlik', img:intersection({roads:'cross',cars:[{from:'up',color:'#E4322B'},{from:'left',color:'#2d7dd2'},{from:'right',color:'#36b37e'}]}), q:'Teng chorrahada uchta mashina. Siz (qizil) toʻgʻriga. Oʻngingizda koʻk, chapingizda yashil. Kimga yoʻl berasiz?', o:['Chapdagi yashilga','Oʻngdagi koʻkga','Hech kimga','Ikkalasiga'], a:1, e:'Oʻng qoʻl qoidasiga koʻra oʻngdan kelayotgan (koʻk) transportga yoʻl berasiz; chapdagi (yashil) esa sizga yoʻl beradi.'},
 
 /* ---------- SVETOFOR VA SIGNALLAR ---------- */
@@ -375,34 +385,289 @@ const Q = [
 {c:'svetofor', q:'Yashil chiroq miltillayotgan boʻlsa, bu nimani anglatadi?', o:['Harakat taqiqlangan','Yashil tugab, tez orada sariq yonadi','Svetofor buzilgan','Faqat oʻngga burilish mumkin'], a:1, e:'Miltillovchi yashil — ruxsat etilgan harakat vaqti tugayapti, tez orada taqiqlovchi signal yonadi.'},
 {c:'svetofor', q:'Sariq chiroq miltillayotgan chorraha qanday hisoblanadi?', o:['Harakat butunlay taqiqlangan','Tartibga solinmagan — ehtiyotkorlik bilan, ustunlik qoidalari asosida','Faqat chapga','Bosh yoʻl'], a:1, e:'Doimiy miltillovchi sariq — chorraha tartibga solinmagan. Belgilarga yoki «oʻng qoʻl qoidasi»ga amal qilib, ehtiyotkorlik bilan oʻting.'},
 {c:'svetofor', q:'Qizil chiroqda qoʻshimcha yashil oʻq (strelka) yonsa, nima qilish mumkin?', o:['Toʻliq harakat mumkin','Oʻq koʻrsatgan yoʻnalishda, boshqalarga yoʻl berib harakatlanish mumkin','Hech qanday harakat mumkin emas','Signal berib oʻtish'], a:1, e:'Asosiy qizilda yonayotgan qoʻshimcha yashil oʻq — faqat oʻq yoʻnalishida, boshqa yoʻnalishdagi transport va piyodalarga yoʻl berib harakatlanishga ruxsat beradi.'},
-{c:'svetofor', q:'Regulirovchi (tartibga soluvchi) qoʻllarini yon tomonga yoygan holda tursa, uning koʻkragi/orqasi tomonidan nima qilish mumkin?', o:['Harakatlanish mumkin','Harakat taqiqlangan','Faqat oʻngga','Faqat piyodalar'], a:1, e:'Regulirovchi qoʻllarini yonga yoyganda: koʻkrak va orqa tomonidan barcha transportga harakat taqiqlanadi; yon tomonlaridan esa toʻgʻriga va oʻngga ruxsat (umumiy qoida).'},
+{c:'svetofor', q:'Tartibga soluvchi qoʻllarini yon tomonga yoygan holda tursa, uning koʻkragi/orqasi tomonidan nima qilish mumkin?', o:['Harakatlanish mumkin','Harakat taqiqlangan','Faqat oʻngga','Faqat piyodalar'], a:1, e:'Tartibga soluvchi qoʻllarini yonga yoyganda: koʻkrak va orqa tomonidan barcha transportga harakat taqiqlanadi; yon tomonlaridan esa toʻgʻriga va oʻngga ruxsat.'},
 
 /* ---------- TEZLIK REJIMI ---------- */
-{c:'tezlik', q:'Oʻzbekistonda aholi punktida (shahar ichida) yengil avtomobil uchun ruxsat etilgan eng katta tezlik qancha? (belgi boʻlmasa)', o:['90 km/soat','70 km/soat','60 km/soat','50 km/soat'], a:2, e:'2023-yildan buyon Oʻzbekiston shaharlarida umumiy tezlik chegarasi 60 km/soat etib belgilangan (maxsus belgilar boʻlmasa).'},
+{c:'tezlik', q:'Toshkent va boshqa shaharlarda, belgi boʻlmasa, ruxsat etilgan eng katta tezlik qancha?', o:['90 km/soat','70 km/soat','60 km/soat','50 km/soat'], a:2, e:'YHQ, 78-band: Toshkent, Nukus, viloyat va tuman markazlari hamda shaharlar hududida 60 km/soat. Boshqa aholi punktlarida 70 km/soat.'},
 {c:'tezlik', q:'Turar-joy zonasida (hovli, «Turar-joy dahasi» belgisi) ruxsat etilgan eng katta tezlik qancha?', o:['20 km/soat','40 km/soat','60 km/soat','10 km/soat'], a:0, e:'Turar-joy dahasida harakat tezligi 20 km/soatdan oshmasligi kerak; piyodalar ustunlikka ega.'},
-{c:'tezlik', q:'Aholi punktidan tashqarida oddiy yoʻlda yengil avtomobil uchun eng katta tezlik (belgi boʻlmasa)?', o:['110 km/soat','90 km/soat','70 km/soat','100 km/soat'], a:1, e:'Aholi punktidan tashqarida oddiy yoʻllarda yengil avtomobillar uchun odatda 90 km/soat; avtomagistralda esa 100 km/soat.'},
-{c:'tezlik', q:'Avtomagistralda yengil avtomobil uchun ruxsat etilgan eng katta tezlik qancha?', o:['120 km/soat','100 km/soat','90 km/soat','130 km/soat'], a:1, e:'Avtomagistralda yengil avtomobillar uchun eng katta tezlik 100 km/soat (agar belgi boshqacha koʻrsatmasa).'},
-{c:'tezlik', q:'Tuman yomon (tuman, qor, yomgʻir) va yoʻ sirti yomon boʻlsa haydovchi nima qilishi kerak?', o:['Tezlikni oshirish','Ruxsat etilgan maksimalda yurish','Koʻrinish va yoʻl holatiga qarab tezlikni kamaytirish','Faqat yaqin chiroqlarni yoqish'], a:2, e:'Haydovchi harakat sharoitiga — koʻrinish, yoʻl holati, ob-havoga qarab xavfsiz tezlikni tanlashi, keraklicha sekinlashtirishi shart.'},
+{c:'tezlik', q:'Avtomagistralda yengil avtomobil uchun ruxsat etilgan eng katta tezlik qancha? (belgi boʻlmasa)', o:['120 km/soat','100 km/soat','90 km/soat','130 km/soat'], a:1, e:'YHQning 79-bandiga koʻra yengil avtomobil aholi punktidan tashqarida 100 km/soatgacha yuradi. Qoidalarda avtomagistral uchun undan yuqori umumiy chegara koʻrsatilmagan.'},
+{c:'tezlik', q:'Ob-havo yomon (tuman, qor, yomgʻir) va yoʻl sirpanchiq boʻlsa haydovchi nima qilishi kerak?', o:['Tezlikni oshirish','Ruxsat etilgan maksimalda yurish','Koʻrinish va yoʻl holatiga qarab tezlikni kamaytirish','Faqat yaqin chiroqlarni yoqish'], a:2, e:'Haydovchi harakat sharoitiga — koʻrinish, yoʻl holati, ob-havoga qarab xavfsiz tezlikni tanlashi, keraklicha sekinlashtirishi shart.'},
 
 /* ---------- YOʻL BELGILANISHI ---------- */
-{c:'belgilanish', img:VB(`<rect width="120" height="120" fill="#3a3f46"/><rect x="54" y="0" width="12" height="120" fill="#e8c23a"/>`), q:'Yoʻlning oʻrtasidagi uzluksiz sariq (yoki oq) chiziq nimani bildiradi?', o:['Chiziqni kesib oʻtish mumkin','Chiziqni kesib oʻtish taqiqlanadi','Faqat oboganishda kesish mumkin','Toʻxtash joyi'], a:1, e:'Uzluksiz chiziq qarama-qarshi oqimlarni ajratadi; uni kesib oʻtish yoki ustiga chiqish taqiqlanadi.'},
-{c:'belgilanish', img:VB(`<rect width="120" height="120" fill="#3a3f46"/><g fill="#e8c23a"><rect x="54" y="6" width="12" height="20"/><rect x="54" y="38" width="12" height="20"/><rect x="54" y="70" width="12" height="20"/><rect x="54" y="102" width="12" height="14"/></g>`), q:'Yoʻ oʻrtasidagi uzuq-uzuq (punktir) chiziq nimani anglatadi?', o:['Kesib oʻtish taqiqlangan','Yoʻllar sonini ajratadi va kesib oʻtishga ruxsat (xavfsiz boʻlsa)','Toʻxtash chizigʻi','Piyoda oʻtish joyi'], a:1, e:'Uzuq-uzuq chiziq oqimlarni/yoʻlaklarni ajratadi va zarur boʻlsa (xavfsiz holatda) kesib oʻtishga ruxsat beradi.'},
-{c:'belgilanish', img:VB(`<rect width="120" height="120" fill="#3a3f46"/><g fill="#fff"><rect x="18" y="20" width="14" height="80"/><rect x="40" y="20" width="14" height="80"/><rect x="62" y="20" width="14" height="80"/><rect x="84" y="20" width="14" height="80"/></g>`), q:'Yoʻ boʻ keng oq yoʻ-yoʻl chiziqlar («zebra») nimani bildiradi?', o:['Toʻxtash taqiqlangan','Piyodalar oʻtish joyi','Avtobus toʻxtashi','Parkovka chiziqlari'], a:1, e:'Keng oq parallel chiziqlar («zebra») — piyodalar oʻtish joyini bildiradi; piyoda chiqsa, unga yoʻl bering.'},
+{c:'belgilanish', img:VB(`<rect width="120" height="120" fill="#3a3f46"/><rect x="54" y="0" width="12" height="120" fill="#e8c23a"/>`), q:'Yoʻlning oʻrtasidagi uzluksiz sariq (yoki oq) chiziq nimani bildiradi?', o:['Chiziqni kesib oʻtish mumkin','Chiziqni kesib oʻtish taqiqlanadi','Faqat quvib oʻtishda kesish mumkin','Toʻxtash joyi'], a:1, e:'Uzluksiz chiziq qarama-qarshi oqimlarni ajratadi; uni kesib oʻtish yoki ustiga chiqish taqiqlanadi.'},
+{c:'belgilanish', img:VB(`<rect width="120" height="120" fill="#3a3f46"/><g fill="#e8c23a"><rect x="54" y="6" width="12" height="20"/><rect x="54" y="38" width="12" height="20"/><rect x="54" y="70" width="12" height="20"/><rect x="54" y="102" width="12" height="14"/></g>`), q:'Yoʻl oʻrtasidagi uzuq-uzuq (punktir) chiziq nimani anglatadi?', o:['Kesib oʻtish taqiqlangan','Tasmalarni ajratadi, xavfsiz boʻlsa kesib oʻtish mumkin','Toʻxtash chizigʻi','Piyoda oʻtish joyi'], a:1, e:'Uzuq-uzuq chiziq oqimlarni/yoʻlaklarni ajratadi va zarur boʻlsa (xavfsiz holatda) kesib oʻtishga ruxsat beradi.'},
+{c:'belgilanish', img:VB(`<rect width="120" height="120" fill="#3a3f46"/><g fill="#fff"><rect x="18" y="20" width="14" height="80"/><rect x="40" y="20" width="14" height="80"/><rect x="62" y="20" width="14" height="80"/><rect x="84" y="20" width="14" height="80"/></g>`), q:'Yoʻldagi keng oq yoʻl-yoʻl chiziqlar («zebra») nimani bildiradi?', o:['Toʻxtash taqiqlangan','Piyodalar oʻtish joyi','Avtobus toʻxtashi','Parkovka chiziqlari'], a:1, e:'Keng oq parallel chiziqlar («zebra») — piyodalar oʻtish joyini bildiradi; piyoda chiqsa, unga yoʻl bering.'},
 
 /* ---------- MANYOVR VA TOʻXTASH ---------- */
-{c:'manyovr', q:'Oboganish (quvib oʻtish)ni boshlashdan oldin haydovchi nimaga ishonch hosil qilishi kerak?', o:['Orqadagi mashina signal berishiga','Qarshi yoʻ boʻsh va manyovr xavfsiz ekaniga','Faqat old mashina sekinlashishiga','Fara yoqilganiga'], a:1, e:'Oboganishdan oldin: qarshi yoʻnalish boʻsh, old va orqa transport manyovr boshlamagan, oʻzingiz xalaqit bermasligingizga ishonch hosil qilish shart.'},
-{c:'manyovr', q:'Quyidagi joylarning qaysi birida oboganish TAQIQLANADI?', o:['Toʻgʻri, ravshan yoʻlda','Chorrahalarda, piyoda oʻtish joylarida, temir yoʻl kesishmasida','Keng magistralda','Shahar tashqarisida'], a:1, e:'Oboganish tartibga solinmagan chorrahalarda, piyoda oʻtish joylari, koʻpriklar, tunnellar va temir yoʻl kesishmalarida hamda ularning oldida taqiqlanadi.'},
+{c:'manyovr', q:'Quvib oʻtishni boshlashdan oldin haydovchi nimaga ishonch hosil qilishi kerak?', o:['Orqadagi mashina signal berishiga','Qarshi yoʻl boʻsh va manyovr xavfsiz ekaniga','Faqat old mashina sekinlashishiga','Fara yoqilganiga'], a:1, e:'Quvib oʻtishdan oldin: qarshi yoʻnalish boʻsh, old va orqa transport manyovr boshlamagan, oʻzingiz xalaqit bermasligingizga ishonch hosil qilish shart.'},
+{c:'manyovr', q:'Quyidagi joylarning qaysi birida quvib oʻtish TAQIQLANADI?', o:['Toʻgʻri, ravshan yoʻlda','Chorrahalarda, piyoda oʻtish joylarida, temir yoʻl kesishmasida','Keng magistralda','Shahar tashqarisida'], a:1, e:'Quvib oʻtish tartibga solinmagan chorrahalarda, piyoda oʻtish joylari, koʻpriklar, tunnellar va temir yoʻl kesishmalarida hamda ularning oldida taqiqlanadi.'},
 {c:'manyovr', q:'Burilish yoki qayrilishdan oldin haydovchi birinchi navbatda nima qilishi kerak?', o:['Tezlikni oshirish','Oldindan tegishli tomonga burilish signalini (povorotnik) yoqish','Signal berib ovoz chiqarish','Favqulodda chiroqni yoqish'], a:1, e:'Har qanday manyovrdan (burilish, qayrilish, qator almashtirish) oldin oldindan burilish koʻrsatkichi yoqilishi va manyovr xavfsiz bajarilishi kerak.'},
-{c:'manyovr', q:'Transportni toʻxtab turish uchun qoldirganda haydovchi nima qilishi shart?', o:['Dvigatelni oʻchirmaslik','Stояnoyka tormozini qoʻyib, gʻildiraklar siljib ketmasligini taʼminlash','Faqat eshikni yopish','Oynani ochiq qoldirish'], a:1, e:'Toʻxtab turishda transport oʻzicha harakatga kelmasligi uchun stoyanka (qoʻl) tormozi qoʻyilishi, nishablikda qoʻshimcha choralar koʻrilishi kerak.'},
+{c:'manyovr', q:'Transportni toʻxtab turish uchun qoldirganda haydovchi nima qilishi shart?', o:['Dvigatelni oʻchirmaslik','Toʻxtab turish tormozini qoʻyib, gʻildiraklar siljib ketmasligini taʼminlash','Faqat eshikni yopish','Oynani ochiq qoldirish'], a:1, e:'Toʻxtab turishda transport oʻzicha harakatga kelmasligi uchun toʻxtab turish (qoʻl) tormozi qoʻyilishi, nishablikda qoʻshimcha choralar koʻrilishi kerak.'},
 
 /* ---------- UMUMIY QOIDALAR ---------- */
 {c:'umumiy', q:'Haydovchi haydashdan oldin qanday holatda boʻlishi SHART emas?', o:['Hushyor, sogʻlom holatda','Spirtli ichimlik yoki giyohvand taʼsirida','Dam olgan','Guvohnomasi bilan'], a:1, e:'Spirtli ichimlik, giyohvand yoki haydash qobiliyatini pasaytiruvchi vositalar taʼsirida transport boshqarish qatʼiyan taqiqlanadi.'},
 {c:'umumiy', q:'Harakat vaqtida old oʻrindiqdagi (va mavjud boʻlsa barcha) yoʻlovchilar nima qilishi shart?', o:['Xavfsizlik kamarini taqish','Oynani ochish','Telefon ushlash','Hech narsa'], a:0, e:'Xavfsizlik kamari bilan jihozlangan transportda haydovchi va yoʻlovchilar harakat vaqtida kamarni taqishi shart.'},
-{c:'umumiy', q:'Harakat vaqtida qoʻ telefondan foydalanish qanday amalga oshiriladi?', o:['Qoʻlda ushlab gaplashish mumkin','Faqat «hands-free» (qoʻlsiz) qurilma orqali','Umuman mumkin emas','Faqat shaharda mumkin'], a:1, e:'Haydash chogʻida telefonni qoʻlda ushlab foydalanish taqiqlanadi; faqat qoʻllarни band qilmaydigan qurilma orqali ruxsat etiladi.'},
+{c:'umumiy', q:'Harakat vaqtida qoʻl telefonidan foydalanish qanday amalga oshiriladi?', o:['Qoʻlda ushlab gaplashish mumkin','Faqat «hands-free» (qoʻlsiz) qurilma orqali','Umuman mumkin emas','Faqat shaharda mumkin'], a:1, e:'Haydash chogʻida telefonni qoʻlda ushlab foydalanish taqiqlanadi; faqat qoʻllarni band qilmaydigan qurilma orqali ruxsat etiladi.'},
 {c:'umumiy', q:'Yoʻl-transport hodisasiga (avariyaga) aralashgan haydovchi birinchi navbatda nima qilishi kerak?', o:['Tez joyni tark etish','Transportni toʻxtatib, avariya chirogʻini yoqib, joyni oʻzgartirmaslik','Faqat surat olish','Mashinani chetga surib yuvib tashlash'], a:1, e:'YTH sodir boʻlsa: darhol toʻxtab, avariya chirogʻini yoqish, ogohlantirish uchburchagini qoʻyish, jabrlanganlarga yordam, hodisa joyini oʻzgartirmaslik va xizmatlarga xabar berish lozim.'},
-{c:'umumiy', q:'Favqulodda (avariya) yorugʻlik signalizatsiyasi qachon yoqiladi?', o:['Yomgʻirda doimo','Majburan toʻxtaganda, avariyada, boshqalarni ogohlantirish zarur boʻlganda','Tunda yurganda','Oboganishda'], a:1, e:'Avariya signali majburiy toʻxtash, YTH, buksirlash yoki boshqa haydovchilarni xavf haqida ogohlantirish zarur boʻlgan holatlarda yoqiladi.'},
+{c:'umumiy', q:'Favqulodda (avariya) yorugʻlik signalizatsiyasi qachon yoqiladi?', o:['Yomgʻirda doimo','Majburan toʻxtaganda, avariyada, boshqalarni ogohlantirish zarur boʻlganda','Tunda yurganda','Quvib oʻtishda'], a:1, e:'Avariya signali majburiy toʻxtash, YTH, buksirlash yoki boshqa haydovchilarni xavf haqida ogohlantirish zarur boʻlgan holatlarda yoqiladi.'},
 {c:'umumiy', q:'Yaqin masofa (gabarit emas, yaqin nur) faralari shahar ichida qachon yoqilishi kerak?', o:['Faqat tunda','Qorongʻida va koʻrinish yomonlashganda (tunnel, tuman)','Hech qachon','Faqat magistralda'], a:1, e:'Qorongʻi vaqtda va koʻrinish yetarli boʻlmagan sharoitlarda (tuman, tunnel) yaqin yoki uzoq nur faralari yoqilishi shart.'}
 ];
+
+/* ---------- QOʻSHIMCHA BELGILAR VA SAVOLLAR (YHQ, VM 172-son) ---------- */
+/* Qoʻshimcha belgilar (sxematik, oʻzimiz chizganmiz) */
+const T = (t,y,z,c='#111') => `<text x="60" y="${y}" font-family="Geist,Arial" font-size="${z}" font-weight="700" fill="${c}" text-anchor="middle">${t}</text>`;
+const L = (d,w=7,c='#111') => `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const endFrame = inner => VB(`<circle cx="60" cy="60" r="51" fill="#fff" stroke="#111" stroke-width="3"/>${inner}<path d="M28 98L88 18M36 104L96 24M44 108L102 32" stroke="#111" stroke-width="3.5"/>`);
+const taqiq = `<path d="M26 26L94 94" stroke="#E4322B" stroke-width="10"/>`;
+const bike = (c,s=1) => `<g transform="translate(60,62) scale(${s})" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-19" cy="10" r="13"/><circle cx="19" cy="10" r="13"/><path d="M-19 10L-7-12H12L19 10M-7-12L2 10H-19M2 10L12-12M10-20H18M-12-18H-2"/></g>`;
+Object.assign(S, {
+  teng: warnFrame(L('M44 48L76 90M76 48L44 90',9)),
+  aylWarn: warnFrame(`<circle cx="60" cy="70" r="15" fill="none" stroke="#111" stroke-width="6" stroke-dasharray="22 9"/>`),
+  svetWarn: warnFrame(`<rect x="49" y="40" width="22" height="56" rx="5" fill="#111"/><circle cx="60" cy="50" r="6.500" fill="#E4322B"/><circle cx="60" cy="68" r="6.500" fill="#F5C518"/><circle cx="60" cy="86" r="6.500" fill="#1F9D55"/>`),
+  pastlik: warnFrame(`<path d="M30 62L92 92H30Z" fill="#111"/>${T('12%',58,17)}`),
+  torayish: warnFrame(L('M46 92V76L52 62V44M74 92V76L68 62V44',6)),
+  ish: warnFrame(`<circle cx="66" cy="50" r="6" fill="#111"/>${L('M64 58L56 74L64 92M56 74L46 92M62 62L48 72M40 64L54 82',5)}<path d="M74 92q9-16 20 0z" fill="#111"/>`),
+  mol: warnFrame(`<path d="M36 62H76L86 56L92 64L82 70V92H76V78H48V92H42V74L36 78Z" fill="#111"/>`),
+  tunnelW: warnFrame(`<path d="M36 94V72a24 24 0 0 1 48 0V94H74V72a14 14 0 0 0-28 0V94Z" fill="#111"/>`),
+  burilish: warnFrame(L('M54 94V74Q54 66 62 62L70 58V44M70 44l-8 9M70 44l8 9',7)),
+  shamol: warnFrame(`<path d="M42 94V48" stroke="#111" stroke-width="5"/><path d="M42 48L84 54V64L42 72Z" fill="#111"/>`),
+  tyShlag: warnFrame(`<g fill="none" stroke="#111" stroke-width="5"><path d="M34 62H86M34 82H86M42 52V94M54 52V94M66 52V94M78 52V94"/></g>`),
+  bosTugadi: VB(`<rect x="37" y="37" width="46" height="46" transform="rotate(45 60 60)" fill="#F5C518" stroke="#fff" stroke-width="5"/><rect x="33" y="33" width="54" height="54" transform="rotate(45 60 60)" fill="none" stroke="#111" stroke-width="2"/><path d="M34 92L86 28M40 96L92 32" stroke="#111" stroke-width="3"/>`),
+  harTaqiq: prohFrame(''),
+  piyTaqiq: prohFrame(ped(60,58,1.5)+taqiq), velTaqiq: prohFrame(bike('#111',.95)),
+  chapTaqiq: prohFrame(L('M74 88V56H42M42 56l12-11M42 56l12 11',8)+taqiq), ongTaqiq: prohFrame(L('M46 88V56H78M78 56l-12-11M78 56l-12 11',8)+taqiq),
+  qayTaqiq: prohFrame(L('M74 90V54a14 14 0 0 0-28 0V76M46 78l-10-11M46 78l10-11',8)+taqiq),
+  vazn: prohFrame(T('8t',75,40)), baland: prohFrame(T('3,5m',70,27)+'<path d="M52 32h16l-8 11zM52 88h16l-8-11z" fill="#111"/>'), keng: prohFrame(T('2,5m',69,25)+'<path d="M20 52v16l10-8zM100 52v16l-10-8z" fill="#111"/>'),
+  signal: prohFrame(`<path d="M34 54H46L70 40V80L46 66H34Z" fill="#111"/>${L('M78 50q7 10 0 20',5)}`+taqiq),
+  tezTugadi: endFrame(T('50',76,42,'#777')), hammaTugadi: endFrame(''),
+  minTez: mandFrame(T('50',75,44,'#fff')), velYol: mandFrame(bike('#fff')), piyYol: mandFrame(ped(60,57,1.8,'#fff')),
+  ongAyl: mandFrame(L('M42 36L78 78M78 78V58M78 78H58',9,'#fff')), togriOng: mandFrame(L('M48 88V34M48 34l-10 12M48 34l10 12M48 74Q48 62 60 62H82M82 62l-11-10M82 62l-11 10',7,'#fff')),
+  magistral: infoFrame(`<path d="M40 100L52 22M80 100L68 22" stroke="#fff" stroke-width="7"/><path d="M26 44H94" stroke="#fff" stroke-width="7"/><path d="M60 54v12M60 76v16" stroke="#fff" stroke-width="4"/>`,'#16803C'),
+  birTomon: infoFrame(L('M60 96V28M60 28L42 48M60 28L78 48',11,'#fff')),
+  turar: infoFrame(`<path d="M62 58L82 40L102 58V84H62Z" fill="#fff"/>${ped(38,58,1.2,'#fff')}<path d="M20 92H100" stroke="#fff" stroke-width="4"/>`),
+  bekat: infoFrame(`<rect x="28" y="26" width="64" height="64" fill="#fff"/><rect x="38" y="38" width="44" height="34" rx="5" fill="#111"/><rect x="43" y="43" width="34" height="12" fill="#fff"/><circle cx="48" cy="75" r="5" fill="#111"/><circle cx="72" cy="75" r="5" fill="#111"/>`),
+  qayJoy: infoFrame(L('M76 94V52a16 16 0 0 0-32 0V74M44 76l-11-12M44 76l11-12',9,'#fff')),
+  berk: infoFrame(`<path d="M60 98V48" stroke="#fff" stroke-width="14"/><path d="M36 42H84" stroke="#C1272D" stroke-width="14"/>`),
+  aholi: VB(`<rect x="4" y="34" width="112" height="52" rx="6" fill="#fff" stroke="#111" stroke-width="3"/>${T('Chinoz',68,25)}`),
+  shifoxona: infoFrame(`<rect x="26" y="22" width="68" height="76" fill="#fff"/><path d="M52 40h16v12h12v16H68v12H52V68H40V52h12z" fill="#C1272D"/>`),
+  yoqilgi: infoFrame(`<rect x="26" y="22" width="68" height="76" fill="#fff"/><rect x="38" y="34" width="28" height="52" rx="3" fill="#111"/><rect x="43" y="40" width="18" height="13" fill="#fff"/>${L('M66 60h8v16a5 5 0 0 0 10 0V50l-8-8',4)}`),
+  imtRoP: VB(`<circle cx="60" cy="60" r="50" fill="#fff" stroke="#E4322B" stroke-width="9"/><path d="M44 88V34M44 34l-10 13M44 34l10 13" stroke="#E4322B" stroke-width="8" fill="none"/><path d="M76 32V86M76 86l-10-13M76 86l10-13" stroke="#111" stroke-width="8" fill="none"/>`),
+  imtBiz: infoFrame(`${L('M74 90V32M74 32l-12 14M74 32l12 14',9,'#fff')}${L('M44 32V88M44 88l-9-11M44 88l9-11',6,'#C1272D')}`),
+  tasma: VB(`<rect x="6" y="6" width="108" height="108" fill="#54595f"/><path d="M34 6V114M86 6V114" stroke="#fff" stroke-width="4"/><path d="M60 6V114" stroke="#fff" stroke-width="5" stroke-dasharray="14 11"/>`),
+  uzluksiz: VB(`<rect x="6" y="6" width="108" height="108" fill="#54595f"/><path d="M60 6V114" stroke="#fff" stroke-width="6"/>`),
+  qoshaloq: VB(`<rect x="6" y="6" width="108" height="108" fill="#54595f"/><path d="M53 6V114M67 6V114" stroke="#fff" stroke-width="5"/>`),
+  uzuqBilan: VB(`<rect x="6" y="6" width="108" height="108" fill="#54595f"/><path d="M53 6V114" stroke="#fff" stroke-width="5" stroke-dasharray="16 11"/><path d="M67 6V114" stroke="#fff" stroke-width="5"/>`),
+  toxChiz: VB(`<rect x="6" y="6" width="108" height="108" fill="#54595f"/><path d="M60 114V52" stroke="#fff" stroke-width="4"/><path d="M62 46H112" stroke="#fff" stroke-width="12"/>`),
+  uchbur: VB(`<rect x="6" y="6" width="108" height="108" fill="#54595f"/><path d="M62 114V58" stroke="#fff" stroke-width="4"/><path d="M64 34h14l-7 18zM80 34h14l-7 18zM96 34h14l-7 18z" fill="#fff"/>`),
+  vafli: VB(`<rect x="6" y="6" width="108" height="108" fill="#54595f"/><path d="M18 18H102V102H18ZM18 60L60 18M18 102L102 18M60 102L102 60M60 18L102 60M18 18L102 102M18 60L60 102" stroke="#F5C518" stroke-width="4" fill="none"/>`),
+  zebra: VB(`<rect x="6" y="6" width="108" height="108" fill="#54595f"/><path d="M20 26v68M38 26v68M56 26v68M74 26v68M92 26v68" stroke="#fff" stroke-width="10"/>`),
+  svQizil: VB(`<rect x="38" y="6" width="44" height="108" rx="10" fill="#1b1d22"/><circle cx="60" cy="26" r="14" fill="#FF3B30"/><circle cx="60" cy="60" r="14" fill="#4d4524"/><circle cx="60" cy="94" r="14" fill="#1e3a28"/>`),
+  svSariq: VB(`<rect x="38" y="6" width="44" height="108" rx="10" fill="#1b1d22"/><circle cx="60" cy="26" r="14" fill="#4a2320"/><circle cx="60" cy="60" r="14" fill="#FFCC00"/><circle cx="60" cy="94" r="14" fill="#1e3a28"/>`),
+  svYashil: VB(`<rect x="38" y="6" width="44" height="108" rx="10" fill="#1b1d22"/><circle cx="60" cy="26" r="14" fill="#4a2320"/><circle cx="60" cy="60" r="14" fill="#4d4524"/><circle cx="60" cy="94" r="14" fill="#34C759"/>`),
+  svStrelka: VB(`<rect x="20" y="6" width="44" height="108" rx="10" fill="#1b1d22"/><rect x="66" y="74" width="40" height="40" rx="9" fill="#1b1d22"/><circle cx="42" cy="26" r="14" fill="#FF3B30"/><circle cx="42" cy="60" r="14" fill="#4d4524"/><circle cx="42" cy="94" r="14" fill="#1e3a28"/>${L('M74 94H96M96 94l-8-8M96 94l-8 8',5,'#34C759')}`),
+  reversX: VB(`<rect x="16" y="16" width="88" height="88" rx="10" fill="#1b1d22"/>${L('M38 38L82 82M82 38L38 82',11,'#FF3B30')}`),
+  reversY: VB(`<rect x="16" y="16" width="88" height="88" rx="10" fill="#1b1d22"/>${L('M60 32V84M60 86L38 64M60 86L82 64',11,'#34C759')}`),
+  bolaBelgi: VB(`<rect x="12" y="12" width="96" height="96" fill="#F5C518" stroke="#C1272D" stroke-width="8"/>${ped(48,60,1.400)}${ped(74,60,1.200)}`),
+  yangiHay: VB(`<rect x="12" y="12" width="96" height="96" fill="#F5C518"/>${T('!',94,88)}`)
+});
+const X = (cars,signs,roads='cross') => intersection({roads,cars,signs});
+const QIZ='#E4322B', KOK='#2d7dd2', YAS='#36b37e';
+/* [mavzu, rasm, savol, [toʻgʻri, xato, xato, xato], izoh] — manba: Yoʻl harakati qoidalari, VM 172-son qarori, 12.04.2022 */
+const YANGI = [
+/* ---- belgilar ---- */
+['belgi',S.teng,'Ushbu belgi nimadan ogohlantiradi?',['Teng ahamiyatli yoʻllar kesishuvidan','Temir yoʻl kesishmasidan','Harakat taqiqlanganidan','Tibbiy yordam joyidan'],'1.6 belgisi. Bunday chorrahada oʻngdan kelayotgan transportga yoʻl beriladi.'],
+['belgi',S.aylWarn,'Ushbu belgi nimadan ogohlantiradi?',['Aylanma harakatli chorrahadan','Qayrilish joyidan','Xavfli burilishdan','Tunneldan'],'1.7 belgisi. Aylanma yoʻlda harakatlanayotgan transport ustunlikka ega.'],
+['belgi',S.svetWarn,'Ushbu belgi nimani bildiradi?',['Oldinda svetofor bor','Svetofor ishlamayapti','Tartibga soluvchi turibdi','Temir yoʻl svetofori'],'1.8 belgisi svetofor bilan tartibga solinadigan joyga yaqinlashayotganingizni bildiradi.'],
+['belgi',S.pastlik,'Ushbu belgi nimani bildiradi?',['Tik pastlik','Tik koʻtarilish','Notekis yoʻl','Toʻkilgan shagʻal'],'1.13 belgisi. Bunday joyda uzatmani ajratib (neytralda) yurish taqiqlanadi.'],
+['belgi',S.torayish,'Ushbu belgi nimadan ogohlantiradi?',['Yoʻlning torayishidan','Ikki tomonlama harakatdan','Koʻprikdan','Tunneldan'],'1.18 belgisi. Tezlikni kamaytirib, qarshi harakatga eʼtibor bering.'],
+['belgi',S.twoWay,'Ushbu belgi nimani bildiradi?',['Oldinda ikki tomonlama harakat boshlanadi','Bir tomonlama yoʻl','Quvib oʻtish mumkin','Qayrilish joyi'],'1.19 belgisi bir tomonlama yoʻldan keyin qarshi harakat boshlanishini bildiradi.'],
+['belgi',S.ish,'Ushbu belgi nimani bildiradi?',['Yoʻlda taʼmirlash ishlari','Piyodalar yoʻli','Qazilma koni','Toʻkilayotgan toshlar'],'1.23 belgisi. Qisqa muddatli ishlarda u ish joyidan 10–15 metr oldin qoʻyilishi mumkin.'],
+['belgi',S.mol,'Ushbu belgi nimadan ogohlantiradi?',['Yoʻlga mol chiqishi mumkinligidan','Hayvonot bogʻidan','Bozordan','Hayvon haydash taqiqlanganidan'],'1.24 belgisi. Tezlikni kamaytirib, yoʻl chetiga qarab boring.'],
+['belgi',S.tunnelW,'Ushbu belgi nimadan ogohlantiradi?',['Tunneldan','Koʻprikdan','Garajdan','Yer osti oʻtish joyidan'],'1.29 belgisi. Tunnelga kirishdan oldin faralarni yoqing.'],
+['belgi',S.burilish,'Ushbu belgi nimadan ogohlantiradi?',['Xavfli burilishdan','Aylanib oʻtish yoʻlidan','Oʻngga burilish majburiyligidan','Yoʻl torayishidan'],'1.11 belgisi. Burilishdan oldin sekinlashish kerak.'],
+['belgi',S.shamol,'Ushbu belgi nimadan ogohlantiradi?',['Kuchli yon shamoldan','Aerodromdan','Dengiz sohilidan','Bayroq oʻrnatilgan joydan'],'1.27 belgisi. Rulni mahkam ushlab, tezlikni kamaytiring.'],
+['belgi',S.tyShlag,'Ushbu belgi nimadan ogohlantiradi?',['Shlagbaumli temir yoʻl kesishmasidan','Shlagbaumsiz temir yoʻl kesishmasidan','Yogʻoch koʻprikdan','Tramvay yoʻlidan'],'1.1 belgisi. Shlagbaumsiz kesishma 1.2 belgisi bilan koʻrsatiladi.'],
+['belgi',S.bosTugadi,'Ushbu belgi nimani bildiradi?',['Asosiy yoʻl tugadi','Asosiy yoʻl boshlandi','Toʻxtash taqiqlangan','Tezlik cheklovi tugadi'],'2.2 belgisi. Undan keyin chorrahada ustunlik boshqa qoidalar bilan aniqlanadi.'],
+['belgi',S.imtRoP,'Tor yoʻlda ushbu belgi nimani bildiradi?',['Qarshidan kelayotganga yoʻl berishingiz kerak','Sizda ustunlik bor','Ikki tomonlama harakat taqiqlangan','Quvib oʻtish taqiqlangan'],'2.6 belgisi: qarshidan kelayotgan transport ustunlikka ega.'],
+['belgi',S.imtBiz,'Tor yoʻlda ushbu belgi nimani bildiradi?',['Qarshidan kelayotganga nisbatan sizda ustunlik bor','Qarshidan kelayotganga yoʻl bering','Bir tomonlama yoʻl','Qayrilish joyi'],'2.7 belgisi: tor joydan birinchi boʻlib oʻtish huquqi sizda.'],
+['belgi',S.harTaqiq,'Ichi boʻsh, qizil hoshiyali oq doira nimani bildiradi?',['Bu yoʻlda harakatlanish taqiqlangan','Barcha cheklovlar tugadi','Toʻxtash mumkin','Tezlik cheklanmagan'],'3.2 «Harakatlanish taqiqlangan» belgisi.'],
+['belgi',S.piyTaqiq,'Ushbu belgi nimani bildiradi?',['Piyodalar harakati taqiqlangan','Piyodalar oʻtish joyi','Piyodalar yoʻlkasi','Bolalar yoʻli'],'3.10 belgisi.'],
+['belgi',S.velTaqiq,'Qizil hoshiyali doira ichidagi velosiped nimani bildiradi?',['Velosiped va mopedda harakatlanish taqiqlangan','Velosiped yoʻlkasi','Velosipedchilar kesib oʻtadigan joy','Velosiped ijarasi'],'3.9 belgisi. Velosiped yoʻlkasi esa koʻk doirada tasvirlanadi.'],
+['belgi',S.chapTaqiq,'Ushbu belgi nimani taqiqlaydi?',['Chapga burilishni','Oʻngga burilishni','Toʻgʻriga yurishni','Toʻxtashni'],'3.18.2 belgisi faqat chapga burilishni taqiqlaydi.'],
+['belgi',S.ongTaqiq,'Ushbu belgi nimani taqiqlaydi?',['Oʻngga burilishni','Chapga burilishni','Qayrilib olishni','Quvib oʻtishni'],'3.18.1 belgisi.'],
+['belgi',S.qayTaqiq,'Ushbu belgi nimani taqiqlaydi?',['Qayrilib olishni','Chapga burilishni','Oʻngga burilishni','Orqaga yurishni'],'3.19 belgisi. U faqat qayrilishni taqiqlaydi, chapga burilishni emas.'],
+['belgi',S.vazn,'Ushbu belgi nimani cheklaydi?',['Transportning haqiqiy vaznini','Tezlikni','Yoʻlovchilar sonini','Transport uzunligini'],'3.11 belgisi: haqiqiy vazni 8 tonnadan ortiq transport oʻta olmaydi.'],
+['belgi',S.baland,'Ushbu belgi nimani cheklaydi?',['Transport balandligini','Transport kengligini','Transport uzunligini','Oraliq masofani'],'3.13 belgisi: yuki bilan 3,5 metrdan baland transport oʻta olmaydi.'],
+['belgi',S.keng,'Ushbu belgi nimani cheklaydi?',['Transport kengligini','Transport balandligini','Yoʻl kengligini','Yoʻlovchilar sonini'],'3.14 belgisi: yuki bilan 2,5 metrdan keng transport oʻta olmaydi.'],
+['belgi',S.signal,'Ushbu belgi oʻrnatilgan joyda ovozli signal qachon mumkin?',['Baxtsiz hodisaning oldini olish uchun','Quvib oʻtish uchun','Salomlashish uchun','Hech qachon'],'3.26 belgisi ovozli signalni taqiqlaydi, faqat baxtsiz hodisaning oldini olish bundan mustasno.'],
+['belgi',S.tezTugadi,'Ushbu belgi nimani bildiradi?',['Tezlik cheklovining oxiri','Eng kam tezlik 50 km/soat','Tavsiya etilgan tezlik','Eng katta tezlik 50 km/soat'],'3.25 belgisi. Undan keyin yoʻl uchun umumiy tezlik qoidasi amal qiladi.'],
+['belgi',S.hammaTugadi,'Ushbu belgi nimani bildiradi?',['Barcha cheklovlarning oxiri','Harakat taqiqlangan','Asosiy yoʻl oxiri','Avtomagistral oxiri'],'3.31 belgisi.'],
+['belgi',S.minTez,'Koʻk doira ichidagi 50 soni nimani bildiradi?',['Eng kam tezlik 50 km/soat','Eng katta tezlik 50 km/soat','Tavsiya etilgan tezlik','50 metr masofa'],'4.7 belgisi: faqat shu yoki undan yuqori tezlikda harakatlanish mumkin.'],
+['belgi',S.velYol,'Ushbu belgi nimani bildiradi?',['Velosiped yoʻlkasi','Velosiped harakati taqiqlangan','Velosiped toʻxtash joyi','Velosiped musobaqasi'],'4.5 belgisi. Yoʻlka yaqinida transportni toʻxtatish ham taqiqlanadi.'],
+['belgi',S.piyYol,'Koʻk doira ichidagi piyoda nimani bildiradi?',['Piyodalar yoʻlkasi','Piyodalar oʻtish joyi','Piyodalar harakati taqiqlangan','Yer osti oʻtish joyi'],'4.6 belgisi. Oʻtish joyi esa kvadrat shaklidagi belgi bilan koʻrsatiladi.'],
+['belgi',S.ongAyl,'Ushbu belgi nimani buyuradi?',['Toʻsiqni oʻng tomondan aylanib oʻtishni','Oʻngga burilishni','Toʻxtashni','Orqaga qaytishni'],'4.2.2 belgisi.'],
+['belgi',S.togriOng,'Ushbu belgi qaysi yoʻnalishlarga ruxsat beradi?',['Toʻgʻriga va oʻngga','Faqat oʻngga','Toʻgʻriga va chapga','Barcha yoʻnalishlarga'],'4.1.4 belgisi.'],
+['belgi',S.roundabout,'Ushbu belgi nimani bildiradi?',['Aylanma harakat','Qayrilish taqiqlangan','Berk yoʻl','Qayrilish joyi'],'4.3 belgisi. Harakat faqat strelka koʻrsatgan yoʻnalishda.'],
+['belgi',S.rightOnly,'Ushbu belgi nimani buyuradi?',['Faqat oʻngga harakatlanishni','Oʻngga burilish taqiqlanganini','Bir tomonlama yoʻlni','Oʻng tomonda toʻxtashni'],'4.1.2 belgisi.'],
+['belgi',S.magistral,'Yashil fondagi ushbu belgi nimani bildiradi?',['Avtomagistral','Koʻprik','Temir yoʻl kesishmasi','Tunnel'],'5.1 belgisi. Avtomagistralda soatiga 40 kilometrdan sekin yuradigan transport harakati taqiqlanadi.'],
+['belgi',S.birTomon,'Ushbu belgi nimani bildiradi?',['Bir tomonlama harakat yoʻli','Faqat toʻgʻriga yurish buyrugʻi','Ustunlik','Avtomagistral'],'5.5 belgisi: butun kengligi boʻyicha bir yoʻnalishda harakatlanadigan yoʻl.'],
+['belgi',S.turar,'Ushbu belgi oʻrnatilgan hududda eng katta tezlik qancha?',['20 km/soat','30 km/soat','40 km/soat','60 km/soat'],'5.38 «Turar joy dahasi» belgisi. YHQning 78-bandiga koʻra tezlik 20 km/soatdan oshmaydi.'],
+['belgi',S.bekat,'Ushbu belgi nimani bildiradi?',['Avtobus toʻxtash joyi','Avtobus harakati taqiqlangan','Avtovokzal','Yuk mashinalari toʻxtash joyi'],'5.12 belgisi. Bekatdan 15 metr masofada toʻxtash taqiqlanadi.'],
+['belgi',S.qayJoy,'Ushbu belgi nimani bildiradi?',['Qayrilib olish joyi','Qayrilish taqiqlangan','Aylanma harakat','Chapga burilish joyi'],'5.11.1 belgisi qarama-qarshi yoʻnalishga qayrilib olish joyini koʻrsatadi.'],
+['belgi',S.berk,'Ushbu belgi nimani bildiradi?',['Oxiri berk yoʻl','T shaklidagi chorraha','Toʻxtash joyi','Asosiy yoʻl oxiri'],'5.19 guruhidagi belgi.'],
+['belgi',S.aholi,'Oq fondagi aholi punkti nomi nimani bildiradi?',['Aholi punkti boshlandi, uning tezlik qoidalari amal qiladi','Faqat yoʻnalish koʻrsatkichi','Aholi punkti tugadi','Tarixiy obida'],'5.22 belgisi. Shundan boshlab aholi punktidagi harakat tartibi amal qiladi.'],
+['belgi',S.shifoxona,'Ushbu belgi qaysi guruhga kiradi?',['Servis belgilari','Taqiqlovchi belgilar','Ogohlantiruvchi belgilar','Imtiyoz belgilari'],'6-guruh servis belgilari: shifoxona, yoqilgʻi, ovqatlanish joyi va boshqalar.'],
+['belgi',S.yoqilgi,'Ushbu belgi nimani bildiradi?',['Yoqilgʻi quyish shoxobchasi','Avtomobil yuvish joyi','Texnik xizmat','Telefon'],'6.3 guruhidagi servis belgisi.'],
+['belgi',S.pedCrossWarn,'Uchburchak ichidagi piyoda nimani bildiradi?',['Oldinda piyodalar oʻtish joyi borligini','Piyodalar yoʻlkasini','Piyodalar harakati taqiqlanganini','Maktabni'],'1.20 ogohlantiruvchi belgisi. Oʻtish joyining oʻzi koʻk kvadrat belgi bilan koʻrsatiladi.'],
+['belgi',null,'Uchburchak shaklidagi, qizil hoshiyali belgilar asosan nima qiladi?',['Xavf haqida ogohlantiradi','Taqiqlaydi','Buyuradi','Yoʻnalish koʻrsatadi'],'Taqiqlovchi belgilar odatda qizil hoshiyali doira, buyuruvchi belgilar koʻk doira shaklida.'],
+['belgi',null,'Ogohlantiruvchi belgi aholi punktida xavfli joydan qancha oldin oʻrnatiladi?',['50–100 metr','150–300 metr','10–15 metr','500 metr'],'Aholi punktidan tashqarida bu masofa 150–300 metr.'],
+['belgi',null,'Ogohlantiruvchi belgi aholi punktidan tashqarida xavfli joydan qancha oldin oʻrnatiladi?',['150–300 metr','50–100 metr','20 metr','1000 metr'],'Aholi punktida bu masofa 50–100 metr.'],
+['belgi',null,'Quvib oʻtish taqiqlangan 3.20 belgisi qaysi transportga nisbatan quvib oʻtishga yoʻl qoʻyadi?',['Tezligi 40 km/soatdan past yakka transportga','Barcha yuk mashinalariga','Avtobuslarga','Hech qanday transportga'],'Belgi 40 km/soatdan sekin yurayotgan yakka transportdan boshqa hammasini quvib oʻtishni taqiqlaydi.'],
+/* ---- svetofor ---- */
+['svetofor',S.svQizil,'Ushbu ishorada haydovchi nima qiladi?',['Toʻxtash chizigʻi oldida toʻxtaydi','Sekin oʻtib ketadi','Faqat toʻgʻriga yuradi','Ovozli signal berib oʻtadi'],'YHQ, 31-band: qizil ishora harakatni taqiqlaydi.'],
+['svetofor',S.svSariq,'Sariq ishora yonganda umumiy qoida qanday?',['Harakat taqiqlanadi, ishora almashishidan ogohlantiradi','Harakatga ruxsat','Tezlikni oshirish kerak','Svetofor buzilgan'],'YHQ, 31-band. Faqat keskin tormozsiz toʻxtay olmaydiganlar oʻtib ketishi mumkin.'],
+['svetofor',S.svSariq,'Sariq yonganda keskin tormoz bermasdan toʻxtay olmasangiz nima qilasiz?',['Harakatni davom ettirishingiz mumkin','Keskin tormoz berasiz','Orqaga yurasiz','Chorraha oʻrtasida toʻxtaysiz'],'YHQda bunday haydovchilarga harakatni davom ettirishga ruxsat berilgan (42-band).'],
+['svetofor',S.svYashil,'Yashil ishora yondi, lekin chorrahani kesib oʻtayotganlar hali chiqib ulgurmadi. Nima qilasiz?',['Ularga oʻtib olish imkonini beraman','Darhol harakatlanaman','Ovozli signal beraman','Oʻngdan aylanib oʻtaman'],'YHQ, 102–103-bandlar: harakatini tugatayotgan transport va piyodalarga yoʻl beriladi.'],
+['svetofor',S.svStrelka,'Qizil bilan birga qoʻshimcha seksiyada yashil strelka yondi. Kimga yoʻl berasiz?',['Boshqa yoʻnalishlardan harakatlanayotganlarga','Hech kimga','Faqat orqadagilarga','Faqat yuk mashinalariga'],'YHQ, 100-band.'],
+['svetofor',null,'Qoʻshimcha seksiyaning strelkasi oʻchiq boʻlsa, bu nimani bildiradi?',['Shu yoʻnalishda harakat taqiqlanadi','Shu yoʻnalishda harakat mumkin','Svetofor buzilgan','Faqat avtobusga ruxsat'],'YHQ, 32-band.'],
+['svetofor',S.reversX,'Tasma ustidagi qizil X ishorasi nimani bildiradi?',['Bu tasmaga kirish taqiqlangan','Tasma boʻsh','Toʻxtash joyi','Chorraha yaqin'],'YHQ, 35-band: reversiv svetofor ishorasi.'],
+['svetofor',S.reversY,'Tasma ustidagi pastga qaragan yashil strelka nimani bildiradi?',['Bu tasmada harakatga ruxsat','Tasma yopiq','Pastlik bor','Tezlikni pasaytirish kerak'],'YHQ, 35-band.'],
+['svetofor',null,'Reversiv svetofor oʻchiq, tasma ikki tomondan 1.9 chizigʻi bilan ajratilgan. Unga kirish mumkinmi?',['Taqiqlanadi','Mumkin','Faqat quvib oʻtishda mumkin','Faqat kechasi mumkin'],'YHQ, 35-band.'],
+['svetofor',null,'Piyoda tasviri tushirilgan svetofor kimga tegishli?',['Faqat piyodalarga','Barcha haydovchilarga','Velosipedchilarga','Avtobuslarga'],'YHQ, 34-band.'],
+['svetofor',null,'Tartibga soluvchi qoʻlini yuqoriga koʻtardi. Bu nimani bildiradi?',['Barcha transport va piyodalarga harakat taqiqlanadi','Hammaga ruxsat','Faqat piyodalarga ruxsat','Tezlikni oshirish kerak'],'YHQ, 38-band. Keskin tormozsiz toʻxtay olmaydiganlar bundan mustasno.'],
+['svetofor',null,'Tartibga soluvchining qoʻllari yonga uzatilgan. Siz uning yon tomonidasiz. Qayerga yura olasiz?',['Toʻgʻriga va oʻngga','Faqat chapga','Barcha yoʻnalishlarga','Hech qayerga'],'YHQ, 38-band. Koʻkrak va orqa tomondan esa harakat taqiqlanadi.'],
+['svetofor',null,'Tartibga soluvchi oʻng qoʻlini oldinga uzatgan. Siz uning chap yonidasiz. Relssiz transport qayerga yuradi?',['Barcha yoʻnalishlarga','Faqat oʻngga','Faqat toʻgʻriga','Hech qayerga'],'YHQ, 38-band.'],
+['svetofor',null,'Tartibga soluvchi oʻng qoʻlini oldinga uzatgan. Siz uning koʻkrak tomonidasiz. Qayerga yura olasiz?',['Faqat oʻngga','Toʻgʻriga va chapga','Faqat chapga','Hech qayerga'],'YHQ, 38-band. Orqa va oʻng yon tomondan harakat taqiqlanadi.'],
+['svetofor',null,'Svetofor yashil, tartibga soluvchi esa toʻxtash ishorasini beryapti. Nimaga amal qilasiz?',['Tartibga soluvchi ishorasiga','Svetoforga','Yoʻl belgisiga','Oʻz fikrimga'],'YHQ, 43-band: tartibga soluvchi ishorasi svetofor va belgilardan ustun.'],
+['svetofor',null,'Toʻxtash chizigʻi yoʻq boʻlsa, taqiqlovchi ishorada chorraha oldida qayerda toʻxtaysiz?',['Chorraha oldida, piyodalarga xalaqit bermasdan','Chorraha oʻrtasida','Piyodalar oʻtish joyi ustida','Istalgan joyda'],'YHQ, 41-band.'],
+/* ---- tezlik ---- */
+['tezlik',null,'Aholi punktidan tashqarida, belgi boʻlmasa, yengil avtomobil uchun eng katta tezlik qancha?',['100 km/soat','90 km/soat','110 km/soat','120 km/soat'],'YHQ, 79-band: yengil avtomobil va 3,5 tonnagacha yuk avtomobili uchun 100 km/soat.'],
+['tezlik',null,'Maktab yoki bogʻcha yaqinida, tegishli belgi oʻrnatilgan 300 metrgacha masofada eng katta tezlik qancha?',['30 km/soat','40 km/soat','50 km/soat','20 km/soat'],'YHQ, 78-band.'],
+['tezlik',null,'Shahar maqomi boʻlmagan aholi punktida umumiy tezlik chegarasi qancha?',['70 km/soat','60 km/soat','80 km/soat','50 km/soat'],'YHQ, 78-band. Toshkent, Nukus, viloyat va tuman markazlari hamda shaharlarda esa 60 km/soat.'],
+['tezlik',null,'Tirkamali yengil avtomobil aholi punktidan tashqarida qancha tezlikda yura oladi?',['80 km/soatgacha','100 km/soatgacha','90 km/soatgacha','60 km/soatgacha'],'YHQ, 79-band.'],
+['tezlik',null,'Mototsikl aholi punktidan tashqarida qancha tezlikda yura oladi?',['80 km/soatgacha','100 km/soatgacha','90 km/soatgacha','70 km/soatgacha'],'YHQ, 79-band.'],
+['tezlik',null,'Shaharlararo avtobus va mikroavtobus aholi punktidan tashqarida qancha tezlikda yura oladi?',['90 km/soatgacha','100 km/soatgacha','80 km/soatgacha','70 km/soatgacha'],'YHQ, 79-band.'],
+['tezlik',null,'Ruxsat etilgan toʻla vazni 3,5 tonnadan ortiq yuk avtomobili aholi punktidan tashqarida qancha tezlikda yura oladi?',['80 km/soatgacha','90 km/soatgacha','100 km/soatgacha','60 km/soatgacha'],'YHQ, 79-band. Tirkamasi boʻlsa 70 km/soat.'],
+['tezlik',null,'Tirkamali yuk avtomobili aholi punktidan tashqarida qancha tezlikda yura oladi?',['70 km/soatgacha','80 km/soatgacha','90 km/soatgacha','50 km/soatgacha'],'YHQ, 79-band.'],
+['tezlik',null,'Boshqa transportni shatakka olgan avtomobil uchun eng katta tezlik qancha?',['50 km/soat','60 km/soat','40 km/soat','70 km/soat'],'YHQ, 80-band.'],
+['tezlik',null,'Bolalar guruhini uyushgan holda tashiyotgan transport uchun eng katta tezlik qancha?',['60 km/soat','80 km/soat','70 km/soat','50 km/soat'],'YHQ, 80-band.'],
+['tezlik',null,'Yukxonasida odam tashiyotgan yuk avtomobili uchun eng katta tezlik qancha?',['60 km/soat','70 km/soat','80 km/soat','40 km/soat'],'YHQ, 80-band.'],
+['tezlik',null,'Sababsiz juda sekin yurib, boshqalarga xalaqit berish mumkinmi?',['Taqiqlanadi','Mumkin','Faqat kechasi mumkin','Faqat oʻng tasmada mumkin'],'YHQ, 81-band.'],
+['tezlik',null,'Keskin tormoz berish qachon mumkin?',['Yoʻl-transport hodisasining oldini olish uchun','Orqadagi haydovchini ogohlantirish uchun','Toʻxtash joyi topilganda','Istalgan vaqtda'],'YHQ, 81-band: boshqa hollarda keskin tormoz berish taqiqlanadi.'],
+['tezlik',null,'Oldingi transportgacha masofa qanday tanlanadi?',['U keskin tormoz bersa ham toʻqnashmaydigan qilib','Doim 5 metr','Orqadagi mashinaga qarab','Farqi yoʻq'],'YHQ, 73-band.'],
+/* ---- chiziqlar ---- */
+['belgilanish',S.uzluksiz,'Oʻrtadagi uzluksiz chiziqni kesib oʻtish mumkinmi?',['Taqiqlanadi','Mumkin','Quvib oʻtishda mumkin','Kechasi mumkin'],'1.1 chizigʻi qarama-qarshi oqimlarni ajratadi. Yoʻl chetini bildirgan holda esa kesib oʻtsa boʻladi.'],
+['belgilanish',S.qoshaloq,'Yoʻl oʻrtasidagi qoʻshaloq uzluksiz chiziq nimani bildiradi?',['Toʻrt va undan ortiq tasmali yoʻlda qarama-qarshi oqimlar chegarasini, kesib oʻtish taqiqlanadi','Piyodalar yoʻlini','Toʻxtash joyini','Velosiped tasmasini'],'1.3 chizigʻi.'],
+['belgilanish',S.tasma,'Bir yoʻnalishdagi tasmalarni ajratuvchi uzuq chiziqni kesib oʻtish mumkinmi?',['Mumkin, manyovr xavfsiz boʻlsa','Taqiqlanadi','Faqat avtobusga mumkin','Faqat chapga burilishda mumkin'],'1.5 chizigʻini ikki tomondan ham kesib oʻtsa boʻladi.'],
+['belgilanish',S.uzuqBilan,'Yonma-yon uzuq va uzluksiz chiziqni qaysi tomondan kesib oʻtish mumkin?',['Uzuq chiziq tomonidan','Uzluksiz chiziq tomonidan','Ikkala tomondan','Hech qaysi tomondan'],'1.11 chizigʻi.'],
+['belgilanish',S.toxChiz,'Koʻndalang keng chiziq nimani bildiradi?',['Toʻxtash chizigʻini','Piyodalar oʻtish joyini','Yoʻl oxirini','Tasma chegarasini'],'1.12 chizigʻi. Svetofor qizil boʻlganda yoki STOP belgisida shu chiziq oldida toʻxtaladi.'],
+['belgilanish',S.uchbur,'Yoʻldagi bir qator oq uchburchaklar nimani bildiradi?',['Yoʻl berish chizigʻini','Piyodalar oʻtish joyini','Notekislikni','Toʻxtash taqiqlanganini'],'1.13 chizigʻi: zarur boʻlsa shu joyda toʻxtab, asosiy yoʻldagilarga yoʻl beriladi.'],
+['belgilanish',S.zebra,'Ushbu chiziqlar ustida transportni toʻxtatish mumkinmi?',['Taqiqlanadi','Mumkin','5 daqiqagacha mumkin','Yoʻlovchi tushirish uchun mumkin'],'Piyodalar oʻtish joyida va undan oldingi 10 metrda toʻxtash taqiqlanadi (YHQ, 91-band).'],
+['belgilanish',S.vafli,'Chorrahadagi sariq katak chiziq nimani bildiradi?',['Tirbandlikda toʻxtab qolsangiz, chorrahaga kirmang','Toʻxtash joyi','Piyodalar maydoni','Tezlikni oshirish joyi'],'1.32 chizigʻi: majburan toʻxtab, koʻndalang harakatni toʻsib qoʻyadigan boʻlsangiz, kirish taqiqlanadi.'],
+['belgilanish',null,'Yoʻl chetidagi 1.4 chizigʻi (sariq uzluksiz) nimani bildiradi?',['Toʻxtash taqiqlangan','Toʻxtab turish mumkin','Avtobus tasmasi','Velosiped yoʻli'],'1.4 chizigʻi alohida yoki 3.27 belgisi bilan birga qoʻllanadi.'],
+['belgilanish',null,'Yoʻl chetidagi 1.10 chizigʻi (sariq uzuq) nimani bildiradi?',['Toʻxtab turish taqiqlangan','Toʻxtash ham taqiqlangan','Avtobus bekati','Pullik toʻxtash joyi'],'1.10 chizigʻi 3.28 belgisi bilan birga qoʻllanadi.'],
+['belgilanish',null,'Yoʻldagi sariq zigzag chiziq odatda qayerga chiziladi?',['Yoʻnalishli transport va taksi toʻxtash joyiga','Piyodalar oʻtish joyiga','Temir yoʻl kesishmasiga','Avtomagistralga'],'1.17 chizigʻi.'],
+['belgilanish',null,'Nogironlar avtomobili uchun toʻxtash joyi qanday belgilanadi?',['1.24 chizigʻi va 7.17 belgisi bilan','Qizil chiziq bilan','Belgi qoʻyilmaydi','STOP yozuvi bilan'],'Bu joyni boshqa haydovchilar egallashi mumkin emas.'],
+/* ---- ustunlik ---- */
+['ustunlik',X([{from:'up',color:QIZ},{from:'right',color:KOK}]),'Teng ahamiyatli chorraha. Siz qizil mashinadasiz, koʻk mashina chapingizdan kelmoqda. Kim birinchi oʻtadi?',['Siz, koʻk mashina yoʻl beradi','Koʻk mashina','Ikkalangiz birga','Kim tez boʻlsa'],'Teng yoʻllarda oʻngdan kelayotganga yoʻl beriladi. Siz koʻk mashinaga nisbatan oʻngdasiz.'],
+['ustunlik',X([{from:'up',color:QIZ},{from:'left',color:KOK}],[{x:176,y:196,type:'give'}]),'Sizning oldingizda (qizil mashina) «Yoʻl bering» belgisi turibdi. Nima qilasiz?',['Kesishayotgan yoʻldagilarga yoʻl beraman','Birinchi oʻtaman','Faqat chapdagiga yoʻl beraman','Signal berib oʻtaman'],'Siz ikkinchi darajali yoʻldasiz (YHQ, 104-band).'],
+['ustunlik',X([{from:'right',color:QIZ},{from:'down',color:KOK}],[{x:46,y:178,type:'main'}]),'Siz (qizil mashina) asosiy yoʻldasiz, koʻk mashina yon yoʻldan kelmoqda. Kim yoʻl beradi?',['Koʻk mashina','Siz','Hech kim','Ikkalangiz toʻxtaysiz'],'Asosiy yoʻldagi transport ustunlikka ega.'],
+['ustunlik',X([{from:'right',color:QIZ},{from:'up',color:KOK}],[],'t-down'),'T shaklidagi teng ahamiyatli chorraha, belgilar yoʻq. Siz (qizil) toʻgʻriga ketyapsiz, koʻk mashina oʻngdan chiqmoqda. Kim yoʻl beradi?',['Siz, chunki koʻk mashina oʻngda','Koʻk mashina, chunki yon yoʻldan chiqyapti','Hech kim','Kim sekin boʻlsa'],'Belgi boʻlmasa, qoplamasi bir xil yoʻllar teng hisoblanadi va «oʻngdagiga yoʻl ber» qoidasi amal qiladi.'],
+['ustunlik',null,'Aylanma harakatli chorrahaga kirmoqchisiz. Kim ustunlikka ega?',['Aylanma yoʻlda harakatlanayotgan transport','Kirib kelayotgan transport','Oʻngdan kelayotgan','Tezroq kelayotgan'],'YHQ, 98-band.'],
+['ustunlik',null,'Yashil ishorada chapga burilyapsiz. Kimga yoʻl berasiz?',['Qarshidan toʻgʻriga va oʻngga ketayotganlarga','Hech kimga','Faqat orqadagilarga','Faqat yuk mashinasiga'],'YHQ, 99-band.'],
+['ustunlik',null,'Chorrahada burilayotganda siz burilayotgan yoʻlni kesib oʻtayotgan piyodaga nima qilasiz?',['Yoʻl beraman','Signal berib oʻtaman','Tezroq oʻtib ketaman','Piyoda kutishi kerak'],'YHQ, 96-band: velosipedchilarga ham yoʻl beriladi.'],
+['ustunlik',null,'Yoʻl ustuvorligini aniqlab boʻlmasa (qorongʻi, qor, loy) nima deb hisoblaysiz?',['Oʻzimni ikkinchi darajali yoʻlda deb','Oʻzimni asosiy yoʻlda deb','Yoʻllar teng deb','Farqi yoʻq'],'YHQ, 104–108-bandlar.'],
+['ustunlik',null,'Tramvay va avtomobilga bir vaqtda harakatga ruxsat berildi. Kim birinchi oʻtadi?',['Tramvay','Avtomobil','Oʻngdagi','Chapdagi'],'YHQ, 101-band. Istisno: avtomobil uchun ustunlik beruvchi boshqa ishora boʻlganda.'],
+['ustunlik',null,'Oldingizda tirbandlik, chorrahaga kirsangiz toʻxtab qolasiz. Nima qilasiz?',['Chorraha oldida kutaman','Kirib, oʻrtada kutaman','Qarshi tasmaga chiqaman','Signal beraman'],'YHQ, 97-band: koʻndalang harakatni toʻsib qoʻyadigan boʻlsangiz, kirish taqiqlanadi.'],
+['ustunlik',null,'Hovlidan yoki yoqilgʻi shoxobchasidan yoʻlga chiqyapsiz. Kimga yoʻl berasiz?',['Yoʻldagi barcha transport va piyodalarga','Faqat oʻngdagilarga','Faqat avtobusga','Hech kimga'],'YHQ, 54-band.'],
+['ustunlik',null,'Koʻk chirogʻi va sirenasi yoniq tez yordam mashinasi yaqinlashmoqda. Nima qilasiz?',['Yoʻl beraman','Tezlashaman','Oʻz tasmamda davom etaman','Orqasidan ergashaman'],'YHQ, 26-band. Bunday mashinani quvib oʻtish ham taqiqlanadi.'],
+['ustunlik',null,'Sariq (zarhal) yalt-yalt etuvchi chiroqli yoʻl xizmati mashinasi harakatda ustunlikka egami?',['Yoʻq, chiroq faqat xavfdan ogohlantiradi','Ha, doim','Faqat kechasi','Faqat chorrahada'],'YHQ, 25–29-bandlar.'],
+['ustunlik',null,'Bekatdan qoʻzgʻalayotgan avtobusga aholi punktida qanday munosabatda boʻlasiz?',['Yoʻl beraman','Tezroq oʻtib ketaman','Signal beraman','Yoʻlini toʻsaman'],'YHQ, 131–133-bandlar.'],
+['ustunlik',null,'Ikki yoʻnalishda qayta tizilish bir vaqtda boshlandi. Kim yoʻl beradi?',['Chapdagi haydovchi oʻngdagiga','Oʻngdagi haydovchi chapdagiga','Orqadagi','Hech kim'],'YHQ, 55-band.'],
+['ustunlik',null,'Tik qiyalikda toʻsiq bor. 1.13 va 1.14 belgilari qoʻyilgan. Kim yoʻl beradi?',['Pastga tushayotgan haydovchi','Yuqoriga chiqayotgan haydovchi','Yuki yengil haydovchi','Tezroq kelgan haydovchi'],'Tik joyda qoʻzgʻalish qiyin boʻlgani uchun yuqoriga chiqayotganga yoʻl beriladi.'],
+/* ---- manyovr va toʻxtash ---- */
+['manyovr',null,'«Toʻxtash» deganda necha daqiqagacha harakatsiz turish tushuniladi?',['10 daqiqagacha','5 daqiqagacha','15 daqiqagacha','30 daqiqagacha'],'Undan uzoq turish «toʻxtab turish» deb ataladi (YHQ, 1-bob).'],
+['manyovr',null,'Piyodalar oʻtish joyidan oldin qancha masofada toʻxtash taqiqlanadi?',['10 metrdan kam','5 metrdan kam','3 metrdan kam','20 metrdan kam'],'YHQ, 91-band.'],
+['manyovr',null,'Chorrahadan qancha masofada toʻxtash taqiqlanadi?',['30 metrdan kam','5 metrdan kam','10 metrdan kam','50 metrdan kam'],'YHQ, 91-band.'],
+['manyovr',null,'Avtobus bekatidan qancha masofada toʻxtash taqiqlanadi?',['15 metrdan kam','5 metrdan kam','30 metrdan kam','50 metrdan kam'],'YHQ, 91-band.'],
+['manyovr',null,'Toʻxtagan transport bilan uzluksiz chiziq orasida kamida qancha joy qolishi kerak?',['3 metr','1 metr','2 metr','5 metr'],'YHQ, 91-band.'],
+['manyovr',null,'Temir yoʻl kesishmasidan qancha masofada toʻxtab turish taqiqlanadi?',['50 metrdan kam','10 metrdan kam','30 metrdan kam','100 metrdan kam'],'YHQ, 92-band.'],
+['manyovr',null,'Quyidagilarning qaysi birida toʻxtash taqiqlanadi?',['Tunnelda','Yoʻlning oʻng chetida','Maxsus maydonchada','Hovlida'],'YHQ, 91-band: tramvay yoʻli, temir yoʻl kesishmasi, tunnel, estakada va koʻprik osti ham shu roʻyxatda.'],
+['manyovr',null,'Qayrilib olish qayerda taqiqlanadi?',['Tunnelda, koʻprikda va piyodalar oʻtish joyida','Har qanday chorrahada','Keng yoʻlda','Bir tasmali yoʻlda'],'YHQ, 62-band. Temir yoʻl kesishmasi va koʻrinish 100 metrdan kam joy ham shu roʻyxatda.'],
+['manyovr',null,'Yoʻl koʻrinishi qancha metrdan kam boʻlsa, qayrilib olish taqiqlanadi?',['100 metrdan','50 metrdan','200 metrdan','300 metrdan'],'YHQ, 62-band.'],
+['manyovr',null,'Orqaga yurish qayerda taqiqlanadi?',['Chorrahada','Toʻxtash joyida','Hovlida','Garajda'],'YHQ, 63-band. Qayrilish taqiqlangan joylarda ham orqaga yurilmaydi.'],
+['manyovr',null,'Temir yoʻl kesishmasi oldida qancha masofada quvib oʻtish taqiqlanadi?',['100 metrdan kam','50 metrdan kam','30 metrdan kam','200 metrdan kam'],'YHQ, 86-band.'],
+['manyovr',null,'Tepalikning eng yuqori qismi oldida nega quvib oʻtish taqiqlanadi?',['Qarshidan kelayotgan transport koʻrinmaydi','Dvigatel qiziydi','Tormoz ishlamaydi','Yoʻl tor boʻladi'],'YHQ, 86-band.'],
+['manyovr',null,'Sizni quvib oʻtishmoqda. Nima qilish taqiqlanadi?',['Tezlikni oshirib xalaqit berish','Oʻngga yaqin yurish','Tezlikni saqlash','Yoʻl berish'],'YHQ, 84-band.'],
+['manyovr',null,'Uch tasmali ikki tomonlama yoʻlda oʻrta tasma nima uchun?',['Quvib oʻtish, aylanib oʻtish, chapga burilish va qayrilish uchun','Doimiy harakat uchun','Toʻxtash uchun','Faqat avtobus uchun'],'YHQ, 66-band.'],
+['manyovr',null,'Toʻrt tasmali ikki tomonlama yoʻlda quvib oʻtish uchun qarshi tomonga chiqish mumkinmi?',['Taqiqlanadi','Mumkin','Yoʻl boʻsh boʻlsa mumkin','Kechasi mumkin'],'YHQ, 65-band.'],
+['manyovr',null,'Soatiga 40 kilometrdan sekin yuradigan transport qaysi tasmada yuradi?',['Eng oʻng tasmada','Oʻrta tasmada','Eng chap tasmada','Istalgan tasmada'],'YHQ, 68-band. Quvib oʻtish va burilish bundan mustasno.'],
+['manyovr',null,'Burilish koʻrsatkichi ishlamay qolsa nima qilasiz?',['Qoʻl bilan ishora beraman','Ishorasiz burilaman','Ovozli signal beraman','Fara bilan ishora beraman'],'YHQ, 45-band.'],
+['manyovr',null,'Burilish ishorasi yoqilgani haydovchiga ustunlik beradimi?',['Yoʻq, manyovr xavfsiz boʻlishi shart','Ha, doim','Faqat chapga burilishda','Faqat avtomagistralda'],'YHQ, 46 va 53-bandlar.'],
+['manyovr',null,'Transport eshigini ochishda nimaga eʼtibor beriladi?',['Boshqalarga xavf tugʻdirmasligiga','Tezroq ochishga','Musiqani oʻchirishga','Farqi yoʻq'],'YHQ, 94-band.'],
+['manyovr',null,'Taqiqlangan joyda majburan toʻxtab qoldingiz. Birinchi navbatda nima qilasiz?',['Avariya ishorasini yoqib, mashinani chetga olishga harakat qilaman','Mashinani tashlab ketaman','Kapotni ochib kutaman','Hech narsa qilmayman'],'YHQ, 50 va 93-bandlar.'],
+/* ---- umumiy ---- */
+['umumiy',null,'Avariya holatida toʻxtaganda avariya belgisi aholi punktida transportdan kamida qancha masofaga qoʻyiladi?',['15 metr','5 metr','30 metr','50 metr'],'YHQ, 51-band. Aholi punktidan tashqarida kamida 30 metr.'],
+['umumiy',null,'Aholi punktidan tashqarida avariya belgisi kamida qancha masofaga qoʻyiladi?',['30 metr','15 metr','10 metr','100 metr'],'YHQ, 51-band.'],
+['umumiy',null,'Aholi punktida ovozli signal qachon beriladi?',['Baxtsiz hodisaning oldini olish uchun','Tirbandlikda','Tanishni koʻrganda','Yashil yonganda'],'YHQ, 48-band.'],
+['umumiy',null,'Haydovchi oʻzi bilan qanday hujjatlarni olib yuradi?',['Haydovchilik guvohnomasi, texnik pasport, sugʻurta','Faqat pasport','Faqat guvohnoma','Mehnat daftarchasi'],'YHQ, 7-band.'],
+['umumiy',null,'Charchagan yoki betob holatda mashina haydash mumkinmi?',['Taqiqlanadi','Qisqa masofaga mumkin','Kunduzi mumkin','Yoʻlovchi bilan mumkin'],'YHQ, 12-band.'],
+['umumiy',null,'Mototsiklchi va yoʻlovchisi nima taqishi shart?',['Tugmalangan motoshlem','Quyosh koʻzoynagi','Qoʻlqop','Belbogʻ'],'YHQ, 9-band.'],
+['umumiy',null,'Harakat vaqtida haydovchi koʻrinadigan ekranda video koʻrishi mumkinmi?',['Taqiqlanadi','Mumkin','Tirbandlikda mumkin','Ovozsiz mumkin'],'YHQ, 12-band.'],
+['umumiy',null,'Mashinani guvohnomasi yoʻq odamga berish mumkinmi?',['Taqiqlanadi','Yoningizda oʻtirsangiz mumkin','Qishloqda mumkin','Qarindosh boʻlsa mumkin'],'YHQ, 12-band.'],
+['umumiy',null,'«Yetarlicha koʻrinmaslik» deganda yoʻl koʻrinishi qancha metrdan kam boʻlishi tushuniladi?',['300 metrdan','100 metrdan','500 metrdan','50 metrdan'],'YHQ, 1-bob: tuman, yomgʻir, qor va gʻira-shirada.'],
+['umumiy',null,'Kechasi qarshidan transport kelganda uzoq nurni kamida qancha masofada yaqin nurga oʻtkazasiz?',['150 metr','50 metr','300 metr','20 metr'],'YHQ, yoritish asboblari haqidagi 134–137-bandlar.'],
+['umumiy',null,'Orqa tumanga qarshi chiroq qachon yoqiladi?',['Faqat yetarlicha koʻrinmaslikda','Har kecha','Tormoz bilan birga','Shaharda doim'],'YHQ, 140-band.'],
+['umumiy',null,'Kunduzi yaqin nur kimlar uchun majburiy?',['Mototsikl, avtobus, shatakdagi va bolalar tashiyotgan transport uchun','Hech kimga','Faqat taksiga','Faqat yuk mashinasiga'],'YHQ, 138-band. Kuchli yomgʻir va qorda ham yoqiladi.'],
+['umumiy',null,'Egiluvchan ulagichda shatakka olganda oraliq qancha boʻladi?',['4–6 metr','1–2 metr','8–10 metr','10–15 metr'],'YHQ, 144-band. Qattiq ulagichda 4 metrdan oshmaydi.'],
+['umumiy',null,'Rul boshqaruvi ishlamaydigan avtomobilni egiluvchan ulagichda shatakka olish mumkinmi?',['Taqiqlanadi','Mumkin','50 km/soatgacha mumkin','Kunduzi mumkin'],'YHQ, 145-band. Bunday mashina qisman ortib tashiladi.'],
+['umumiy',null,'Sirpanchiq yoʻlda egiluvchan ulagichda shatakka olish mumkinmi?',['Taqiqlanadi','Mumkin','Sekin yurilsa mumkin','Shaharda mumkin'],'YHQ, 145-band.'],
+['umumiy',S.yangiHay,'Sariq kvadratdagi undov belgisi nimani bildiradi?',['Haydovchining tajribasi 2 yildan kam','Mashina buzilgan','Xavfli yuk bor','Oʻquv mashinasi'],'YHQ, 176-band.'],
+['umumiy',S.bolaBelgi,'Mashinadagi ushbu belgi nimani bildiradi?',['Bolalar guruhi tashilmoqda','Maktab yaqin','Oʻyin maydoni bor','Haydovchi yosh'],'YHQ, 176-band. Belgi mashina old va orqasiga qoʻyiladi.'],
+['umumiy',null,'B toifadagi transportni boshqarishga oʻrganish necha yoshni toʻldirganlar uchun?',['18 yosh','16 yosh','17 yosh','21 yosh'],'YHQ, 149-band: oʻqish yakunidagi eng kam yosh. A toifada 16, D toifada 21 yosh.'],
+['umumiy',null,'Yengil avtomobil tomidagi yuk koʻpi bilan qancha baland boʻlishi mumkin?',['1 metr','0,5 metr','2 metr','1,5 metr'],'YHQ, 162-band. Uzunligi mashinadan 0,5 metrdan ortiq chiqmaydi.'],
+['umumiy',null,'Yuk mashinadan orqaga yoki oldinga qancha chiqib tursa, maxsus belgi qoʻyiladi?',['1 metrdan ortiq','0,2 metrdan ortiq','0,5 metrdan ortiq','3 metrdan ortiq'],'YHQ, 163-band. Yon tomonga 0,4 metrdan ortiq chiqqanda ham belgilanadi.'],
+/* ---- piyodalar va yoʻlovchilar ---- */
+['piyoda',null,'Trotuar yoʻq joyda piyoda qatnov qismi chetida qaysi tomonga qarab yuradi?',['Transport harakatiga qarama-qarshi','Transport bilan bir yoʻnalishda','Yoʻl oʻrtasidan','Istalgan tomonga'],'YHQ, 15-band. Nogironlar aravachasidagilar va velosiped yetaklab borayotganlar esa harakat yoʻnalishida yuradi.'],
+['piyoda',null,'Piyoda qoʻldagi telefonga qarab yoʻlni kesib oʻtishi mumkinmi?',['Taqiqlanadi','Mumkin','Zebrada mumkin','Yashilda mumkin'],'YHQ, 19-band.'],
+['piyoda',null,'Oʻtish joyi va chorraha yaqinda boʻlmasa, piyoda yoʻlni qanday kesadi?',['Toʻgʻri burchak ostida, yoʻl ikki tomonga yaxshi koʻrinadigan joyda','Qiyalab','Yugurib','Kesib oʻtish mumkin emas'],'YHQ, 17-band.'],
+['piyoda',null,'Tartibga solinmagan oʻtish joyida piyoda yoʻlga tushdi. Haydovchi nima qiladi?',['Sekinlashadi yoki toʻxtab, oʻtkazib yuboradi','Signal beradi','Tezlashadi','Aylanib oʻtadi'],'YHQ, 109-band.'],
+['piyoda',null,'Oʻtish joyi oldida yoningizdagi tasmada mashina toʻxtadi. Nima qilasiz?',['Oldida piyoda yoʻqligiga ishonch hosil qilgach yuraman','Tezroq oʻtib ketaman','Signal beraman','Chap tasmaga oʻtaman'],'YHQ, 110-band. Bu eng xavfli vaziyatlardan biri.'],
+['piyoda',null,'Oq hassali koʻzi ojiz piyoda oʻtish joyi boʻlmagan joyda yoʻlni kesmoqda. Nima qilasiz?',['Yoʻl beraman','Signal beraman','Tez oʻtib ketaman','Fara bilan ishora beraman'],'YHQ, 113-band: unga doim yoʻl beriladi.'],
+['piyoda',null,'Svetofor sizga yashil yondi, piyoda hali oʻtish joyida. Nima qilasiz?',['Oʻtib olishini kutaman','Harakatlanaman','Signal beraman','Yonidan oʻtaman'],'YHQ, 111-band.'],
+['piyoda',null,'Yoʻlovchi mashinadan qachon tushishi mumkin?',['Mashina toʻliq toʻxtagach','Sekinlashganda','Svetofor oldida istalgan vaqtda','Oʻzi istaganda'],'YHQ, 23-band.'],
+['piyoda',null,'Yoʻlovchi harakat vaqtida nima qilishi taqiqlanadi?',['Haydovchini chalgʻitishi va eshikni ochishi','Suhbatlashishi','Suv ichishi','Uxlashi'],'YHQ, 24-band.'],
+['piyoda',null,'Piyodalarning uyushgan safi yoʻlda koʻpi bilan necha kishidan qator boʻlib yuradi?',['4 kishidan','2 kishidan','6 kishidan','8 kishidan'],'YHQ, 16-band.'],
+['piyoda',null,'Velosipedda yoʻlda yurish necha yoshdan mumkin?',['14 yoshdan','10 yoshdan','12 yoshdan','16 yoshdan'],'YHQ, 165-band. Moped va skuterda 16 yoshdan.'],
+['piyoda',null,'Moped va skuterni necha yoshdan boshqarish mumkin?',['16 yoshdan','14 yoshdan','18 yoshdan','12 yoshdan'],'YHQ, 165-band.'],
+['piyoda',null,'Velosipedchi nima qilishi taqiqlanadi?',['Rulni ushlamasdan yurishi','Oʻng chetdan yurishi','Chiroq yoqishi','Nimcha kiyishi'],'YHQ, 168-band.'],
+['piyoda',null,'12 yoshgacha bolani mototsiklning orqa oʻrindigʻida olib yurish mumkinmi?',['Taqiqlanadi','Shlem bilan mumkin','Sekin yurilsa mumkin','Qishloqda mumkin'],'YHQ, 159-band.'],
+['piyoda',S.turar,'Turar joy dahasida piyodalar qatnov qismida yurishi mumkinmi?',['Mumkin, lekin asossiz xalaqit bermasdan','Taqiqlanadi','Faqat bolalarga mumkin','Faqat kechasi mumkin'],'YHQ, 123-band.'],
+['piyoda',S.turar,'Turar joy dahasida nima taqiqlanadi?',['Dvigateli ishlab turgan holda toʻxtab turish','20 km/soatda yurish','Piyodaga yoʻl berish','Yoʻlovchi tushirish'],'YHQ, 124-band. Haydashga oʻrgatish ham taqiqlanadi.'],
+/* ---- temir yoʻl va avtomagistral ---- */
+['temir',S.tyShlag,'Shlagbaum yopila boshladi. Nima qilasiz?',['Toʻxtayman','Tezroq oʻtib olaman','Aylanib oʻtaman','Signal beraman'],'YHQ, 118-band: shlagbaum yopiq yoki yopilayotgan boʻlsa, kirish taqiqlanadi.'],
+['temir',S.railway,'Shlagbaumi yoʻq kesishmada birinchi relsdan kamida qancha masofada toʻxtaysiz?',['10 metr','5 metr','3 metr','20 metr'],'YHQ, 119-band. Shlagbaum boʻlsa, undan kamida 5 metr oldin.'],
+['temir',null,'Shlagbaumli kesishmada shlagbaumdan kamida qancha masofada toʻxtaysiz?',['5 metr','1 metr','10 metr','15 metr'],'YHQ, 119-band.'],
+['temir',null,'Kesishmadan keyin tirbandlik bor. Relsga chiqasizmi?',['Yoʻq, kesishma oldida kutaman','Ha, sekin chiqaman','Ha, poyezd koʻrinmasa','Ha, shlagbaum ochiq boʻlsa'],'YHQ, 118-band.'],
+['temir',null,'Mashina kesishmada toʻxtab qoldi. Birinchi navbatda nima qilasiz?',['Odamlarni mashinadan tushiraman','Dvigatelni taʼmirlayman','Telefonda gaplashaman','Yukni tushiraman'],'YHQ, 120-band. Keyin mashinani relsdan chiqarish choralari koʻriladi.'],
+['temir',null,'Kesishmada toʻxtab qolganda poyezdni ogohlantirish uchun ikki kishi temir yoʻl boʻylab qancha masofaga yuboriladi?',['Har ikki tomonga 1000 metr','100 metr','300 metr','50 metr'],'YHQ, 120-band.'],
+['temir',null,'«Umumiy xavf» ovozli ishorasi qanday beriladi?',['Bir uzun va uch qisqa','Uch uzun','Ikki qisqa','Toʻxtovsiz uzun'],'YHQ, 120-band.'],
+['temir',null,'Temir yoʻlni qayerdan kesib oʻtish mumkin?',['Faqat maxsus kesishmadan','Istalgan tekis joydan','Koʻrinish yaxshi joydan','Poyezd yoʻq joydan'],'YHQ, 116-band.'],
+['temir',S.magistral,'Avtomagistralda nima taqiqlanadi?',['Orqaga yurish va haydashga oʻrgatish','Quvib oʻtish','100 km/soatda yurish','Fara yoqish'],'YHQ, 121-band.'],
+['temir',S.magistral,'Avtomagistralda kimning harakati taqiqlanadi?',['Piyoda, velosiped va 40 km/soatdan sekin transportning','Avtobusning','Mototsiklning','Tirkamali avtomobilning'],'YHQ, 121-band.'],
+['temir',S.magistral,'Avtomagistralda qayerda toʻxtash mumkin?',['Faqat maxsus toʻxtash yoki dam olish maydonchasida','Yoʻl yoqasida istalgan joyda','Koʻprik ostida','Ajratuvchi boʻlakda'],'YHQ, 121-band: 5.15 yoki 6.11 belgilari bilan koʻrsatilgan joyda.'],
+/* ---- texnik holat ---- */
+['texnik',null,'Yengil avtomobil shinasi protektorining eng kam chuqurligi qancha?',['1,6 mm','0,8 mm','1,0 mm','3,0 mm'],'YHQ, 3-ilova.'],
+['texnik',null,'Avtobus shinasi protektorining eng kam chuqurligi qancha?',['2,0 mm','1,0 mm','1,6 mm','0,8 mm'],'YHQ, 3-ilova (M2 va M3 toifalar).'],
+['texnik',null,'Mototsikl shinasi protektorining eng kam chuqurligi qancha?',['0,8 mm','1,6 mm','2,0 mm','3,0 mm'],'YHQ, 3-ilova.'],
+['texnik',null,'Yengil avtomobil rulining erkin yurishi (lyuft) koʻpi bilan qancha boʻladi?',['10 daraja','20 daraja','25 daraja','5 daraja'],'YHQ, 3-ilova (M1 toifa).'],
+['texnik',null,'Ish tormozi yoki rul boshqaruvi nosoz boʻlsa, harakatni davom ettirish mumkinmi?',['Taqiqlanadi','Sekin yurib mumkin','Kunduzi mumkin','Shahar ichida mumkin'],'YHQ, 12-band.'],
+['texnik',null,'Yoʻlga chiqishdan oldin haydovchi nimani tekshiradi?',['Transportning texnik holatini','Faqat yoqilgʻini','Faqat oynani','Hech narsani'],'YHQ, 11-band.'],
+['texnik',null,'Shinada kord iplari koʻrinib qolgan. Bunday shinada yurish mumkinmi?',['Taqiqlanadi','Shahar ichida mumkin','60 km/soatgacha mumkin','Orqa gʻildirakda mumkin'],'YHQ, 3-ilova.'],
+['texnik',null,'Yengil avtomobil toʻxtab turish tormozi necha foizli qiyalikda ushlab turishi kerak?',['25 foiz','10 foiz','16 foiz','40 foiz'],'YHQ, 3-ilova.']
+];
+Object.assign(CATS,{piyoda:{n:'Piyoda, yoʻlovchi, velosiped',idx:8},temir:{n:'Temir yoʻl va avtomagistral',idx:9},texnik:{n:'Texnik holat',idx:10}});
+YANGI.forEach(r=>Q.push({c:r[0],img:r[1]||undefined,q:r[2],o:r[3],a:0,e:r[4]}));
 
 /* ====================== LOGIKA ====================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -417,6 +682,17 @@ try{const b=localStorage.getItem('avtotest_best');if(b){$('#stBestPill').hidden=
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function show(id){['landing','catpick','exam','result'].forEach(s=>$('#'+s).hidden=(s!==id));window.scrollTo(0,0);}
 
+// ---- Xatolarim: xato qilingan savollar shu brauzerda saqlanadi ----
+const XK='avtotest_xato';let XATO=[];try{XATO=JSON.parse(localStorage.getItem(XK)||'[]').filter(t=>Q.some(q=>q.q+q.o[q.a]===t));}catch(e){}
+const xk=q=>q.q+q.opts.find(o=>o.ok).t;
+function xatoYoz(q,ok){const k=xk(q),i=XATO.indexOf(k);if(ok&&i>=0)XATO.splice(i,1);if(!ok&&i<0)XATO.push(k);try{localStorage.setItem(XK,JSON.stringify(XATO));}catch(e){}xatoKor();}
+function xatoKor(){$('#mXato').hidden=!XATO.length;$('#stX').textContent=XATO.length;}
+xatoKor();
+$('#mXato').onclick=()=>{
+  const qs=shuffle(Q.filter(q=>XATO.includes(q.q+q.o[q.a]))).map(prepQ);if(!qs.length)return;
+  state={mode:'xato',qs,i:0,answers:[],reveal:true};
+  $('#qMode').textContent='Xatolarim';$('#qTimer').hidden=true;show('exam');renderQ();
+};
 // ---- Imtihon rejimi ----
 $('#mStart').onclick=()=>{
   const qs=shuffle(Q).slice(0,Math.min(20,Q.length)).map(prepQ);
@@ -517,6 +793,7 @@ $('#qQuit').onclick=()=>{if(confirm('Testdan chiqasizmi? Natija saqlanmaydi.')){
 
 function finish(){
   clearInterval(timerId);
+  if(!state.yozildi){state.yozildi=true;state.qs.forEach((q,i)=>{const a=state.answers[i];if(a||state.mode==='exam')xatoYoz(q,!!(a&&a.correct));});}
   const total=state.qs.length;
   const right=state.answers.filter(a=>a&&a.correct).length;
   const pct=Math.round(right/total*100);
@@ -534,8 +811,9 @@ function finish(){
     try{const prev=+(localStorage.getItem('avtotest_best')||0);if(pct>prev){localStorage.setItem('avtotest_best',pct);}}catch(e){}
   }else{
     badge.className='rbadge '+(pct>=80?'pass':'fail');
-    badge.innerHTML=CATS[state.cat].n;
-    $('#rSub').textContent=`«${CATS[state.cat].n}» mavzusi boʻyicha natijangiz.`;
+    const nm=state.mode==='xato'?'Xatolarim':CATS[state.cat].n;
+    badge.innerHTML=nm;
+    $('#rSub').textContent=state.mode==='xato'?`Roʻyxatda yana ${XATO.length} ta savol qoldi.`:`«${nm}» mavzusi boʻyicha natijangiz.`;
   }
   // review
   const rev=$('#rReview');rev.innerHTML='';
@@ -543,13 +821,15 @@ function finish(){
     const a=state.answers[i];const ok=a&&a.correct;
     const corr=q.opts.find(o=>o.ok).t;
     const d=document.createElement('div');d.className='rev';
-    d.innerHTML=`<span class="dot ${ok?'y':'n'}">${ok?'✓':'✕'}</span><span class="rq"><b>${i+1}. ${q.q}</b><br>Toʻgʻri javob: ${corr}</span>`;
+    d.innerHTML=`<span class="dot ${ok?'y':'n'}">${ok?'✓':'✕'}</span><span class="rq"><b>${i+1}. ${q.q}</b><br>Toʻgʻri javob: ${corr}${ok?'':'<br>'+q.e}</span>`;
     rev.appendChild(d);
   });
+  $('#rTg').href='https://t.me/share/url?url='+encodeURIComponent('https://alisher.live/avtotest.html')+'&text='+encodeURIComponent(`Haydovchilik testida ${total} tadan ${right} ta toʻgʻri javob berdim (${pct}%). Siz-chi?`);
   show('result');
 }
-$('#rAgain').onclick=()=>{if(state.mode==='exam')$('#mStart').click();else startStudy(state.cat);};
+$('#rAgain').onclick=()=>{if(state.mode==='xato'){XATO.length?$('#mXato').click():show('landing');}else if(state.mode==='exam')$('#mStart').click();else startStudy(state.cat);};
 $('#rHome').onclick=()=>show('landing');
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hash.indexOf("tgWebApp")<0)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});</script>
 </body>
 </html>

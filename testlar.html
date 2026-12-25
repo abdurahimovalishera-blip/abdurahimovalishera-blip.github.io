@@ -9,6 +9,7 @@
 <script src="/tg.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Testlar — alisher.live</title>
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="description" content="Ingliz tili bosqichma-bosqich, abituriyentlar uchun fanlar, psixologik, IQ va mantiq testlari.">
 <meta name="theme-color" content="#07080B">
 <link rel="canonical" href="https://alisher.live/testlar.html">
@@ -366,6 +367,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
 @media (max-width:1000px){html footer.sf .sf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html footer.sf .sf-brand{grid-column:1 / -1}}
 @media (max-width:520px){html footer.sf .sf-grid{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:32px}}
 </style>
+<style id="nav-fix">@media(max-width:900px){header .wrap{padding-left:16px!important;padding-right:16px!important}}header nav,.bar nav,.top nav{min-width:0;overflow-x:auto;scrollbar-width:none}header nav::-webkit-scrollbar,.bar nav::-webkit-scrollbar{display:none}header nav a,.bar nav a{white-space:nowrap;flex:none}@media(min-width:900px) and (max-width:1439px){header nav a{padding-left:9px!important;padding-right:9px!important;font-size:13.5px!important}}</style>
 </head>
 <body>
 <div class="bgv" id="bgv" aria-hidden="true"><canvas class="leaves"></canvas></div>
@@ -397,7 +399,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
       <a href="/testlar.html" aria-current="page">Testlar</a>
       <a href="/avtotest.html">Haydovchilik</a>
       <a href="/viktorina.html">Viktorina</a>
-      <a href="/taqdimot.html">Taqdimot</a><a href="/manbalar.html">Manbalar</a>
+      <a href="/taqdimot.html">Taqdimot</a><a href="/vositalar.html">Vositalar</a><a href="/manbalar.html">Manbalar</a>
       <a href="/viktorina.html#board">Reyting</a>
       <a href="/#donate">Donat</a>
       <a href="/#contact">Aloqa</a>
@@ -433,6 +435,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
       <h4 data-i18n="sf_secs">Boʻlimlar</h4>
       <a href="/testlar.html" data-i18n="nav_tests">Testlar</a>
       <a href="/avtotest.html">Haydovchilik</a>
+      <a href="/vositalar.html">Foydali vositalar</a>
       <a href="/viktorina.html" data-i18n="nav_quiz">Viktorina</a>
       <a href="/viktorina.html#board" data-i18n="nav_board">Reyting</a>
       <a href="/#ads" data-i18n="f_ads">Reklama</a>
@@ -450,6 +453,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
   </div>
 </footer>
 
+<script src="/savollar.js"></script>
 <script>
 (() => {
 'use strict';
@@ -457,6 +461,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
 const DIRS = [
   { id:'english', c:'#7EA6FF', ic:'i-lang', main:true, t:'Ingliz tili', d:'A1 dan C1 gacha bosqichma-bosqich. Har bir bosqichda soʻz tarjimasi, boʻsh joyni toʻldirish va grammatika.', tag:['5 bosqich','450 savol','talaffuz bilan'] },
   { id:'quiz', c:'#FF7A45', ic:'i-atom', link:'/viktorina.html', t:'Bilimlar viktorinasi', d:'8 fan: tarix, geografiya, astronomiya, matematika, fizika, kimyo, biologiya va informatika. Dunyo reytingi bilan.', tag:['8 fan','240 savol','dunyo reytingi'] },
+  { id:'bilim', c:'#38BDF8', ic:'i-bulb', t:'Umumiy bilim', d:'Geografiya, Oʻzbekiston, tabiat, koinot, fan, texnologiya, madaniyat va sport. Har bir javobga izoh bilan.' },
   { id:'abit', c:'#FFB547', ic:'i-grad', t:'Abituriyentlar', d:'Majburiy fanlar: ona tili va adabiyot, matematika, Oʻzbekiston tarixi.' },
   { id:'iq', c:'#C46BFF', ic:'i-bulb', t:'IQ va mantiq', d:'Sonlar ketma-ketligi, oʻxshatish va mantiqiy xulosa masalalari.', warn:'Natija taxminiy. Haqiqiy IQ koʻrsatkichi faqat maxsus standart testlar orqali aniqlanadi.' },
   { id:'psy', c:'#3DDC97', ic:'i-brain', t:'Psixologik testlar', d:'Oʻzingizni yaxshiroq tanish uchun: xarakter va stress darajasi.', warn:'Bu testlar psixologik tashxis emas. Holatingiz sizni bezovta qilsa, mutaxassis bilan maslahatlashing.' },
@@ -1113,6 +1118,8 @@ const EXTRA_T = {
 const RUN = { en:10, ona:15, matem:15, tarix:15, iq:12, jobt:10 };
 
 for (const L of LEVELS) { const x = EXTRA_EN[L.id]; if (x) for (const k of ['words','gap','gram']) L[k] = L[k].concat(x[k] || []); }
+/* Umumiy bilim testlari savollar.js bazasidan olinadi */
+if (window.SAVOL) [['geo','Davlatlar, poytaxtlar, togʻ, daryo va okeanlar.'],['uzb','Shaharlar, obidalar, bayramlar va hunarmandchilik.'],['tabiat','Hayvonlar, oʻsimliklar va odam tanasi.'],['koinot','Sayyoralar, yulduzlar va koinot tarixi.'],['fan','Fizika va kimyo asoslari, kashfiyotlar.'],['tex','Kompyuter, internet, Excel va xavfsizlik.'],['mad','Adabiyot, sanʼat, musiqa va sport.']].forEach(x => TESTS.push({ id:'b_' + x[0], dir:'bilim', type:'quiz', t:SAVOL.NOM[x[0]], d:x[1], items:SAVOL.BAZA[x[0]], run:15 }));
 for (const t of TESTS) { if (EXTRA_T[t.id]) t.items = t.items.concat(EXTRA_T[t.id]); if (RUN[t.id]) t.run = RUN[t.id]; }
 
 /* ================= QOʻSHIMCHA SAVOLLAR (2-toʻplam) ================= */
@@ -1440,12 +1447,13 @@ function renderHome(){
         </div>
       </div>
       <ul class="thero-f">
-        <li>${ic('i-atom')}8 yoʻnalish</li>
+        <li>${ic('i-atom')}9 yoʻnalish</li>
         <li>${ic('i-list')}1 000+ savol</li>
         <li>${ic('i-lang')}Ingliz tili A1–C1</li>
         <li>${ic('i-trophy')}Dunyo reytingi</li>
       </ul>
     </section>
+    ${xatoSoni() ? `<section style="margin:0 0 18px"><button class="tcard" type="button" data-xatom style="--c:#FF7A45;width:100%"><span class="tc-main"><h3>Xatolarim ustida ishlash</h3><p>Oldingi testlarda xato qilgan ${xatoSoni()} ta savolingizni takrorlang.</p></span><span class="go">${ic('i-arrow')}</span></button></section>` : ''}
     <section class="dirs" id="dirs">
       ${DIRS.map(d => {
         const n = d.id === 'english' ? null : TESTS.filter(t => t.dir === d.id).length;
@@ -1459,6 +1467,7 @@ function renderHome(){
       }).join('')}
     </section>
     <p class="note">Psixologik, IQ va homiladorlik testlari maʼlumot uchun moʻljallangan. Ular shifokor yoki psixolog xulosasining oʻrnini bosmaydi.</p>`;
+  const xm = app.querySelector('[data-xatom]'); if (xm) xm.onclick = () => go('xato');
   const st = app.querySelector('[data-start]'); if (st) st.onclick = () => document.getElementById('dirs').scrollIntoView({ behavior: 'smooth', block: 'start' });
   app.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => { const d = dirOf(b.dataset.dir); if (d && d.link) location.href = d.link; else go(b.dataset.dir === 'english' ? 'english' : 'd/' + b.dataset.dir); });
 }
@@ -1543,6 +1552,18 @@ function runTest(id){
   else if (t.type === 'cards') renderCards(t, ctx);
 }
 
+/* --- Xatolarim: xato qilingan savollar shu brauzerda saqlanadi, toʻgʻri javobdan keyin oʻchadi --- */
+const xatolar = k => (mem.xato && mem.xato[k]) || [];
+function xatoBel(k, q, ok){ const X = mem.xato || (mem.xato = {}), a = X[k] || (X[k] = []), i = a.indexOf(q); if (ok && i >= 0) a.splice(i, 1); if (!ok && i < 0) a.push(q); if (!a.length) delete X[k]; save(); }
+function manba(k){ if (k.startsWith('t:')) { const t = TESTS.find(x => x.id === k.slice(2)); return t && t.type === 'quiz' ? { items:t.items, t:t.t } : null; } const [lv, kd] = k.split(':'), L = LEVELS.find(x => x.id === lv); return L && L[kd] ? { items:L[kd], t:lv + ' · ' + KIND[kd].t, kind:kd } : null; }
+function xatoSoni(){ return Object.keys(mem.xato || {}).reduce((s, k) => { const m = manba(k); return s + (m ? xatolar(k).filter(q => m.items.some(i => i[0] === q)).length : 0); }, 0); }
+function startXato(key){
+  const ks = key ? [key] : Object.keys(mem.xato || {}), raw = [];
+  ks.forEach(k => { const m = manba(k); if (m) m.items.forEach(i => { if (xatolar(k).includes(i[0]) && !raw.some(r => r[0] === i[0] && r.k === k)) { const r = i.slice(); r.k = k; r.kd = m.kind; raw.push(r); } }); });
+  if (!raw.length) { go(''); return; }
+  startQuizFrom(raw, { back:'', path:[{t:'Testlar', href:''}, {t:'Xatolarim'}], key:null, xato:true }, 'Oldin xato qilgan savollaringiz. Toʻgʻri javob bersangiz, roʻyxatdan chiqadi.', 'Xatolarim', 20);
+}
+
 /* --- Savol-javob (quiz) --- */
 let Q = null;
 function startEnglish(lv, kind){
@@ -1552,13 +1573,13 @@ function startEnglish(lv, kind){
   startQuizFrom(L[kind], ctx, KIND[kind].h, KIND[kind].t, RUN.en);
 }
 function startQuizFrom(raw, ctx, hint, label, limit){
-  const items = shuffle(raw).slice(0, limit || raw.length).map(q => ({ q: q[0], right: q[1][0], opts: shuffle(q[1]), why: q[2] || '' }));
+  const items = shuffle(raw).slice(0, limit || raw.length).map(q => ({ q: q[0], right: q[1][0], opts: shuffle(q[1]), why: q[2] || '', k: q.k || ctx.key, kd: q.kd }));
   Q = { items, n: 0, ok: 0, wrong: [], ctx, hint, label };
   renderQ();
 }
 function renderQ(){
   const it = Q.items[Q.n], total = Q.items.length, c = Q.ctx;
-  const isWord = c.kind === 'words', enQ = c.eng && c.kind !== 'words' && c.kind !== 'gram';
+  const kd = it.kd || c.kind, isWord = kd === 'words', enQ = (c.eng || it.kd) && kd !== 'words' && kd !== 'gram';
   const qhtml = isWord
     ? `<div class="qword"><p class="qtext" lang="en">${esc(it.q)}</p><button class="say" type="button" data-say>${ic('i-vol')} Eshitish</button></div>`
     : `<p class="qtext"${enQ ? ' lang="en"' : ''}>${esc(it.q).replace('___', '<span class="gap"></span>')}</p>`;
@@ -1588,7 +1609,8 @@ function answer(btn){
   const pick = it.opts[+btn.dataset.i];
   const ok = pick === it.right;
   app.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (it.opts[+b.dataset.i] === it.right) b.classList.add('right'); });
-  if (ok) Q.ok++; else { btn.classList.add('wrong'); Q.wrong.push({ q: it.q, right: it.right, you: pick }); }
+  if (ok) Q.ok++; else { btn.classList.add('wrong'); Q.wrong.push({ q: it.q, right: it.right, you: pick, why: it.why }); }
+  if (it.k) xatoBel(it.k, it.q, ok);
   const fb = app.querySelector('.fb');
   fb.className = 'fb show ' + (ok ? 'ok' : 'no');
   fb.innerHTML = (ok ? '<b>Toʻgʻri!</b> ' : `<b>Notoʻgʻri.</b> Toʻgʻri javob: <b>${esc(it.right)}</b>. `) + esc(it.why);
@@ -1598,8 +1620,8 @@ function answer(btn){
 function finishQuiz(){
   const total = Q.items.length, pct = Math.round(Q.ok / total * 100), c = Q.ctx;
   const prevBest = mem[c.key] || 0;
-  if (pct > prevBest || mem[c.key] == null) { mem[c.key] = Math.max(pct, prevBest); save(); }
-  let verdict;
+  if (c.key && (pct > prevBest || mem[c.key] == null)) { mem[c.key] = Math.max(pct, prevBest); save(); }
+  let verdict; const nx = c.key ? xatolar(c.key).length : xatoSoni();
   if (c.eng) verdict = pct >= PASS ? `<p class="verdict pass">Ajoyib! Bu mashqni muvaffaqiyatli tugatdingiz.</p>` : `<p class="verdict">${pct}%. Keyingi bosqich uchun ${PASS}% kerak — yana bir urinib koʻring.</p>`;
   else if (c.test && c.test.bands) { const b = band(c.test.bands, Q.ok); verdict = `<p class="verdict pass">${esc(b[1])}</p><p class="hint" style="margin:0 0 4px">${esc(b[2])}</p>`; }
   else verdict = `<p class="verdict${pct >= 70 ? ' pass' : ''}">${pct >= 90 ? 'Aʼlo natija!' : pct >= 70 ? 'Yaxshi natija!' : pct >= 50 ? 'Yomon emas, yana mashq qiling.' : 'Mavzuni takrorlab, qayta urinib koʻring.'} ${pct}%</p>`;
@@ -1613,16 +1635,44 @@ function finishQuiz(){
         ${verdict}
         <p class="hint" style="margin:0">${pct > prevBest && prevBest ? 'Yangi eng yaxshi natija!' : (prevBest ? 'Eng yaxshi natijangiz: ' + Math.max(pct, prevBest) + '%' : '')}</p>
         ${c.test && c.test.note ? `<p class="disc">${esc(c.test.note)}</p>` : ''}
-        ${Q.wrong.length ? `<div class="review"><h4>Xatolar ustida ishlash</h4>${Q.wrong.map(w => `<div class="rv"><span${c.eng ? ' lang="en"' : ''}>${esc(w.q)}</span><br><span class="y">${esc(w.you)}</span> → <span class="a">${esc(w.right)}</span></div>`).join('')}</div>` : ''}
+        ${Q.wrong.length ? `<div class="review"><h4>Xatolar ustida ishlash</h4>${Q.wrong.map(w => `<div class="rv"><span${c.eng ? ' lang="en"' : ''}>${esc(w.q)}</span><br><span class="y">${esc(w.you)}</span> → <span class="a">${esc(w.right)}</span>${w.why ? `<br><small>${esc(w.why)}</small>` : ''}</div>`).join('')}</div>` : ''}
         <div class="actions" style="justify-content:center">
+          ${nx ? `<button class="btn" type="button" data-xato>Xatolarim ustida ishlash (${nx})</button>` : ''}
           <button class="btn ghost" type="button" data-again>${ic('i-redo')} Qayta ishlash</button>
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent('https://alisher.live/testlar.html' + (c.xato ? '' : '#' + location.hash.slice(1)))}&text=${encodeURIComponent('«' + (c.test ? c.test.t : Q.label) + '» testida ' + total + ' tadan ' + Q.ok + ' ta toʻgʻri javob berdim (' + pct + '%). Siz-chi?')}">Telegramda ulashish</a>
+          ${!c.xato && pct >= 70 ? '<button class="btn ghost" type="button" data-sert>Esdalik sertifikat</button>' : ''}
           <button class="btn" type="button" data-go="${esc(c.back)}">Roʻyxatga qaytish</button>
         </div>
       </div>
     </section>`;
   wireCrumbs();
-  app.querySelector('[data-again]').onclick = () => { const h = location.hash; route(true); top(); };
+  app.querySelector('[data-again]').onclick = () => { if (c.xato && !xatoSoni()) go(''); else route(true); top(); };
+  const xb = app.querySelector('[data-xato]'); if (xb) xb.onclick = () => { if (c.key) { startXato(c.key); top(); } else { startXato(); top(); } };
+  const sb = app.querySelector('[data-sert]'); if (sb) sb.onclick = () => sertifikat(c.eng ? c.key.split(':')[0] + ' ingliz tili: ' + Q.label : c.test.t, Q.ok, total, pct);
   top();
+}
+
+/* --- Esdalik sertifikat (rasm, shu qurilmada chiziladi) --- */
+function sertifikat(nom, ok, jami, pct){
+  let ism = ''; try { ism = JSON.parse(localStorage.getItem('v_ism') || '""') || ''; } catch (e) {}
+  const d = document.createElement('dialog'); d.style.cssText = 'width:min(560px,calc(100vw - 28px));border:0;border-radius:18px;padding:20px;background:#fff;color:#111827';
+  d.innerHTML = `<label style="display:grid;gap:6px;font-size:15px">Sertifikatga yoziladigan ism<input maxlength="40" value="${esc(ism)}" style="height:50px;border:1.5px solid #9CA3AF;border-radius:12px;padding:0 14px;font-size:17px;background:#fff;color:#111827"></label><canvas width="1600" height="1130" style="width:100%;display:block;margin:14px 0;border-radius:8px" role="img" aria-label="Esdalik sertifikat"></canvas><p style="font-size:14px;margin:0 0 12px">Rasmni bosib turib ham saqlash mumkin. Bu esdalik, rasmiy hujjat emas.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-s>Yuklab olish</button><button class="btn ghost" type="button" data-y style="color:#111827;border-color:#9CA3AF">Yopish</button></div>`;
+  document.body.appendChild(d); const cv = d.querySelector('canvas'), x = cv.getContext('2d'), inp = d.querySelector('input'), sana = new Date();
+  function chiz(){
+    const W = 1600, H = 1130, F = 'Onest, Arial, sans-serif'; x.fillStyle = '#F7FAFC'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#0E7490'; x.fillRect(0, 0, W, 26); x.fillRect(0, H - 26, W, 26); x.strokeStyle = '#D9A441'; x.lineWidth = 4; x.strokeRect(56, 66, W - 112, H - 132);
+    x.textAlign = 'center'; x.fillStyle = '#0E7490'; x.font = '600 34px ' + F; x.fillText('alisher.live', W / 2, 160);
+    x.fillStyle = '#111827'; x.font = '700 92px ' + F; x.fillText('ESDALIK SERTIFIKAT', W / 2, 290);
+    x.font = '400 36px ' + F; x.fillStyle = '#4B5563'; x.fillText('Ushbu sertifikat bilan taqdirlanadi', W / 2, 390);
+    const n = inp.value.trim() || 'Ism Familiya'; let z = 96; do { x.font = '700 ' + z + 'px ' + F; z -= 4; } while (x.measureText(n).width > 1300 && z > 40); x.fillStyle = '#1E3A8A'; x.fillText(n, W / 2, 530); x.fillStyle = '#D9A441'; x.fillRect(W / 2 - 260, 568, 520, 4);
+    x.fillStyle = '#111827'; z = 46; do { x.font = '600 ' + z + 'px ' + F; z -= 2; } while (x.measureText('«' + nom + '» testi').width > 1340 && z > 26); x.fillText('«' + nom + '» testi', W / 2, 665);
+    x.font = '700 120px ' + F; x.fillStyle = '#0E7490'; x.fillText(pct + '%', W / 2, 830); x.font = '400 36px ' + F; x.fillStyle = '#4B5563'; x.fillText(jami + ' tadan ' + ok + ' ta toʻgʻri javob', W / 2, 895);
+    x.font = '400 32px ' + F; x.fillText(('0' + sana.getDate()).slice(-2) + '.' + ('0' + (sana.getMonth() + 1)).slice(-2) + '.' + sana.getFullYear(), W / 2, 1000);
+  }
+  inp.oninput = () => { chiz(); try { localStorage.setItem('v_ism', JSON.stringify(inp.value.trim().slice(0, 20))); } catch (e) {} };
+  d.querySelector('[data-y]').onclick = () => d.close(); d.addEventListener('close', () => d.remove());
+  d.querySelector('[data-s]').onclick = () => cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'esdalik-sertifikat.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); }, 'image/png');
+  d.showModal(); chiz(); if (document.fonts) document.fonts.ready.then(chiz);
 }
 
 /* --- Shkala (psixologik) --- */
@@ -1759,6 +1809,7 @@ function route(){
   const h = location.hash.replace(/^#/, '');
   if (h === 'english') renderEnglish();
   else if (h.startsWith('q/')) { const [, lv, k] = h.split('/'); startEnglish(lv, k); }
+  else if (h === 'xato') startXato();
   else if (h.startsWith('d/')) renderDir(h.slice(2));
   else if (h.startsWith('t/')) runTest(h.slice(2));
   else renderHome();
@@ -1894,5 +1945,6 @@ route();
   }
 })();
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hash.indexOf("tgWebApp")<0)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});</script>
 </body>
 </html>

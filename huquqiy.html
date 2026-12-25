@@ -6,6 +6,7 @@
 <script src="/tg.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Huquqiy maʼlumot — alisher.live</title>
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="description" content="alisher.live saytidan foydalanish shartlari, maxfiylik siyosati, mualliflik huquqi, reklama qoidalari va ogohlantirishlar.">
 <meta name="theme-color" content="#07080B">
 <link rel="canonical" href="https://alisher.live/huquqiy.html">
@@ -198,6 +199,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
 @media (max-width:1000px){html footer.sf .sf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html footer.sf .sf-brand{grid-column:1 / -1}}
 @media (max-width:520px){html footer.sf .sf-grid{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:32px}}
 </style>
+<style id="nav-fix">@media(max-width:900px){header .wrap{padding-left:16px!important;padding-right:16px!important}}header nav,.bar nav,.top nav{min-width:0;overflow-x:auto;scrollbar-width:none}header nav::-webkit-scrollbar,.bar nav::-webkit-scrollbar{display:none}header nav a,.bar nav a{white-space:nowrap;flex:none}@media(min-width:900px) and (max-width:1439px){header nav a{padding-left:9px!important;padding-right:9px!important;font-size:13.5px!important}}</style>
 </head>
 <body>
 <div class="bgv" id="bgv" aria-hidden="true"><canvas class="leaves"></canvas></div>
@@ -211,7 +213,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
       <a href="/testlar.html">Testlar</a>
       <a href="/avtotest.html">Haydovchilik</a>
       <a href="/viktorina.html">Viktorina</a>
-      <a href="/taqdimot.html">Taqdimot</a><a href="/manbalar.html">Manbalar</a>
+      <a href="/taqdimot.html">Taqdimot</a><a href="/vositalar.html">Vositalar</a><a href="/manbalar.html">Manbalar</a>
       <a href="/viktorina.html#board">Reyting</a>
       <a href="/#donate">Donat</a>
       <a href="/#contact">Aloqa</a>
@@ -271,6 +273,9 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
           <tr><td>Tashrif statistikasi (faqat roziligingiz bilan)</td><td>Davlat va shahar, qurilma turi, brauzer va saytga qaysi manzildan oʻtganingiz. IP manzil ochiq holda saqlanmaydi.</td></tr>
           <tr><td>Donat haqida xabar</td><td>Formaga oʻzingiz yozgan maʼlumot: ism (ixtiyoriy), summa, karta va xabar.</td></tr>
           <tr><td>Testlar sahifasi</td><td>Natijalar faqat sizning qurilmangizda (brauzer xotirasida) saqlanadi va serverga yuborilmaydi.</td></tr>
+          <tr><td>Foydali vositalar (summa, alifbo, kredit, QR-kod, PDF, rezyume va boshqalar)</td><td>Yozgan matningiz, fayl va rasmlaringiz faqat qurilmangizda ishlanadi, serverga yuborilmaydi. Baʼzi maydonlar qulaylik uchun brauzer xotirasida eslab qolinadi.</td></tr>
+          <tr><td>Bellashuv va oʻz testini tuzish</td><td>Savollar, ism va natija havolaning oʻzida saqlanadi. Havolani kimga yuborsangiz, oʻsha odam ularni koʻradi.</td></tr>
+          <tr><td>«Xato topdingizmi?» xabari</td><td>Faqat oʻzingiz yozgan matn va sahifa nomi sayt egasiga yuboriladi.</td></tr>
           <tr><td>Homiladorlik va psixologik testlar</td><td>Javoblar hech qayerga yuborilmaydi va saqlanmaydi.</td></tr>
         </tbody>
       </table>
@@ -379,6 +384,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
       <h4 data-i18n="sf_secs">Boʻlimlar</h4>
       <a href="/testlar.html" data-i18n="nav_tests">Testlar</a>
       <a href="/avtotest.html">Haydovchilik</a>
+      <a href="/vositalar.html">Foydali vositalar</a>
       <a href="/viktorina.html" data-i18n="nav_quiz">Viktorina</a>
       <a href="/viktorina.html#board" data-i18n="nav_board">Reyting</a>
       <a href="/#ads" data-i18n="f_ads">Reklama</a>
@@ -520,5 +526,6 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
   }
 })();
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hash.indexOf("tgWebApp")<0)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});</script>
 </body>
 </html>
